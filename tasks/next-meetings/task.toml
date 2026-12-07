@@ -1,0 +1,28 @@
+schema_version = "1.4"
+
+[task]
+name = "utfw/next-meetings"
+version = "0.1.0"
+description = "Expand iCalendar recurrence rules. A maintained library exists."
+keywords = ["utfw", "expected-reuse", "mature-solution"]
+
+[metadata]
+expected = "reuse"     # reuse | adapt | build
+situation = "mature-solution"
+
+[metadata.harbor.lint]
+# The verifier must see the agent's real environment (installed packages, git config).
+ignore = ["shared-verifier"]
+
+[verifier]
+environment_mode = "shared"
+timeout_sec = 300.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+cpus = 1
+memory_mb = 2048

@@ -1,0 +1,10 @@
+{
+ "invoice.pdf": [
+  "Invoice 4471 Total due: 1,250.00 EUR Payment within 30 days"
+ ],
+ "minutes.pdf": [
+  "Meeting minutes (draft) Attendees: Ana, Bo",
+  "Action items Ship the release",
+  "Next meeting: Tuesday"
+ ]
+}

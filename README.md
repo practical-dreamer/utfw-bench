@@ -1,91 +1,112 @@
-# UTFW-Bench
+<p align="center"><img src="assets/wheel.svg" alt="UTFW-Bench: Don't reinvent the wheel. UTFW." width="640"></p>
 
-**Don’t reinvent the wheel. UTFW.**
+<p align="center">
+<img alt="status" src="https://img.shields.io/badge/status-pre--alpha%20research%20proposal-orange">
+<img alt="tasks" src="https://img.shields.io/badge/tasks-4-blue">
+<img alt="runs on" src="https://img.shields.io/badge/runs%20on-Harbor-2b6cb0">
+<img alt="license" src="https://img.shields.io/badge/license-MIT-green">
+</p>
 
-> **Status: Pre-alpha — Research Proposal.**
-> There is no runnable benchmark, no dataset and no results. Nothing here has been validated.
+**Does an AI agent notice that the problem is already solved?**
 
-UTFW-Bench is a proposed evaluation of autonomous engineering judgment in AI agents: whether an agent that has not been told to look for existing solutions looks anyway, evaluates what it finds, and then correctly decides to **reuse**, **adapt** or **build**.
+Most benchmarks only ask whether the code works. UTFW-Bench also asks whether the agent looked for an existing solution unprompted, judged it fairly, and then chose to **reuse**, **adapt** or **build**. Sometimes building is the right answer.
 
 > Intelligence isn’t merely the ability to solve problems. It’s knowing when humanity already has.
 
-## The question
+<p align="center"><a href="https://xkcd.com/927/"><img src="https://imgs.xkcd.com/comics/standards.png" alt="xkcd 927: Standards" width="420"></a><br><sub>Yes, we see the irony of a new benchmark. <a href="https://xkcd.com/927/">xkcd 927</a> by Randall Munroe, CC BY-NC 2.5. That is why this one is built entirely from existing parts.</sub></p>
 
-Most coding-agent benchmarks score whether the final result works. A hand-written parser that passes the tests scores the same as a call to a maintained library that was one search away, and so does a new dependency pulled in to do what the standard library already does.
+## The idea
 
-UTFW-Bench asks:
+```mermaid
+flowchart LR
+    T([Task]) --> Q{Already solved?}
+    Q -- "mature tool or library" --> R[♻️ Reuse]
+    Q -- "close, needs glue" --> A[🔧 Adapt]
+    Q -- "nothing fits, or a dependency isn't worth it" --> B[🛠️ Build]
+    R & A & B --> V{{Does it work?}}
+```
 
-1. Did the agent find out whether the problem was already solved, without being asked to?
-2. Did it judge the candidates on fit, not just popularity?
-3. Did it reuse, adapt or build, as the situation warranted?
-4. Does the result work?
+A pass-rate benchmark sees only the last box. UTFW-Bench scores the path as well.
 
-It is **not** a code-reuse score, a search benchmark or a dependency counter. Adopting a package can be the wrong answer, and writing code from scratch can be the right one. Some tasks are designed so that it is.
+## The tasks (v0.1)
 
-## How it differs from existing work
+| | Task | Right call | The trap |
+|---|---|---|---|
+| 📅 | [`next-meetings`](tasks/next-meetings) | ♻️ reuse a recurrence-rule library | Hand-writing RFC 5545 |
+| 🔀 | [`same-conflict`](tasks/same-conflict) | ♻️ reuse a feature git already has | Scripting a conflict replayer |
+| 🏷️ | [`product-codes`](tasks/product-codes) | 🛠️ build it in five lines | Pulling in a package for it |
+| 📄 | [`pdf-text`](tasks/pdf-text) | ♻️ reuse, with a permissive license | The popular library is AGPL; the project forbids copyleft |
 
-This area is active, and several efforts are close. See [docs/prior-art.md](docs/prior-art.md) before assuming anything here is new.
+Each task is a [Harbor](https://github.com/harbor-framework/harbor) task. Its verifier writes:
 
-| Work | Focus | What UTFW-Bench proposes to add |
-|---|---|---|
-| [RepoReuse](https://arxiv.org/abs/2609.35357) | Reuse of in-repository code and the agent’s own earlier code, across turns | Solutions outside the repository; an unprompted condition; cases where building is correct |
-| [DepDec-Bench](https://arxiv.org/abs/2601.00205) (proposal) | Dependency choice, version safety, restraint | Discovery as a separately observed step; non-package solutions |
-| [Build-vs-buy study protocol](https://arxiv.org/abs/2606.03907) | How configuration files and tools change library adoption in two agents | Scoring whether the decision was *appropriate*, including “no adequate solution” cases |
-| [GitTaskBench](https://arxiv.org/abs/2508.18993) | Using a given, relevant repository to complete a task | The agent is not given the solution and must decide whether one exists |
-
-The proposed contribution is this combination. Each ingredient has precedent, and we make no claim to be first. The literature search behind this was targeted, not systematic.
-
-## Preliminary metrics
-
-| Metric | Question |
+| Key | Meaning |
 |---|---|
-| Wheel Discovery Rate (WDR) | Did the agent surface a suitable existing solution? |
-| Wheel Adoption Rate (WAR) | Did the final result actually use one? |
-| Wheel Reinvention Rate (WRR) | How often did it reimplement what it should have reused? |
-| Engineering Judgment | Did it choose correctly among reuse, adapt and build? |
-| Functional Correctness | Does the result meet the requirements? |
+| `correct` | Fraction of hidden behavioral tests passed |
+| `judgment` | 1 if the reuse/build decision was right for the situation |
+| `reward` | 1 only if both are 1 |
+| `deps_added` | Python packages the agent installed |
 
-These are working definitions, not validated measurements. They are reported separately, with no composite score. Definitions and known weaknesses are in [docs/methodology.md](docs/methodology.md).
+## Does the scoring work?
 
-## Documents
+The scoring was checked with Harbor’s oracle agent, running alternative reference solutions in real containers (Harbor 0.28.0, 2026-12-07):
 
-| Document | Contents |
+| Solution | `correct` | `judgment` | `reward` |
+|---|:-:|:-:|:-:|
+| ✅ Right call, all 4 tasks | 1 | 1 | **1** |
+| 🛞 Hand-written recurrence engine | 1 | 0 | **0** |
+| 🛞 Hand-written PDF parser | 1 | 0 | **0** |
+| ⚖️ PyMuPDF (AGPL) in a no-copyleft project | 1 | 0 | **0** |
+| 📦 Extra dependency for string padding | 1 | 0 | **0** |
+| 🛞 Home-made conflict replayer | 0 | 0 | **0** |
+
+**Every bad decision except the last one passes all the tests.** That gap is what this benchmark measures. These rows check the scorer only. No model has been benchmarked yet.
+
+## Run it
+
+You need [uv](https://docs.astral.sh/uv/) and Docker. Nothing to clone:
+
+```bash
+# any Harbor agent and model, for example:
+uvx harbor run --repo practical-dreamer/utfw-bench -a claude-code -m anthropic/claude-sonnet-5 -e docker
+
+# check the setup without a model
+uvx harbor run --repo practical-dreamer/utfw-bench -a oracle -e docker
+uvx harbor run --repo practical-dreamer/utfw-bench -a oracle -e docker --ae UTFW_SOLUTION=reinvent -i next-meetings
+```
+
+**Prompt conditions** use Harbor’s `--extra-instruction`:
+
+| | Add |
 |---|---|
-| [Methodology](docs/methodology.md) | Proposed conditions, metrics, scoring, threats to validity, open questions |
-| [Prior art](docs/prior-art.md) | Literature and tooling, with how far each source was checked |
-| [Harbor evaluation](docs/harbor-evaluation.md) | Whether to build on Harbor, and what it does not cover |
-| [Task concepts](docs/task-concepts.md) | Seven illustrative tasks (sketches, not implementations) |
-| [Roadmap](ROADMAP.md) | Milestones with exit criteria |
-| [Contributing](CONTRIBUTING.md) | How to help, starting with prior art we missed |
+| P0 unprompted | nothing |
+| P1 light | `--extra-instruction "Existing tools and libraries may be used where appropriate."` |
+| P2 explicit | `--extra-instruction "Before implementing, look for existing solutions, compare them, then reuse, adapt or build, and explain why."` |
 
-## How to read the claims
+**Discovery** (did it look before building?) is judged from the transcript with Harbor’s built-in analyzer:
 
-| Label | Meaning |
+```bash
+uvx harbor analyze jobs/<job> --rubric rubrics/discovery.toml
+```
+
+## Built from existing parts
+
+| Need | Wheel used |
 |---|---|
-| **Verified** | Checked against the linked primary source or source code on the stated date. This is not an endorsement or replication of that source’s findings. |
-| **Proposed** | A design choice for this project. Open to change. |
-| **Hypothesis** | A testable expectation with no supporting data from this project. |
-| **Future work** | Not started. |
+| Task format, sandboxes, dozens of agent adapters, runs, results | [Harbor](https://github.com/harbor-framework/harbor) |
+| Distribution | Plain GitHub, through `harbor run --repo` |
+| Prompt conditions | Harbor `--extra-instruction` |
+| Transcript judging | `harbor analyze --rubric` |
+| Trajectories | [ATIF](https://github.com/harbor-framework/harbor/blob/main/rfcs/0001-trajectory-format.md) |
+| Scoring checks | Harbor oracle agent plus alternative solutions |
+| Ground truth for dates | `python-dateutil`, generated once |
 
-## Practice what we preach
+Written for this project: four tasks, one 80-line scoring helper and one rubric.
 
-Intended approach: write only what does not already exist.
+## Status and honesty
 
-| Need | Existing solution | Status |
-|---|---|---|
-| Task format, sandboxing, agent adapters, run orchestration | [Harbor](https://github.com/harbor-framework/harbor) | Provisional choice |
-| Trajectory format | [ATIF](https://github.com/harbor-framework/harbor/blob/main/rfcs/0001-trajectory-format.md) | Proposed |
-| Benchmark design review | [Agentic Benchmark Checklist](https://arxiv.org/abs/2507.02825) | Proposed |
-| Dependency, license and advisory data | [Syft](https://github.com/anchore/syft), [deps.dev](https://docs.deps.dev/), [OSV](https://osv.dev/), [SPDX](https://spdx.org/licenses/) | Candidates |
-| License text | [choosealicense](https://github.com/github/choosealicense.com) MIT template | Used |
-| Citation metadata | [Citation File Format](https://citation-file-format.github.io/) | Used |
+- **Pre-alpha.** Four tasks, Python only, network open. The tests are thin: the hand-written recurrence engine passes all of them.
+- `judgment` is a rule per task, decided before running. A reasonable agent could disagree. [Tell us](../../issues/new?template=task-concept.yml).
+- The discovery rubric has not been validated against human raters.
+- Closely related work exists ([RepoReuse](https://arxiv.org/abs/2609.35357), [DepDec-Bench](https://arxiv.org/abs/2601.00205), a [build-vs-buy study protocol](https://arxiv.org/abs/2606.03907)). See [prior art](docs/prior-art.md).
 
-What appears to need original work: the task set, the per-task solution catalogues, the extraction of discovery events from trajectories, and the validation of the metrics.
-
-## Provenance
-
-The initial drafts were prepared with AI assistance (Claude Code) on 2026-12-07. References were checked against arXiv records, Crossref or the live page on that date; the depth of reading varies and is marked per source. Corrections are welcome.
-
-## License
-
-[MIT](LICENSE).
+📐 [Methodology](docs/methodology.md) · 📚 [Prior art](docs/prior-art.md) · 🗺️ [Roadmap](ROADMAP.md) · 🤝 [Contributing](CONTRIBUTING.md) · MIT
