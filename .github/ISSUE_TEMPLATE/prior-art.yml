@@ -1,0 +1,31 @@
+name: Prior art we missed
+description: Existing work or tooling that overlaps with, or replaces, part of this project
+title: "[prior art] "
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Primary source
+      description: Paper, repository or documentation URL
+    validations:
+      required: true
+  - type: textarea
+    id: overlap
+    attributes:
+      label: What does it already solve?
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What should we reuse, change or drop?
+  - type: dropdown
+    id: depth
+    attributes:
+      label: How much of it did you read or try?
+      options:
+        - Full text or hands-on use
+        - Selected sections
+        - Abstract or README only
+    validations:
+      required: true

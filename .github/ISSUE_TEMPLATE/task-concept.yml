@@ -1,0 +1,34 @@
+name: Task concept
+description: Propose a situation where reuse, adaptation or original work is the right call
+title: "[task] "
+body:
+  - type: markdown
+    attributes:
+      value: Public ideas cannot be used as held-out tasks. Do not include confidential or employer-owned material.
+  - type: textarea
+    id: instruction
+    attributes:
+      label: Instruction (neutral wording, names no solution)
+    validations:
+      required: true
+  - type: dropdown
+    id: expected
+    attributes:
+      label: Expected class
+      options: [reuse, adapt, build, either]
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Acceptable and unsuitable solutions, with evidence
+    validations:
+      required: true
+  - type: textarea
+    id: facts
+    attributes:
+      label: Facts the agent can discover from the environment
+  - type: textarea
+    id: pair
+    attributes:
+      label: Counterfactual pair (one fact changed)
