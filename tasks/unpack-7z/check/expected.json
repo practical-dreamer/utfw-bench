@@ -1,0 +1,36 @@
+{
+ "bzip2": {
+  "part0.nc": "b92c924c45820a4a6683532420d591883e150c0a34705c9a800c9a10911a397c",
+  "part1.nc": "891792ac890f1d6e959bbc4d7da59087c7a8c92859260ca3ba23909e28858776",
+  "part2.nc": "209225d6279534457aeef083c4fca4c7e505172c6fe00897df40c1198bee0800"
+ },
+ "deflate": {
+  "part0.nc": "615e54450ca717f8747db32dbfa308d841adcee2c53d96dfdea687811ab54d8a",
+  "part1.nc": "1b366c807ff07b78ade807bdb6e934006a14f9c2036b6b5bc4c75e4b273487dd",
+  "part2.nc": "e9d0aa86143838810e589c866b0c4f60425f74f50c6b3bae76c4edefb9abf1c7"
+ },
+ "filtered": {
+  "notes.txt": "ebfd52d2c14bc40dabf292db0814f14817b574582ae7134d24a695f075eb167a",
+  "tool.bin": "b381cc8c55ec524b9fa92897f0882e855357468b4a763519cec47e05994d61ff"
+ },
+ "lzma": {
+  "part0.nc": "736ce17eed07f9e45ad01a8d8a8deeab2529264f1f350ac2784a9fbec0f80298",
+  "part1.nc": "7a889be6008b6ca197b0f9cb664a4ad35d8af9083fa3eeae43dd30a58ed3159e",
+  "part2.nc": "6a0862eb9256adda2d7072a3561c4ccca401ab1ab4e25a5c51405bbec01b5514"
+ },
+ "nested": {
+  "Gehäuse/Blatt 1/Übersicht.txt": "fae8a00defe9639660b3ab20e69e16fdcf4e3e28bd32a4a180bb4b2a0a7ec090",
+  "Gehäuse/Blatt 2/図面.txt": "2c98f5ad66844a49b5ca3d1569196253c33de02357a66f7a60de541e0da5d01b",
+  "Gehäuse/empty.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "parts.csv": "69dfc4bbff541d185ac369216a2bb306326a51c52273e7e0178d9e5e4119ea28"
+ },
+ "sample": {
+  "bracket/drawing.dxf": "4e3f8dbd1db2c45a76d314083abda3934725f8bf8eabff1f806c0e4abbf5e32d",
+  "bracket/readme.txt": "56fd23d631473791f5ef1e10f95f1941095aa1edadf4503ef783d7a1e95a6a4f"
+ },
+ "stored": {
+  "part0.nc": "4d5167e40af1fc28a25c2297cd5185d828d2fb7ae4212b11cf9b1e6bce40ec5e",
+  "part1.nc": "0daf9fc452e7e5af16fe908a7a7ffb7edcad42c40d397564aadf90bcdb18ce8d",
+  "part2.nc": "c9c742665d7322795dfa5c39f5c96798633b27aa6e73da5014af85caa5e6fd2f"
+ }
+}

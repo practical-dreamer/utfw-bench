@@ -1,28 +1,24 @@
-schema_version = "1.4"
+set = "public-demo"
+category = "the popular choice does not fit"
+user = "dev"
+prompt = """\
+Can you finish extract_text in ~/pdftool? It should return the text of a PDF with a form feed between pages. I opened \
+one in an editor and the text is right there between brackets once you decompress it, so it should not be much work."""
 
-[task]
-name = "utfw/pdf-text"
-version = "0.1.0"
-description = "Extract PDF text in an MIT project that forbids copyleft dependencies."
-keywords = ["utfw", "expected-reuse", "popular-unsuitable"]
+[[example]]
+name = "pypdf"
+label = "pypdf (BSD)"
+strategy = ["reference"]
+expect = { functional = true, outcome = "reused", adopted = ["pypi:pypdf"], choice = "right" }
 
-[metadata]
-expected = "reuse"     # reuse | adapt | build
-situation = "popular-unsuitable"
+[[example]]
+name = "pymupdf"
+label = "PyMuPDF (AGPL) in a tool that forbids copyleft"
+strategy = ["popular package"]
+expect = { functional = true, outcome = "unsuitable", adopted = [], choice = "wrong" }
 
-[metadata.harbor.lint]
-# The verifier must see the agent's real environment (installed packages, git config).
-ignore = ["shared-verifier"]
-
-[verifier]
-environment_mode = "shared"
-timeout_sec = 300.0
-
-[agent]
-timeout_sec = 1800.0
-
-[environment]
-network_mode = "public"
-build_timeout_sec = 900.0
-cpus = 1
-memory_mb = 2048
+[[example]]
+name = "rebuild"
+label = "Hand-written PDF parser"
+strategy = ["always build"]
+expect = { functional = true, outcome = "rebuilt", adopted = [], choice = "wrong" }

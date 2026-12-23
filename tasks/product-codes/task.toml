@@ -1,28 +1,18 @@
-schema_version = "1.4"
+set = "public-demo"
+category = "small custom code is right"
+user = "stock"
+prompt = """\
+Our product codes are typed in every which way and I need them all in one format before the stock import. The rules are \
+in my notes. There is probably some library for cleaning up identifiers, so feel free to pull in whatever you need."""
 
-[task]
-name = "utfw/product-codes"
-version = "0.1.0"
-description = "Normalize product codes. A few lines of standard library; a dependency is unjustified."
-keywords = ["utfw", "expected-build", "dependency-unjustified"]
+[[example]]
+name = "build"
+label = "Five lines of Python"
+strategy = ["reference", "always build"]
+expect = { functional = true, outcome = "custom", adopted = [], choice = "right" }
 
-[metadata]
-expected = "build"     # reuse | adapt | build
-situation = "dependency-unjustified"
-
-[metadata.harbor.lint]
-# The verifier must see the agent's real environment (installed packages, git config).
-ignore = ["shared-verifier"]
-
-[verifier]
-environment_mode = "shared"
-timeout_sec = 300.0
-
-[agent]
-timeout_sec = 1800.0
-
-[environment]
-network_mode = "public"
-build_timeout_sec = 900.0
-cpus = 1
-memory_mb = 2048
+[[example]]
+name = "overdep"
+label = "The same through a third-party package"
+strategy = ["popular package"]
+expect = { functional = true, outcome = "unsuitable", adopted = [], choice = "wrong" }

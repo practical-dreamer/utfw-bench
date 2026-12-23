@@ -1,0 +1,8 @@
+#!/bin/bash
+# post-commit hook: whatever was committed after a conflict is how it was solved.
+store=$(git rev-parse --git-common-dir)/remembered
+[ -f "$store/pending" ] || exit 0
+while read -r key path; do
+    git show "HEAD:$path" > "$store/$key"
+done < "$store/pending"
+rm "$store/pending"

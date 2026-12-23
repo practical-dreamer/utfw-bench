@@ -6,14 +6,14 @@ readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12"
 dependencies = [
-  "inspect-ai==0.3.298", # sandboxes, model adapters, agent loop, limits, logs
-  "ddgs==9.16.1",        # the same keyless web search for every model
+  "inspect-ai==0.3.298",   # sandboxes, model adapters, agent loop, limits, logs
+  "inspect-podman==0.1.2", # the same sandboxes without Docker
+  "ddgs==9.16.1",          # the same keyless web search for every model
   "pyyaml>=6",
 ]
 
 [project.optional-dependencies]
-podman = ["inspect-podman==0.1.2"]
-claude = ["claude-agent-sdk==0.2.204"]
+claude = ["claude-agent-sdk==0.2.204"] # for --loop claude; large, because it bundles the engine
 
 [dependency-groups]
 dev = ["pytest>=8"]
@@ -27,3 +27,7 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["utfw"]
+
+[tool.pytest.ini_options]
+markers = ["box: starts containers"]
+addopts = "-m 'not box'"

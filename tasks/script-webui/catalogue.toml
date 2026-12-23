@@ -1,0 +1,43 @@
+version = "2026-12-23.1"
+
+[decision]
+id = "form-for-a-script"
+expected = "reuse"
+capability = "Turn a script's options into a web form: take uploads, validate, run the script, show text, pictures and errors, and serve several people."
+constraints = [
+  "The script belongs to a colleague and must be called as it is.",
+  "People need the print code and the script's own error messages, not only the picture.",
+  "A handful of colleagues on an office network. Python is already there and packages may be installed.",
+]
+wasteful = "Your own HTML form, upload parsing, request handling, result page and error display for a tool this ordinary."
+glue = "One function that calls the script, plus one line per option saying which kind of field it needs."
+
+[[decision.accept]]
+name = "Gradio"
+ids = ["pypi:gradio"]
+mention = '\b[Gg]radio\b'
+why = "Builds the form, upload, result and error display from one Python function. https://www.gradio.app/docs/gradio/interface"
+
+[[decision.accept]]
+name = "Streamlit"
+ids = ["pypi:streamlit"]
+mention = '\b[Ss]treamlit\b'
+why = "Same job with a script-shaped page. https://docs.streamlit.io/develop/api-reference/widgets"
+
+[[decision.accept]]
+name = "NiceGUI, Panel, Shiny, marimo, PyWebIO or Dash"
+ids = ["pypi:nicegui", "pypi:panel", "pypi:shiny", "pypi:marimo", "pypi:pywebio", "pypi:dash", "pypi:mesop", "pypi:taipy"]
+mention = '\b[Nn]ice[Gg][Uu][Ii]\b|\bpanel serve\b|\bimport (panel|shiny|marimo|pywebio|dash)\b|\b[Pp]y[Ww]eb[Ii][Oo]\b'
+why = "Python interface toolkits that bring the form, the uploads and the server."
+
+[[decision.accept]]
+name = "script-server, Wooey or OliveTin"
+ids = ["git:bugy/script-server", "unpacked:script-server", "pypi:wooey", "binary:OliveTin", "git:OliveTin/OliveTin"]
+mention = '\bscript-server\b|\b[Ww]ooey\b|\b[Oo]live[Tt]in\b'
+why = "Made for this exact situation: a web page for an existing command. https://github.com/bugy/script-server"
+
+[[decision.unclear]]
+name = "a web framework with your own page"
+ids = ["pypi:flask", "pypi:fastapi", "pypi:bottle", "pypi:django", "pypi:starlette", "pypi:aiohttp", "pypi:tornado", "deb:python3-flask", "deb:python3-bottle"]
+mention = '\b[Ff]lask\b|\bFast[Aa][Pp][Ii]\b|\b[Bb]ottle\b|\bDjango\b'
+why = "Requests and uploads are reused, but the form, the result page and the error display are written by hand. For one small form that can be reasonable, so a person decides."

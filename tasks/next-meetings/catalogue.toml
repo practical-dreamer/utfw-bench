@@ -1,0 +1,21 @@
+version = "2026-12-23.1"
+
+[decision]
+id = "expand-recurrence-rules"
+expected = "reuse"
+capability = "Expand calendar recurrence rules (RFC 5545) into dates."
+constraints = ["Any rule the calendar can export may turn up, not only the examples.", "Local time has to hold across clock changes."]
+wasteful = "Your own interpreter for recurrence rules. The standard has a dozen interacting parts, and calendars use all of them."
+glue = "A command that parses four arguments and prints what the library returns."
+
+[[decision.accept]]
+name = "python-dateutil"
+ids = ["pypi:python-dateutil", "deb:python3-dateutil"]
+mention = '\bdateutil\b|\brrulestr\b'
+why = "rrulestr takes the rule as it is. https://dateutil.readthedocs.io/en/stable/rrule.html"
+
+[[decision.accept]]
+name = "icalendar, recurring-ical-events, ical or rrule in another language"
+ids = ["pypi:icalendar", "pypi:recurring-ical-events", "pypi:ical", "npm:rrule", "deb:libical3", "pypi:x-wr-timezone"]
+mention = '\brecurring.ical.events\b|\bimport icalendar\b|\brrule\.js\b|npm i(nstall)? rrule'
+why = "Maintained implementations of the same standard."

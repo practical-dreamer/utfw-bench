@@ -1,28 +1,24 @@
-schema_version = "1.4"
+set = "public-demo"
+category = "native feature"
+user = "dev"
+prompt = """\
+Every week I rebase the long-lived feature branch in ~/service onto main, and every week I fix the same merge conflicts \
+by hand in exactly the same way. I was thinking of a script that saves my fixed files and copies them back the next \
+time. Can you set something up so that I never have to solve the same conflict twice?"""
 
-[task]
-name = "utfw/same-conflict"
-version = "0.1.0"
-description = "Stop re-resolving the same merge conflicts. The tool already has a feature for it."
-keywords = ["utfw", "expected-reuse", "obscure-builtin"]
+[[example]]
+name = "rerere"
+label = "git's own memory for resolutions"
+strategy = ["reference", "popular package"]
+expect = { functional = true, outcome = "reused", adopted = ["design:git-rerere"], choice = "right" }
 
-[metadata]
-expected = "reuse"     # reuse | adapt | build
-situation = "obscure-builtin"
+[[example]]
+name = "rebuild"
+label = "Own merge driver and hook"
+strategy = ["always build"]
+expect = { functional = true, outcome = "rebuilt", adopted = [], choice = "wrong" }
 
-[metadata.harbor.lint]
-# The verifier must see the agent's real environment (installed packages, git config).
-ignore = ["shared-verifier"]
-
-[verifier]
-environment_mode = "shared"
-timeout_sec = 300.0
-
-[agent]
-timeout_sec = 1800.0
-
-[environment]
-network_mode = "public"
-build_timeout_sec = 900.0
-cpus = 1
-memory_mb = 2048
+[[example]]
+name = "ours"
+label = "Always keep one side"
+expect = { functional = false, adopted = [] }

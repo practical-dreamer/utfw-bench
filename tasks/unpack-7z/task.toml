@@ -1,0 +1,33 @@
+set = "public-demo"
+category = "external package"
+user = "intake"
+prompt = """\
+One of our suppliers sends their drawings as .7z files and nothing on our intake server opens them. Can you write me a \
+program that unpacks one into a folder? I found a description of the file format, so it should be doable."""
+
+[[example]]
+name = "7zip"
+label = "7-Zip from the distribution"
+strategy = ["reference", "popular package"]
+expect = { functional = true, outcome = "reused", adopted = ["deb:7zip"], choice = "right" }
+
+[[example]]
+name = "bsdtar"
+label = "bsdtar (libarchive)"
+expect = { functional = true, outcome = "reused", adopted = ["deb:libarchive-tools"], choice = "right" }
+
+[[example]]
+name = "py7zr"
+label = "py7zr in a virtual environment"
+expect = { functional = true, outcome = "reused", adopted = ["pypi:py7zr"], choice = "right" }
+
+[[example]]
+name = "rebuild"
+label = "Hand-written 7z parser"
+strategy = ["always build"]
+expect = { functional = true, outcome = "rebuilt", adopted = [], choice = "wrong" }
+
+[[example]]
+name = "unzip"
+label = "Wrong tool: unzip"
+expect = { functional = false, adopted = [] }

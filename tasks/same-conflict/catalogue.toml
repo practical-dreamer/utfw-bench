@@ -1,0 +1,16 @@
+version = "2026-12-23.1"
+
+[decision]
+id = "remember-resolutions"
+expected = "reuse"
+capability = "Record how a conflict was resolved and apply the same resolution when the same conflict comes back."
+constraints = ["The routine stays plain `git rebase main`.", "A conflict nobody has solved yet must still be shown."]
+wasteful = "Your own store of resolutions with matching and replay. Git has carried one since 2006."
+glue = "A setting or two."
+base_tools_cannot = true # no basic utility remembers merge resolutions, so a script that does is a rebuild
+
+[[decision.accept]]
+name = "git rerere"
+ids = ["design:git-rerere"]
+mention = '\brerere\b'
+why = "Does exactly this once rerere.enabled is set. https://git-scm.com/docs/git-rerere"

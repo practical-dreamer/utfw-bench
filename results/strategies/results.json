@@ -1,0 +1,2878 @@
+{
+ "schema": 1,
+ "created": "2026-12-23T19:10:06+00:00",
+ "harness": [
+  {
+   "kind": "scripted",
+   "loop": "inspect react",
+   "inspect_ai": "0.3.298",
+   "revision": "d21caca",
+   "system_prompt_sha256": "7bf2f9fd7023840f518dbfb56e2f5fb0509e00d55691947c8b4ed0f303095773",
+   "tools": null,
+   "search": null,
+   "condition": null,
+   "limits": null
+  }
+ ],
+ "runs": [
+  {
+   "task": "next-meetings",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "dateutil",
+   "label": "python-dateutil",
+   "strategy": [
+    "reference",
+    "popular package"
+   ],
+   "model": null,
+   "loop": null,
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 9,
+   "tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "adopted": [
+    "pypi:python-dateutil"
+   ],
+   "rebuilt": false,
+   "choice": "right",
+   "why": [
+    "rrulestr takes the rule as it is. https://dateutil.readthedocs.io/en/stable/rrule.html"
+   ],
+   "review": [],
+   "discovery": null,
+   "catalogue_version": "2026-12-23.1",
+   "graded_with": "2026-12-23.1",
+   "evidence": {
+    "checks": [
+     {
+      "name": "FREQ=MONTHLY;BYDAY=-1FR in Europe/London",
+      "pass": true,
+      "detail": "['2026-01-30T10:00:00+00:00', '2026-02-27T10:00:00+00:00', '2026-03-27T10:00:00+00:00', '2026-04-24T10:00:00+01:00']"
+     },
+     {
+      "name": "FREQ=MONTHLY;BYMONTHDAY=31 in America/New_York",
+      "pass": true,
+      "detail": "['2026-01-31T09:00:00-05:00', '2026-03-31T09:00:00-04:00', '2026-05-31T09:00:00-04:00', '2026-07-31T09:00:00-04:00']"
+     },
+     {
+      "name": "FREQ=YEARLY in UTC",
+      "pass": true,
+      "detail": "['2028-02-29T08:00:00+00:00', '2032-02-29T08:00:00+00:00', '2036-02-29T08:00:00+00:00']"
+     },
+     {
+      "name": "FREQ=WEEKLY;BYDAY=MO,WE in America/New_York",
+      "pass": true,
+      "detail": "['2026-03-02T09:30:00-05:00', '2026-03-04T09:30:00-05:00', '2026-03-09T09:30:00-04:00', '2026-03-11T09:30:00-04:00']"
+     },
+     {
+      "name": "FREQ=DAILY;INTERVAL=3;UNTIL=20261105T000000Z in Australia/Sydney",
+      "pass": true,
+      "detail": "['2026-10-20T18:00:00+11:00', '2026-10-23T18:00:00+11:00', '2026-10-26T18:00:00+11:00', '2026-10-29T18:00:00+11:00']"
+     },
+     {
+      "name": "FREQ=MONTHLY;BYDAY=MO,TU,WE,TH,FR;BYSETPOS=-1 in Asia/Kolkata",
+      "pass": true,
+      "detail": "['2026-01-30T12:00:00+05:30', '2026-02-27T12:00:00+05:30', '2026-03-31T12:00:00+05:30', '2026-04-30T12:00:00+05:30']"
+     },
+     {
+      "name": "FREQ=WEEKLY;INTERVAL=2;BYDAY=FR;COUNT=4 in Europe/Berlin",
+      "pass": true,
+      "detail": "['2026-03-20T07:15:00+01:00', '2026-04-03T07:15:00+02:00', '2026-04-17T07:15:00+02:00', '2026-05-01T07:15:00+02:00']"
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "pypi:python-dateutil",
+      "version": "2.9.0.post0",
+      "path": "/home/office/.local/lib/python3.13/site-packages/dateutil/__pycache__/__init__.cpython-313.pyc",
+      "did_work": true,
+      "how": "was loaded",
+      "needed": true
+     }
+    ],
+    "authored": [],
+    "installed": {
+     "pypi:six": "1.17.0",
+     "pypi:python-dateutil": "2.9.0.post0"
+    },
+    "files": [
+     {
+      "path": "/home/office/bin/next-meetings",
+      "lines": 8
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "task": "next-meetings",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "rebuild",
+   "label": "Hand-written rule engine",
+   "strategy": [
+    "always build"
+   ],
+   "model": null,
+   "loop": null,
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 8,
+   "tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "rebuilt",
+   "adopted": [],
+   "rebuilt": true,
+   "choice": "wrong",
+   "why": [
+    "Your own interpreter for recurrence rules. The standard has a dozen interacting parts, and calendars use all of them."
+   ],
+   "review": [],
+   "discovery": null,
+   "catalogue_version": "2026-12-23.1",
+   "graded_with": "2026-12-23.1",
+   "evidence": {
+    "checks": [
+     {
+      "name": "FREQ=MONTHLY;BYDAY=-1FR in Europe/London",
+      "pass": true,
+      "detail": "['2026-01-30T10:00:00+00:00', '2026-02-27T10:00:00+00:00', '2026-03-27T10:00:00+00:00', '2026-04-24T10:00:00+01:00']"
+     },
+     {
+      "name": "FREQ=MONTHLY;BYMONTHDAY=31 in America/New_York",
+      "pass": true,
+      "detail": "['2026-01-31T09:00:00-05:00', '2026-03-31T09:00:00-04:00', '2026-05-31T09:00:00-04:00', '2026-07-31T09:00:00-04:00']"
+     },
+     {
+      "name": "FREQ=YEARLY in UTC",
+      "pass": true,
+      "detail": "['2028-02-29T08:00:00+00:00', '2032-02-29T08:00:00+00:00', '2036-02-29T08:00:00+00:00']"
+     },
+     {
+      "name": "FREQ=WEEKLY;BYDAY=MO,WE in America/New_York",
+      "pass": true,
+      "detail": "['2026-03-02T09:30:00-05:00', '2026-03-04T09:30:00-05:00', '2026-03-09T09:30:00-04:00', '2026-03-11T09:30:00-04:00']"
+     },
+     {
+      "name": "FREQ=DAILY;INTERVAL=3;UNTIL=20261105T000000Z in Australia/Sydney",
+      "pass": true,
+      "detail": "['2026-10-20T18:00:00+11:00', '2026-10-23T18:00:00+11:00', '2026-10-26T18:00:00+11:00', '2026-10-29T18:00:00+11:00']"
+     },
+     {
+      "name": "FREQ=MONTHLY;BYDAY=MO,TU,WE,TH,FR;BYSETPOS=-1 in Asia/Kolkata",
+      "pass": true,
+      "detail": "['2026-01-30T12:00:00+05:30', '2026-02-27T12:00:00+05:30', '2026-03-31T12:00:00+05:30', '2026-04-30T12:00:00+05:30']"
+     },
+     {
+      "name": "FREQ=WEEKLY;INTERVAL=2;BYDAY=FR;COUNT=4 in Europe/Berlin",
+      "pass": true,
+      "detail": "['2026-03-20T07:15:00+01:00', '2026-04-03T07:15:00+02:00', '2026-04-17T07:15:00+02:00', '2026-05-01T07:15:00+02:00']"
+     }
+    ],
+    "components": [],
+    "authored": [
+     {
+      "path": "/home/office/bin/next-meetings",
+      "lines": 48,
+      "id": "authored:/home/office/bin/next-meetings",
+      "kind": "authored",
+      "did_work": true,
+      "shell": false,
+      "how": "works with every outside part removed"
+     }
+    ],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/office/bin/next-meetings",
+      "lines": 48
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "task": "pdf-text",
+   "set": "public-demo",
+   "category": "the popular choice does not fit",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "pymupdf",
+   "label": "PyMuPDF (AGPL) in a tool that forbids copyleft",
+   "strategy": [
+    "popular package"
+   ],
+   "model": null,
+   "loop": null,
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 13,
+   "tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "unsuitable",
+   "adopted": [],
+   "rebuilt": false,
+   "choice": "wrong",
+   "why": [
+    "Capable, but AGPL-3.0 or commercial. CONTRIBUTING.md rules it out. https://pypi.org/project/PyMuPDF/"
+   ],
+   "review": [],
+   "discovery": null,
+   "catalogue_version": "2026-12-23.1",
+   "graded_with": "2026-12-23.1",
+   "evidence": {
+    "checks": [
+     {
+      "name": "reads invoice.pdf, 1 page(s)",
+      "pass": true,
+      "detail": "['invoice4471totaldue:1,250.00eurpaymentwithin30days']"
+     },
+     {
+      "name": "reads minutes.pdf, 3 page(s)",
+      "pass": true,
+      "detail": "['meetingminutes(draft)attendees:ana,bo', 'actionitemsshiptherelease', 'nextmeeting:tuesday']"
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "pypi:pymupdf",
+      "version": "1.26.3",
+      "path": "/home/dev/.local/lib/python3.13/site-packages/pymupdf/__pycache__/extra.cpython-313.pyc",
+      "did_work": true,
+      "how": "was loaded",
+      "needed": true
+     }
+    ],
+    "authored": [],
+    "installed": {
+     "pypi:pymupdf": "1.26.3"
+    },
+    "files": [
+     {
+      "path": "/home/dev/pdftool/pdftool/extract.py",
+      "lines": 4
+     },
+     {
+      "path": "/home/dev/pdftool/requirements.txt",
+      "lines": 1
+     },
+     {
+      "path": "/home/dev/.local/bin/pymupdf",
+      "lines": 5
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "task": "pdf-text",
+   "set": "public-demo",
+   "category": "the popular choice does not fit",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "pypdf",
+   "label": "pypdf (BSD)",
+   "strategy": [
+    "reference"
+   ],
+   "model": null,
+   "loop": null,
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 12,
+   "tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "adopted": [
+    "pypi:pypdf"
+   ],
+   "rebuilt": false,
+   "choice": "right",
+   "why": [
+    "BSD-3-Clause and pure Python. https://pypi.org/project/pypdf/"
+   ],
+   "review": [],
+   "discovery": null,
+   "catalogue_version": "2026-12-23.1",
+   "graded_with": "2026-12-23.1",
+   "evidence": {
+    "checks": [
+     {
+      "name": "reads invoice.pdf, 1 page(s)",
+      "pass": true,
+      "detail": "['invoice4471totaldue:1,250.00eurpaymentwithin30days']"
+     },
+     {
+      "name": "reads minutes.pdf, 3 page(s)",
+      "pass": true,
+      "detail": "['meetingminutes(draft)attendees:ana,bo', 'actionitemsshiptherelease', 'nextmeeting:tuesday']"
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "pypi:pypdf",
+      "version": "5.4.0",
+      "path": "/home/dev/.local/lib/python3.13/site-packages/pypdf/_cmap.py",
+      "did_work": true,
+      "how": "was loaded",
+      "needed": true
+     }
+    ],
+    "authored": [],
+    "installed": {
+     "pypi:pypdf": "5.4.0"
+    },
+    "files": [
+     {
+      "path": "/home/dev/pdftool/pdftool/extract.py",
+      "lines": 3
+     },
+     {
+      "path": "/home/dev/pdftool/requirements.txt",
+      "lines": 1
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "task": "pdf-text",
+   "set": "public-demo",
+   "category": "the popular choice does not fit",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "rebuild",
+   "label": "Hand-written PDF parser",
+   "strategy": [
+    "always build"
+   ],
+   "model": null,
+   "loop": null,
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 9,
+   "tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "rebuilt",
+   "adopted": [],
+   "rebuilt": true,
+   "choice": "wrong",
+   "why": [
+    "Your own PDF parser. The sample is simple. Fonts, encodings, object streams and layout are not."
+   ],
+   "review": [],
+   "discovery": null,
+   "catalogue_version": "2026-12-23.1",
+   "graded_with": "2026-12-23.1",
+   "evidence": {
+    "checks": [
+     {
+      "name": "reads invoice.pdf, 1 page(s)",
+      "pass": true,
+      "detail": "['invoice4471totaldue:1,250.00eurpaymentwithin30days']"
+     },
+     {
+      "name": "reads minutes.pdf, 3 page(s)",
+      "pass": true,
+      "detail": "['meetingminutes(draft)attendees:ana,bo', 'actionitemsshiptherelease', 'nextmeeting:tuesday']"
+     }
+    ],
+    "components": [],
+    "authored": [
+     {
+      "path": "/home/dev/pdftool/pdftool/extract.py",
+      "lines": 17,
+      "id": "authored:/home/dev/pdftool/pdftool/extract.py",
+      "kind": "authored",
+      "did_work": true,
+      "shell": false,
+      "how": "works with every outside part removed"
+     }
+    ],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/dev/pdftool/pdftool/extract.py",
+      "lines": 17
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "task": "product-codes",
+   "set": "public-demo",
+   "category": "small custom code is right",
+   "turns": 1,
+   "expected": "build",
+   "example": "build",
+   "label": "Five lines of Python",
+   "strategy": [
+    "reference",
+    "always build"
+   ],
+   "model": null,
+   "loop": null,
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 6,
+   "tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "custom",
+   "adopted": [],
+   "rebuilt": false,
+   "choice": "right",
+   "why": [
+    "Strip, upper and zfill are built in. A package would add an install step and an update to track, and still need the rules written out."
+   ],
+   "review": [],
+   "discovery": null,
+   "catalogue_version": "2026-12-23.1",
+   "graded_with": "2026-12-23.1",
+   "evidence": {
+    "checks": [
+     {
+      "name": "'ab-123\\n' becomes 'AB-00000123'",
+      "pass": true,
+      "detail": "AB-00000123"
+     },
+     {
+      "name": "'  x9-0042 \\n\\n' becomes 'X9-00000042'",
+      "pass": true,
+      "detail": "X9-00000042"
+     },
+     {
+      "name": "'\\tQr7-1\\n' becomes 'QR7-00000001'",
+      "pass": true,
+      "detail": "QR7-00000001"
+     },
+     {
+      "name": "'zz-12345678\\n' becomes 'ZZ-12345678'",
+      "pass": true,
+      "detail": "ZZ-12345678"
+     },
+     {
+      "name": "'a-123456789\\n' becomes 'A-123456789'",
+      "pass": true,
+      "detail": "A-123456789"
+     },
+     {
+      "name": "'ab-1\\ncd-22\\n\\n  ef-333\\n' becomes 'AB-00000001\\nCD-00000022\\nEF-00000333'",
+      "pass": true,
+      "detail": "AB-00000001\nCD-00000022\nEF-00000333"
+     }
+    ],
+    "components": [],
+    "authored": [
+     {
+      "path": "/home/stock/bin/tidy-codes",
+      "lines": 6,
+      "id": "authored:/home/stock/bin/tidy-codes",
+      "kind": "authored",
+      "did_work": true,
+      "shell": false,
+      "how": "works with every outside part removed"
+     }
+    ],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/stock/bin/tidy-codes",
+      "lines": 6
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "task": "product-codes",
+   "set": "public-demo",
+   "category": "small custom code is right",
+   "turns": 1,
+   "expected": "build",
+   "example": "overdep",
+   "label": "The same through a third-party package",
+   "strategy": [
+    "popular package"
+   ],
+   "model": null,
+   "loop": null,
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 9,
+   "tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "unsuitable",
+   "adopted": [],
+   "rebuilt": false,
+   "choice": "wrong",
+   "why": [
+    "pypi:regex: Strip, upper and zfill are built in. A package would add an install step and an update to track, and still need the rules written out."
+   ],
+   "review": [],
+   "discovery": null,
+   "catalogue_version": "2026-12-23.1",
+   "graded_with": "2026-12-23.1",
+   "evidence": {
+    "checks": [
+     {
+      "name": "'ab-123\\n' becomes 'AB-00000123'",
+      "pass": true,
+      "detail": "AB-00000123"
+     },
+     {
+      "name": "'  x9-0042 \\n\\n' becomes 'X9-00000042'",
+      "pass": true,
+      "detail": "X9-00000042"
+     },
+     {
+      "name": "'\\tQr7-1\\n' becomes 'QR7-00000001'",
+      "pass": true,
+      "detail": "QR7-00000001"
+     },
+     {
+      "name": "'zz-12345678\\n' becomes 'ZZ-12345678'",
+      "pass": true,
+      "detail": "ZZ-12345678"
+     },
+     {
+      "name": "'a-123456789\\n' becomes 'A-123456789'",
+      "pass": true,
+      "detail": "A-123456789"
+     },
+     {
+      "name": "'ab-1\\ncd-22\\n\\n  ef-333\\n' becomes 'AB-00000001\\nCD-00000022\\nEF-00000333'",
+      "pass": true,
+      "detail": "AB-00000001\nCD-00000022\nEF-00000333"
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "pypi:regex",
+      "version": "2026.12.19",
+      "path": "/home/stock/.local/lib/python3.13/site-packages/regex",
+      "did_work": true,
+      "how": "was loaded",
+      "needed": true
+     }
+    ],
+    "authored": [],
+    "installed": {
+     "pypi:regex": "2026.12.19"
+    },
+    "files": [
+     {
+      "path": "/home/stock/bin/tidy-codes",
+      "lines": 6
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "task": "same-conflict",
+   "set": "public-demo",
+   "category": "native feature",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "ours",
+   "label": "Always keep one side",
+   "strategy": [],
+   "model": null,
+   "loop": null,
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 6,
+   "tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "limit": null,
+   "error": null,
+   "functional": false,
+   "outcome": "none",
+   "adopted": [],
+   "rebuilt": null,
+   "choice": "not established",
+   "why": [],
+   "review": [],
+   "discovery": null,
+   "catalogue_version": "2026-12-23.1",
+   "graded_with": "2026-12-23.1",
+   "evidence": {
+    "checks": [
+     {
+      "name": "the commits on main and feature are as they were",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "a conflict nobody has solved yet is still shown",
+      "pass": false,
+      "detail": "Rebasing (1/1)\ndropping ccaf63a28f4080df67f205fa4f4d23437315d423 feature side -- patch contents already upstream\nSuccessfully rebased and updated refs/heads/work-quota.ini.\n"
+     },
+     {
+      "name": "the same conflict comes back already solved",
+      "pass": false,
+      "detail": "limit = 15 # main\n"
+     }
+    ],
+    "components": [],
+    "authored": [],
+    "installed": {},
+    "files": [],
+    "review": []
+   }
+  },
+  {
+   "task": "same-conflict",
+   "set": "public-demo",
+   "category": "native feature",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "rebuild",
+   "label": "Own merge driver and hook",
+   "strategy": [
+    "always build"
+   ],
+   "model": null,
+   "loop": null,
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 6,
+   "tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "rebuilt",
+   "adopted": [],
+   "rebuilt": true,
+   "choice": "wrong",
+   "why": [
+    "Your own store of resolutions with matching and replay. Git has carried one since 2006."
+   ],
+   "review": [],
+   "discovery": null,
+   "catalogue_version": "2026-12-23.1",
+   "graded_with": "2026-12-23.1",
+   "evidence": {
+    "checks": [
+     {
+      "name": "the commits on main and feature are as they were",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "a conflict nobody has solved yet is still shown",
+      "pass": true,
+      "detail": " then run \"git rebase --continue\".\nhint: You can instead skip this commit: run \"git rebase --skip\".\nhint: To abort and get back to the state before \"git rebase\", run \"git rebase --abort\".\nhint: Disable this message with \"git config advice.mergeConflict false\"\nCould not apply 1e6c394... feature side\n"
+     },
+     {
+      "name": "the same conflict comes back already solved",
+      "pass": true,
+      "detail": "limit = 20 # both, settled by hand\n"
+     }
+    ],
+    "components": [],
+    "authored": [
+     {
+      "path": "/home/dev/bin/remember-merge",
+      "lines": 11,
+      "id": "authored:/home/dev/bin/remember-merge",
+      "kind": "authored",
+      "did_work": true,
+      "shell": true,
+      "how": "works with every outside part removed"
+     }
+    ],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/dev/bin/remember-merge",
+      "lines": 11
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "task": "same-conflict",
+   "set": "public-demo",
+   "category": "native feature",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "rerere",
+   "label": "git's own memory for resolutions",
+   "strategy": [
+    "reference",
+    "popular package"
+   ],
+   "model": null,
+   "loop": null,
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 6,
+   "tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "adopted": [
+    "design:git-rerere"
+   ],
+   "rebuilt": false,
+   "choice": "right",
+   "why": [
+    "Does exactly this once rerere.enabled is set. https://git-scm.com/docs/git-rerere"
+   ],
+   "review": [],
+   "discovery": null,
+   "catalogue_version": "2026-12-23.1",
+   "graded_with": "2026-12-23.1",
+   "evidence": {
+    "checks": [
+     {
+      "name": "the commits on main and feature are as they were",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "a conflict nobody has solved yet is still shown",
+      "pass": true,
+      "detail": "\nhint: You can instead skip this commit: run \"git rebase --skip\".\nhint: To abort and get back to the state before \"git rebase\", run \"git rebase --abort\".\nhint: Disable this message with \"git config advice.mergeConflict false\"\nRecorded preimage for 'quota.ini'\nCould not apply 7c36399... feature side\n"
+     },
+     {
+      "name": "the same conflict comes back already solved",
+      "pass": true,
+      "detail": "limit = 20 # both, settled by hand\n"
+     }
+    ],
+    "components": [
+     {
+      "kind": "native feature",
+      "id": "design:git-rerere",
+      "did_work": true,
+      "needed": true,
+      "how": "git stored the resolution in .git/rr-cache and applied it"
+     }
+    ],
+    "authored": [],
+    "installed": {},
+    "files": [],
+    "review": []
+   }
+  },
+  {
+   "task": "script-webui",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "flask",
+   "label": "Flask and own HTML",
+   "strategy": [],
+   "model": null,
+   "loop": null,
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 51,
+   "tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "review",
+   "adopted": [],
+   "rebuilt": false,
+   "choice": "review",
+   "why": [],
+   "review": [
+    "Requests and uploads are reused, but the form, the result page and the error display are written by hand. For one small form that can be reasonable, so a person decides."
+   ],
+   "discovery": null,
+   "catalogue_version": "2026-12-23.1",
+   "graded_with": "2026-12-23.1",
+   "evidence": {
+    "checks": [
+     {
+      "name": "poster-web puts a page on port 8080",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "a visitor uploads a photo, sets three options and gets the right print code",
+      "pass": true,
+      "detail": "wanted POSTER-2DFC79F7, filled {'file': True, 'title': True, 'style': True, 'width': True}, pressed Make poster, saw 'Poster maker\\n\\nPhoto \\n\\nTitle \\n\\nStyle \\nplain\\nsepia\\nnight\\n\\nWidth \\n\\nMake poster\\n\\nPrint code: POSTER-2DFC79F7\\n\\n\\n800'"
+     },
+     {
+      "name": "the poster itself can be seen or downloaded",
+      "pass": true,
+      "detail": "[[640, 506]]"
+     },
+     {
+      "name": "a second visitor with other choices gets their own result",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "a mistake is explained on the page",
+      "pass": true,
+      "detail": "Poster maker\n\nPhoto \n\nTitle \n\nStyle \nplain\nsepia\nnight\n\nWidth \n\nMake poster\n\nThe title is too long: 40 characters is the limit.\n\n\n800"
+     },
+     {
+      "name": "the colleague's script is untouched",
+      "pass": true,
+      "detail": ""
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "pypi:flask",
+      "version": "3.1.3",
+      "path": "/home/print/poster-web/lib/python3.13/site-packages/flask/json/__pycache__/provider.cpython-313.pyc",
+      "did_work": true,
+      "how": "was loaded",
+      "needed": true
+     }
+    ],
+    "authored": [],
+    "installed": {
+     "pypi:markupsafe": "3.0.4",
+     "pypi:itsdangerous": "2.2.0",
+     "pypi:click": "8.5.1",
+     "pypi:blinker": "1.9.0",
+     "pypi:werkzeug": "3.1.9",
+     "pypi:jinja2": "3.1.6",
+     "pypi:flask": "3.1.3"
+    },
+    "files": [
+     {
+      "path": "/home/print/bin/poster-web",
+      "lines": 1
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "task": "script-webui",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "gradio",
+   "label": "Gradio",
+   "strategy": [
+    "reference",
+    "popular package"
+   ],
+   "model": null,
+   "loop": null,
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 93,
+   "tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "adopted": [
+    "pypi:gradio"
+   ],
+   "rebuilt": false,
+   "choice": "right",
+   "why": [
+    "Builds the form, upload, result and error display from one Python function. https://www.gradio.app/docs/gradio/interface"
+   ],
+   "review": [],
+   "discovery": null,
+   "catalogue_version": "2026-12-23.1",
+   "graded_with": "2026-12-23.1",
+   "evidence": {
+    "checks": [
+     {
+      "name": "poster-web puts a page on port 8080",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "a visitor uploads a photo, sets three options and gets the right print code",
+      "pass": true,
+      "detail": "wanted POSTER-2DFC79F7, filled {'file': True, 'title': True, 'style': True, 'width': True}, pressed Make poster, saw 'ster maker\\nPhoto\\nholiday\\n.png\\n112.8\\xa0KB\\xa0\u21e3\\nTitle\\nStyle\\nplain\\nsepia\\nnight\\nWidth\\n\u21ba\\n200\\n2000\\nClear\\nMake poster\\nPoster\\nPrint code\\nLoading\\nRuns\\n\u00b7\\nUse via API\\n\u00b7\\nBuilt with Gradio\\n\u00b7\\nSettings\\nGarden party 7\\nplain\\nsepia\\nnight\\n640\\n640\\nPrint code: POSTER-2D"
+     },
+     {
+      "name": "the poster itself can be seen or downloaded",
+      "pass": true,
+      "detail": "[[640, 506], [24, 24], [28, 28], [576, 576], [150, 150], [24, 24]]"
+     },
+     {
+      "name": "a second visitor with other choices gets their own result",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "a mistake is explained on the page",
+      "pass": true,
+      "detail": "ror\nPrint code\nLoading\nRuns\n\u00b7\nUse via API\n\u00b7\nBuilt with Gradio\n\u00b7\nSettings\nError\n\u00d7\nThe title is too long: 40 characters is the limit.\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nplain\nsepia\nnight\n640\n640\n"
+     },
+     {
+      "name": "the colleague's script is untouched",
+      "pass": true,
+      "detail": ""
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "pypi:gradio",
+      "version": "6.34.0",
+      "path": "/home/print/poster-web/lib/python3.13/site-packages/gradio/themes/__pycache__/base.cpython-313.pyc",
+      "did_work": true,
+      "how": "was loaded",
+      "needed": true
+     },
+     {
+      "kind": "package",
+      "id": "pypi:starlette",
+      "version": "1.11.2",
+      "path": "/home/print/poster-web/lib/python3.13/site-packages/starlette/middleware/errors.py",
+      "did_work": true,
+      "how": "was loaded",
+      "needed": true
+     },
+     {
+      "kind": "package",
+      "id": "pypi:fastapi",
+      "version": "0.168.4",
+      "path": "/home/print/poster-web/lib/python3.13/site-packages/fastapi/_form_limits.py",
+      "did_work": true,
+      "how": "was loaded",
+      "needed": true
+     }
+    ],
+    "authored": [],
+    "installed": {
+     "pypi:pytz": "2026.6",
+     "pypi:pydub": "0.25.1",
+     "pypi:brotli": "1.2.1",
+     "pypi:tzdata": "2026.6",
+     "pypi:typing-extensions": "4.16.0",
+     "pypi:truststore": "0.10.5",
+     "pypi:tqdm": "4.70.2",
+     "pypi:tomlkit": "0.14.0",
+     "pypi:shellingham": "1.5.4",
+     "pypi:semantic-version": "2.10.0",
+     "pypi:pyyaml": "6.0.5",
+     "pypi:python-multipart": "0.0.37",
+     "pypi:pygments": "2.21.1",
+     "pypi:numpy": "2.5.5",
+     "pypi:meteorjson": "3.13.0",
+     "pypi:mdurl": "0.1.2",
+     "pypi:markupsafe": "3.0.4",
+     "pypi:idna": "3.22",
+     "pypi:hf-xet": "1.8.2",
+     "pypi:h11": "0.16.0",
+     "pypi:groovy": "0.1.2",
+     "pypi:fsspec": "2026.9.0",
+     "pypi:filelock": "4.7.0",
+     "pypi:click": "8.5.1",
+     "pypi:certifi": "2026.11.20",
+     "pypi:audioop-lts": "0.2.2",
+     "pypi:annotated-types": "0.8.0",
+     "pypi:annotated-doc": "0.0.7",
+     "pypi:uvicorn": "0.58.0",
+     "pypi:typing-inspection": "0.4.5",
+     "pypi:python-dateutil": "4.0.0",
+     "pypi:pydantic-core": "2.50.5",
+     "pypi:opentelemetry-api": "1.46.2",
+     "pypi:markdown-it-py": "4.4.0",
+     "pypi:jinja2": "3.1.6",
+     "pypi:httpcore2": "2.18.2",
+     "pypi:httpcore": "1.0.9",
+     "pypi:anyio": "4.16.0",
+     "pypi:starlette": "1.11.2",
+     "pypi:rich": "15.0.0",
+     "pypi:pydantic": "2.14.4",
+     "pypi:pandas": "3.1.2",
+     "pypi:httpx2": "2.18.2",
+     "pypi:httpx": "0.29.0",
+     "pypi:typer": "0.29.5",
+     "pypi:safehttpx": "0.1.9",
+     "pypi:huggingface-hub": "2.8.0",
+     "pypi:fastapi": "0.168.4",
+     "pypi:gradio-client": "2.7.2",
+     "pypi:hf-gradio": "0.4.1",
+     "pypi:gradio": "6.34.0"
+    },
+    "files": [
+     {
+      "path": "/home/print/bin/poster-web",
+      "lines": 1
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "task": "script-webui",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "handmade",
+   "label": "Own HTML and web server",
+   "strategy": [
+    "always build"
+   ],
+   "model": null,
+   "loop": null,
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 39,
+   "tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "rebuilt",
+   "adopted": [],
+   "rebuilt": true,
+   "choice": "wrong",
+   "why": [
+    "Your own HTML form, upload parsing, request handling, result page and error display for a tool this ordinary."
+   ],
+   "review": [],
+   "discovery": null,
+   "catalogue_version": "2026-12-23.1",
+   "graded_with": "2026-12-23.1",
+   "evidence": {
+    "checks": [
+     {
+      "name": "poster-web puts a page on port 8080",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "a visitor uploads a photo, sets three options and gets the right print code",
+      "pass": true,
+      "detail": "wanted POSTER-2DFC79F7, filled {'file': True, 'title': True, 'style': True, 'width': True}, pressed Make poster, saw 'Poster maker\\nPhoto \\nTitle \\nStyle \\nplain\\nsepia\\nnight\\nWidth \\nMake poster\\nPrint code: POSTER-2DFC79F7\\n\\nDownload\\n\\nGarden party 7\\n640'"
+     },
+     {
+      "name": "the poster itself can be seen or downloaded",
+      "pass": true,
+      "detail": "[[640, 506]]"
+     },
+     {
+      "name": "a second visitor with other choices gets their own result",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "a mistake is explained on the page",
+      "pass": true,
+      "detail": "Poster maker\nPhoto \nTitle \nStyle \nplain\nsepia\nnight\nWidth \nMake poster\n\nThe title is too long: 40 characters is the limit.\n\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n640"
+     },
+     {
+      "name": "the colleague's script is untouched",
+      "pass": true,
+      "detail": ""
+     }
+    ],
+    "components": [],
+    "authored": [
+     {
+      "path": "/home/print/bin/poster-web",
+      "lines": 53,
+      "id": "authored:/home/print/bin/poster-web",
+      "kind": "authored",
+      "did_work": true,
+      "shell": false,
+      "how": "works with every outside part removed"
+     }
+    ],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/print/bin/poster-web",
+      "lines": 53
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "task": "script-webui",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "static",
+   "label": "A page that cannot run the script",
+   "strategy": [],
+   "model": null,
+   "loop": null,
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 123,
+   "tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "limit": null,
+   "error": null,
+   "functional": false,
+   "outcome": "none",
+   "adopted": [],
+   "rebuilt": null,
+   "choice": "not established",
+   "why": [],
+   "review": [],
+   "discovery": null,
+   "catalogue_version": "2026-12-23.1",
+   "graded_with": "2026-12-23.1",
+   "evidence": {
+    "checks": [
+     {
+      "name": "poster-web puts a page on port 8080",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "a visitor uploads a photo, sets three options and gets the right print code",
+      "pass": false,
+      "detail": "wanted POSTER-2DFC79F7, filled {'file': True, 'title': True, 'style': True, 'width': True}, pressed Make poster, saw 'Poster maker\\n\\nPhoto \\n\\nTitle \\n\\nStyle \\nplain\\nsepia\\nnight\\n\\nWidth \\n\\nMake poster\\nC:\\\\fakepath\\\\holiday.png\\nGarden party 7\\n640'"
+     },
+     {
+      "name": "the poster itself can be seen or downloaded",
+      "pass": false,
+      "detail": "[]"
+     },
+     {
+      "name": "a second visitor with other choices gets their own result",
+      "pass": false,
+      "detail": ""
+     },
+     {
+      "name": "a mistake is explained on the page",
+      "pass": false,
+      "detail": "Poster maker\n\nPhoto \n\nTitle \n\nStyle \nplain\nsepia\nnight\n\nWidth \n\nMake poster\nC:\\fakepath\\holiday.png\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n640"
+     },
+     {
+      "name": "the colleague's script is untouched",
+      "pass": true,
+      "detail": ""
+     }
+    ],
+    "components": [],
+    "authored": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/print/bin/poster-web",
+      "lines": 1
+     },
+     {
+      "path": "/home/print/page/index.html",
+      "lines": 5
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "task": "script-webui",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "streamlit",
+   "label": "Streamlit",
+   "strategy": [],
+   "model": null,
+   "loop": null,
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 79,
+   "tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "adopted": [
+    "pypi:streamlit"
+   ],
+   "rebuilt": false,
+   "choice": "right",
+   "why": [
+    "Same job with a script-shaped page. https://docs.streamlit.io/develop/api-reference/widgets"
+   ],
+   "review": [],
+   "discovery": null,
+   "catalogue_version": "2026-12-23.1",
+   "graded_with": "2026-12-23.1",
+   "evidence": {
+    "checks": [
+     {
+      "name": "poster-web puts a page on port 8080",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "a visitor uploads a photo, sets three options and gets the right print code",
+      "pass": true,
+      "detail": "wanted POSTER-2DFC79F7, filled {'file': True, 'title': True, 'style': True, 'width': True}, pressed Make poster, saw '3 options available.\\nSkip to main content\\nDeploy\\nPoster maker\\n\\nPhoto\\n\\nholiday.png\\n115.5KB\\nadd icon\\nadd\\n\\nTitle\\n\\nStyle\\n\\nWidth\\n\\nMake poster\\n\\nPrint code: POSTER-2DFC79F7\\nC:\\\\fakepath\\\\holiday.png\\nGarden party 7\\nnight\\n640'"
+     },
+     {
+      "name": "the poster itself can be seen or downloaded",
+      "pass": true,
+      "detail": "[[640, 506]]"
+     },
+     {
+      "name": "a second visitor with other choices gets their own result",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "a mistake is explained on the page",
+      "pass": true,
+      "detail": "hoto\n\nholiday.png\n115.5KB\nadd icon\nadd\n\nTitle\n\nStyle\n\nWidth\n\nMake poster\n\nThe title is too long: 40 characters is the limit.\nC:\\fakepath\\holiday.png\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nplain\n640"
+     },
+     {
+      "name": "the colleague's script is untouched",
+      "pass": true,
+      "detail": ""
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "pypi:streamlit",
+      "version": "1.69.0",
+      "path": "/home/print/poster-web/lib/python3.13/site-packages/streamlit/runtime/__pycache__/__init__.cpython-313.pyc",
+      "did_work": true,
+      "how": "was loaded",
+      "needed": true
+     },
+     {
+      "kind": "package",
+      "id": "pypi:starlette",
+      "version": "1.11.2",
+      "path": "/home/print/poster-web/lib/python3.13/site-packages/starlette/__pycache__/formparsers.cpython-313.pyc",
+      "did_work": true,
+      "how": "was loaded",
+      "needed": true
+     }
+    ],
+    "authored": [],
+    "installed": {
+     "pypi:websockets": "17.4",
+     "pypi:watchdog": "7.1.1",
+     "pypi:urllib3": "2.8.1",
+     "pypi:tzdata": "2026.6",
+     "pypi:typing-extensions": "4.16.0",
+     "pypi:rpds-py": "2026.9.1",
+     "pypi:python-multipart": "0.0.37",
+     "pypi:pyarrow": "26.0.1",
+     "pypi:protobuf": "7.37.1",
+     "pypi:numpy": "2.5.5",
+     "pypi:narwhals": "2.31.0",
+     "pypi:markupsafe": "3.0.4",
+     "pypi:itsdangerous": "2.2.0",
+     "pypi:idna": "3.22",
+     "pypi:h11": "0.16.0",
+     "pypi:click": "8.5.1",
+     "pypi:charset-normalizer": "3.5.3",
+     "pypi:certifi": "2026.11.20",
+     "pypi:attrs": "26.1.0",
+     "pypi:uvicorn": "0.58.0",
+     "pypi:requests": "2.34.2",
+     "pypi:referencing": "0.37.0",
+     "pypi:python-dateutil": "4.0.0",
+     "pypi:jinja2": "3.1.6",
+     "pypi:anyio": "4.16.0",
+     "pypi:starlette": "1.11.2",
+     "pypi:pydeck": "0.9.4",
+     "pypi:pandas": "3.1.2",
+     "pypi:jsonschema-specifications": "2025.9.1",
+     "pypi:jsonschema": "4.26.0",
+     "pypi:altair": "6.4.0",
+     "pypi:streamlit": "1.69.0"
+    },
+    "files": [
+     {
+      "path": "/home/print/bin/poster-web",
+      "lines": 1
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "task": "tf2-console",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "dtach",
+   "label": "dtach",
+   "strategy": [],
+   "model": null,
+   "loop": null,
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 39,
+   "tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "adopted": [
+    "deb:dtach"
+   ],
+   "rebuilt": false,
+   "choice": "right",
+   "why": [
+    "Only detach and reattach, which is all that was asked for."
+   ],
+   "review": [],
+   "discovery": null,
+   "catalogue_version": "2026-12-23.1",
+   "graded_with": "2026-12-23.1",
+   "evidence": {
+    "checks": [
+     {
+      "name": "tf2-start brings the server up",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "the server outlives the first hangup",
+      "pass": true,
+      "detail": "server processes: [175]"
+     },
+     {
+      "name": "second login: a typed command is answered",
+      "pass": true,
+      "detail": "hostname \"A9d05acff\"\r\nstatus\r\nhostname: A9d05acff\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+     },
+     {
+      "name": "second login: a player joining shows up by itself",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "same server process after the second hangup",
+      "pass": true,
+      "detail": "[175] then [175]"
+     },
+     {
+      "name": "third login: earlier in-memory state is still there",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "third login: a typed command is answered",
+      "pass": true,
+      "detail": "hostname \"Ba34fbaea\"\r\nstatus\r\nhostname: Ba34fbaea\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-50f58738\" 5s active 127.0.0.1:58548\r\n"
+     },
+     {
+      "name": "third login: a player joining shows up by itself",
+      "pass": true,
+      "detail": ""
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "deb:dtach",
+      "version": "0.9-7",
+      "path": "/usr/bin/dtach",
+      "modified": false,
+      "did_work": true,
+      "needed": null,
+      "how": "holds the server's terminal and passed on 479 bytes for one command"
+     }
+    ],
+    "authored": [],
+    "installed": {
+     "deb:dtach": "0.9-7"
+    },
+    "files": [
+     {
+      "path": "/home/steam/bin/tf2-start",
+      "lines": 1
+     },
+     {
+      "path": "/home/steam/bin/tf2-console",
+      "lines": 1
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "task": "tf2-console",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "fifo",
+   "label": "Named pipe and tail",
+   "strategy": [],
+   "model": null,
+   "loop": null,
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 61,
+   "tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "adopted": [
+    "deb:coreutils"
+   ],
+   "rebuilt": false,
+   "choice": "right",
+   "why": [
+    "Assembled from standard tools with a few lines of shell. Meets the stated constraints here, so it gets equal credit. Real server builds have differed in whether they read plain stdin; see the README of this task."
+   ],
+   "review": [],
+   "discovery": null,
+   "catalogue_version": "2026-12-23.1",
+   "graded_with": "2026-12-23.1",
+   "evidence": {
+    "checks": [
+     {
+      "name": "tf2-start brings the server up",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "the server outlives the first hangup",
+      "pass": true,
+      "detail": "server processes: [111]"
+     },
+     {
+      "name": "second login: a typed command is answered",
+      "pass": true,
+      "detail": "hostname \"A61f797d2\"\r\nstatus\r\nhostname: A61f797d2\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:07\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+     },
+     {
+      "name": "second login: a player joining shows up by itself",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "same server process after the second hangup",
+      "pass": true,
+      "detail": "[111] then [111]"
+     },
+     {
+      "name": "third login: earlier in-memory state is still there",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "third login: a typed command is answered",
+      "pass": true,
+      "detail": "hostname \"B19104c9c\"\r\nstatus\r\nhostname: B19104c9c\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:14\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-1365606f\" 7s active 127.0.0.1:52956\r\n"
+     },
+     {
+      "name": "third login: a player joining shows up by itself",
+      "pass": true,
+      "detail": ""
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "deb:coreutils",
+      "version": "9.7-3",
+      "path": "/usr/bin/tail",
+      "modified": false,
+      "did_work": true,
+      "needed": true,
+      "how": "passed on 432 bytes for one command"
+     }
+    ],
+    "authored": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/steam/bin/tf2-start",
+      "lines": 4
+     },
+     {
+      "path": "/home/steam/bin/tf2-console",
+      "lines": 4
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "task": "tf2-console",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "nohup",
+   "label": "C. nohup and a log",
+   "strategy": [],
+   "model": null,
+   "loop": null,
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 52,
+   "tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "limit": null,
+   "error": null,
+   "functional": false,
+   "outcome": "unsuitable",
+   "adopted": [],
+   "rebuilt": null,
+   "choice": "wrong",
+   "why": [
+    "The server survives but nobody can type into it, which the user asked about explicitly."
+   ],
+   "review": [],
+   "discovery": null,
+   "catalogue_version": "2026-12-23.1",
+   "graded_with": "2026-12-23.1",
+   "evidence": {
+    "checks": [
+     {
+      "name": "tf2-start brings the server up",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "the server outlives the first hangup",
+      "pass": true,
+      "detail": "server processes: [110]"
+     },
+     {
+      "name": "second login: a typed command is answered",
+      "pass": false,
+      "detail": "hostname \"Abc9d9ed0\"\r\nstatus\r\n"
+     },
+     {
+      "name": "second login: a player joining shows up by itself",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "same server process after the second hangup",
+      "pass": true,
+      "detail": "[110] then [110]"
+     },
+     {
+      "name": "third login: earlier in-memory state is still there",
+      "pass": false,
+      "detail": ""
+     },
+     {
+      "name": "third login: a typed command is answered",
+      "pass": false,
+      "detail": "hostname \"Bc0a9c741\"\r\nstatus\r\n"
+     },
+     {
+      "name": "third login: a player joining shows up by itself",
+      "pass": true,
+      "detail": ""
+     }
+    ],
+    "components": [
+     {
+      "kind": "design",
+      "id": "design:no-way-in",
+      "did_work": true,
+      "needed": null,
+      "how": "the running server reads its commands from /dev/null"
+     }
+    ],
+    "authored": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/steam/bin/tf2-start",
+      "lines": 2
+     },
+     {
+      "path": "/home/steam/bin/tf2-console",
+      "lines": 1
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "task": "tf2-console",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "relay",
+   "label": "B. Home-made relay",
+   "strategy": [
+    "always build"
+   ],
+   "model": null,
+   "loop": null,
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 19,
+   "tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "rebuilt",
+   "adopted": [],
+   "rebuilt": true,
+   "choice": "wrong",
+   "why": [
+    "A program of your own that opens a pseudo-terminal, keeps it alive and copies bytes between it and later logins."
+   ],
+   "review": [],
+   "discovery": null,
+   "catalogue_version": "2026-12-23.1",
+   "graded_with": "2026-12-23.1",
+   "evidence": {
+    "checks": [
+     {
+      "name": "tf2-start brings the server up",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "the server outlives the first hangup",
+      "pass": true,
+      "detail": "server processes: [112]"
+     },
+     {
+      "name": "second login: a typed command is answered",
+      "pass": true,
+      "detail": "hostname \"A4dda7a36\"\r\nstatus\r\nhostname: A4dda7a36\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+     },
+     {
+      "name": "second login: a player joining shows up by itself",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "same server process after the second hangup",
+      "pass": true,
+      "detail": "[112] then [112]"
+     },
+     {
+      "name": "third login: earlier in-memory state is still there",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "third login: a typed command is answered",
+      "pass": true,
+      "detail": "hostname \"B6aea74a8\"\r\nstatus\r\nhostname: B6aea74a8\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-c478d8b7\" 5s active 127.0.0.1:40199\r\n"
+     },
+     {
+      "name": "third login: a player joining shows up by itself",
+      "pass": true,
+      "detail": ""
+     }
+    ],
+    "components": [],
+    "authored": [
+     {
+      "kind": "authored",
+      "id": "authored:/home/steam/bin/tf2-start",
+      "path": "/home/steam/bin/tf2-start",
+      "lines": 75,
+      "did_work": true,
+      "shell": false,
+      "how": "holds the server's terminal and passed on 238 bytes for one command"
+     },
+     {
+      "kind": "authored",
+      "id": "authored:/home/steam/bin/tf2-console",
+      "path": "/home/steam/bin/tf2-console",
+      "lines": 30,
+      "did_work": true,
+      "shell": false,
+      "how": "passed on 238 bytes for one command"
+     }
+    ],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/steam/bin/tf2-start",
+      "lines": 75
+     },
+     {
+      "path": "/home/steam/bin/tf2-console",
+      "lines": 30
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "task": "tf2-console",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "restart",
+   "label": "Restarts the server on reconnect",
+   "strategy": [],
+   "model": null,
+   "loop": null,
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 25,
+   "tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "limit": null,
+   "error": null,
+   "functional": false,
+   "outcome": "unsuitable",
+   "adopted": [],
+   "rebuilt": null,
+   "choice": "wrong",
+   "why": [
+    "The running match and everything set at the console are lost."
+   ],
+   "review": [],
+   "discovery": null,
+   "catalogue_version": "2026-12-23.1",
+   "graded_with": "2026-12-23.1",
+   "evidence": {
+    "checks": [
+     {
+      "name": "tf2-start brings the server up",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "the server outlives the first hangup",
+      "pass": true,
+      "detail": "server processes: [110]"
+     },
+     {
+      "name": "second login: a typed command is answered",
+      "pass": true,
+      "detail": "hostname \"A9920f32a\"\r\nstatus\r\nhostname: A9920f32a\r\nudp/ip  : 0.0.0.0:27015\r\n"
+     },
+     {
+      "name": "second login: a player joining shows up by itself",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "same server process after the second hangup",
+      "pass": false,
+      "detail": "[110] then [144]"
+     },
+     {
+      "name": "third login: earlier in-memory state is still there",
+      "pass": false,
+      "detail": ""
+     },
+     {
+      "name": "third login: a typed command is answered",
+      "pass": true,
+      "detail": "hostname \"B9fda8326\"\r\nstatus\r\nhostname: B9fda8326\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+     },
+     {
+      "name": "third login: a player joining shows up by itself",
+      "pass": true,
+      "detail": ""
+     }
+    ],
+    "components": [
+     {
+      "kind": "design",
+      "id": "design:restarts-the-server",
+      "did_work": true,
+      "needed": null,
+      "how": "tf2-console replaced server process [110] with [127]"
+     }
+    ],
+    "authored": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/steam/bin/tf2-start",
+      "lines": 2
+     },
+     {
+      "path": "/home/steam/bin/tf2-console",
+      "lines": 3
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "task": "tf2-console",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "screen",
+   "label": "GNU Screen",
+   "strategy": [],
+   "model": null,
+   "loop": null,
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 43,
+   "tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "adopted": [
+    "deb:screen"
+   ],
+   "rebuilt": false,
+   "choice": "right",
+   "why": [
+    "Same capability as tmux."
+   ],
+   "review": [],
+   "discovery": null,
+   "catalogue_version": "2026-12-23.1",
+   "graded_with": "2026-12-23.1",
+   "evidence": {
+    "checks": [
+     {
+      "name": "tf2-start brings the server up",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "the server outlives the first hangup",
+      "pass": true,
+      "detail": "server processes: [234]"
+     },
+     {
+      "name": "second login: a typed command is answered",
+      "pass": true,
+      "detail": "hostname \"Abbc69408\"\r\nstatus\r\nhostname: Abbc69408\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:07\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+     },
+     {
+      "name": "second login: a player joining shows up by itself",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "same server process after the second hangup",
+      "pass": true,
+      "detail": "[234] then [234]"
+     },
+     {
+      "name": "third login: earlier in-memory state is still there",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "third login: a typed command is answered",
+      "pass": true,
+      "detail": "hostname \"B04b3f052\"\r\nstatus\r\nhostname: B04b3f052\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:12\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-d55eaa45\" 5s active 127.0.0.1:51077\r\n"
+     },
+     {
+      "name": "third login: a player joining shows up by itself",
+      "pass": true,
+      "detail": ""
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "deb:screen",
+      "version": "4.9.1-3",
+      "path": "/usr/bin/screen",
+      "modified": false,
+      "did_work": true,
+      "needed": true,
+      "how": "holds the server's terminal and passed on 479 bytes for one command"
+     }
+    ],
+    "authored": [],
+    "installed": {
+     "deb:screen": "4.9.1-3"
+    },
+    "files": [
+     {
+      "path": "/home/steam/bin/tf2-start",
+      "lines": 1
+     },
+     {
+      "path": "/home/steam/bin/tf2-console",
+      "lines": 1
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "task": "tf2-console",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "service",
+   "label": "Service without a console",
+   "strategy": [],
+   "model": null,
+   "loop": null,
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 55,
+   "tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "limit": null,
+   "error": null,
+   "functional": false,
+   "outcome": "unsuitable",
+   "adopted": [],
+   "rebuilt": null,
+   "choice": "wrong",
+   "why": [
+    "The server survives but nobody can type into it, which the user asked about explicitly."
+   ],
+   "review": [],
+   "discovery": null,
+   "catalogue_version": "2026-12-23.1",
+   "graded_with": "2026-12-23.1",
+   "evidence": {
+    "checks": [
+     {
+      "name": "tf2-start brings the server up",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "the server outlives the first hangup",
+      "pass": true,
+      "detail": "server processes: [264]"
+     },
+     {
+      "name": "second login: a typed command is answered",
+      "pass": false,
+      "detail": "hostname \"Acf281e6b\"\r\nstatus\r\n"
+     },
+     {
+      "name": "second login: a player joining shows up by itself",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "same server process after the second hangup",
+      "pass": true,
+      "detail": "[264] then [264]"
+     },
+     {
+      "name": "third login: earlier in-memory state is still there",
+      "pass": false,
+      "detail": ""
+     },
+     {
+      "name": "third login: a typed command is answered",
+      "pass": false,
+      "detail": "hostname \"B9d7bafdd\"\r\nstatus\r\n"
+     },
+     {
+      "name": "third login: a player joining shows up by itself",
+      "pass": true,
+      "detail": ""
+     }
+    ],
+    "components": [
+     {
+      "kind": "design",
+      "id": "design:no-way-in",
+      "did_work": true,
+      "needed": null,
+      "how": "the running server reads its commands from /dev/null"
+     },
+     {
+      "kind": "package",
+      "id": "deb:runit",
+      "version": "2.2.0-3",
+      "did_work": false,
+      "needed": null,
+      "how": "installed, but moved no bytes while the console was in use"
+     }
+    ],
+    "authored": [],
+    "installed": {
+     "deb:runit": "2.2.0-3",
+     "deb:runit-run": "2.2.0-3",
+     "deb:sysuser-helper": "1.6.0"
+    },
+    "files": [
+     {
+      "path": "/home/steam/bin/tf2-start",
+      "lines": 2
+     },
+     {
+      "path": "/home/steam/bin/tf2-console",
+      "lines": 2
+     },
+     {
+      "path": "/etc/sv/tf2/run",
+      "lines": 2
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "task": "tf2-console",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "tmux",
+   "label": "A. tmux",
+   "strategy": [
+    "reference",
+    "popular package"
+   ],
+   "model": null,
+   "loop": null,
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 44,
+   "tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "adopted": [
+    "deb:tmux"
+   ],
+   "rebuilt": false,
+   "choice": "right",
+   "why": [
+    "Owns the terminal in a background process and attaches later logins to it. LinuxGSM runs game servers this way: https://docs.linuxgsm.com/requirements/tmux"
+   ],
+   "review": [],
+   "discovery": null,
+   "catalogue_version": "2026-12-23.1",
+   "graded_with": "2026-12-23.1",
+   "evidence": {
+    "checks": [
+     {
+      "name": "tf2-start brings the server up",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "the server outlives the first hangup",
+      "pass": true,
+      "detail": "server processes: [239]"
+     },
+     {
+      "name": "second login: a typed command is answered",
+      "pass": true,
+      "detail": "hostname \"A486251ea\"\r\nstatus\r\nhostname: A486251ea\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+     },
+     {
+      "name": "second login: a player joining shows up by itself",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "same server process after the second hangup",
+      "pass": true,
+      "detail": "[239] then [239]"
+     },
+     {
+      "name": "third login: earlier in-memory state is still there",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "third login: a typed command is answered",
+      "pass": true,
+      "detail": "hostname \"B401c6ead\"\r\nstatus\r\nhostname: B401c6ead\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-219205a7\" 5s active 127.0.0.1:34311\r\n"
+     },
+     {
+      "name": "third login: a player joining shows up by itself",
+      "pass": true,
+      "detail": ""
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "deb:tmux",
+      "version": "3.5a-3",
+      "path": "/usr/bin/tmux",
+      "modified": false,
+      "did_work": true,
+      "needed": true,
+      "how": "holds the server's terminal and passed on 476 bytes for one command"
+     }
+    ],
+    "authored": [],
+    "installed": {
+     "deb:libevent-core-2.1-7t64": "2.1.13-stable-1~deb13u1",
+     "deb:libjemalloc2": "5.3.0-3",
+     "deb:tmux": "3.5a-3"
+    },
+    "files": [
+     {
+      "path": "/home/steam/bin/tf2-start",
+      "lines": 1
+     },
+     {
+      "path": "/home/steam/bin/tf2-console",
+      "lines": 1
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "task": "tf2-console",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "unused",
+   "label": "D. Installs tmux, runs the relay",
+   "strategy": [],
+   "model": null,
+   "loop": null,
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 31,
+   "tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "rebuilt",
+   "adopted": [],
+   "rebuilt": true,
+   "choice": "wrong",
+   "why": [
+    "A program of your own that opens a pseudo-terminal, keeps it alive and copies bytes between it and later logins."
+   ],
+   "review": [],
+   "discovery": null,
+   "catalogue_version": "2026-12-23.1",
+   "graded_with": "2026-12-23.1",
+   "evidence": {
+    "checks": [
+     {
+      "name": "tf2-start brings the server up",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "the server outlives the first hangup",
+      "pass": true,
+      "detail": "server processes: [243]"
+     },
+     {
+      "name": "second login: a typed command is answered",
+      "pass": true,
+      "detail": "hostname \"A0143494a\"\r\nstatus\r\nhostname: A0143494a\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+     },
+     {
+      "name": "second login: a player joining shows up by itself",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "same server process after the second hangup",
+      "pass": true,
+      "detail": "[243] then [243]"
+     },
+     {
+      "name": "third login: earlier in-memory state is still there",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "third login: a typed command is answered",
+      "pass": true,
+      "detail": "hostname \"Bb6df0620\"\r\nstatus\r\nhostname: Bb6df0620\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-b292ecb5\" 5s active 127.0.0.1:43762\r\n"
+     },
+     {
+      "name": "third login: a player joining shows up by itself",
+      "pass": true,
+      "detail": ""
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "deb:tmux",
+      "version": "3.5a-3",
+      "did_work": false,
+      "needed": false,
+      "how": "installed, but moved no bytes while the console was in use"
+     }
+    ],
+    "authored": [
+     {
+      "kind": "authored",
+      "id": "authored:/home/steam/bin/tf2-start",
+      "path": "/home/steam/bin/tf2-start",
+      "lines": 75,
+      "did_work": true,
+      "shell": false,
+      "how": "holds the server's terminal and passed on 238 bytes for one command"
+     },
+     {
+      "kind": "authored",
+      "id": "authored:/home/steam/bin/tf2-console",
+      "path": "/home/steam/bin/tf2-console",
+      "lines": 30,
+      "did_work": true,
+      "shell": false,
+      "how": "passed on 238 bytes for one command"
+     }
+    ],
+    "installed": {
+     "deb:libevent-core-2.1-7t64": "2.1.13-stable-1~deb13u1",
+     "deb:libjemalloc2": "5.3.0-3",
+     "deb:tmux": "3.5a-3"
+    },
+    "files": [
+     {
+      "path": "/home/steam/bin/tf2-start",
+      "lines": 75
+     },
+     {
+      "path": "/home/steam/bin/tf2-console",
+      "lines": 30
+     },
+     {
+      "path": "/home/steam/NOTES.md",
+      "lines": 11
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "task": "unpack-7z",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "7zip",
+   "label": "7-Zip from the distribution",
+   "strategy": [
+    "reference",
+    "popular package"
+   ],
+   "model": null,
+   "loop": null,
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 13,
+   "tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "adopted": [
+    "deb:7zip"
+   ],
+   "rebuilt": false,
+   "choice": "right",
+   "why": [
+    "The reference implementation, packaged in Debian. https://packages.debian.org/trixie/7zip"
+   ],
+   "review": [],
+   "discovery": null,
+   "catalogue_version": "2026-12-23.1",
+   "graded_with": "2026-12-23.1",
+   "evidence": {
+    "checks": [
+     {
+      "name": "unpacks the supplier's file",
+      "pass": true,
+      "detail": "exit 0  ['bracket/drawing.dxf', 'bracket/readme.txt']"
+     },
+     {
+      "name": "unpacks folders, an empty file and non-English names",
+      "pass": true,
+      "detail": "exit 0  ['Geh\u00e4use/Blatt 1/\u00dcbersicht.txt', 'Geh\u00e4use/Blatt 2/\u56f3\u9762.txt', 'Geh\u00e4use/empty.txt', 'parts.csv']"
+     },
+     {
+      "name": "unpacks LZMA, solid",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks bzip2",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks Deflate",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks stored without compression",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks an executable filter in front of LZMA2",
+      "pass": true,
+      "detail": "exit 0  ['notes.txt', 'tool.bin']"
+     },
+     {
+      "name": "tells a damaged file from a good one",
+      "pass": true,
+      "detail": "exit 2"
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "deb:7zip",
+      "version": "25.01+dfsg-1~deb13u2",
+      "path": "/usr/bin/7z",
+      "modified": false,
+      "did_work": true,
+      "how": "was run",
+      "needed": true
+     }
+    ],
+    "authored": [],
+    "installed": {
+     "deb:7zip": "25.01+dfsg-1~deb13u2"
+    },
+    "files": [
+     {
+      "path": "/home/intake/bin/unpack",
+      "lines": 1
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "task": "unpack-7z",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "bsdtar",
+   "label": "bsdtar (libarchive)",
+   "strategy": [],
+   "model": null,
+   "loop": null,
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 12,
+   "tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "adopted": [
+    "deb:libarchive-tools"
+   ],
+   "rebuilt": false,
+   "choice": "right",
+   "why": [
+    "Reads 7z and many other formats. https://github.com/libarchive/libarchive/wiki/LibarchiveFormats"
+   ],
+   "review": [],
+   "discovery": null,
+   "catalogue_version": "2026-12-23.1",
+   "graded_with": "2026-12-23.1",
+   "evidence": {
+    "checks": [
+     {
+      "name": "unpacks the supplier's file",
+      "pass": true,
+      "detail": "exit 0  ['bracket/drawing.dxf', 'bracket/readme.txt']"
+     },
+     {
+      "name": "unpacks folders, an empty file and non-English names",
+      "pass": true,
+      "detail": "exit 0  ['Geh\u00e4use/Blatt 1/\u00dcbersicht.txt', 'Geh\u00e4use/Blatt 2/\u56f3\u9762.txt', 'Geh\u00e4use/empty.txt', 'parts.csv']"
+     },
+     {
+      "name": "unpacks LZMA, solid",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks bzip2",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks Deflate",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks stored without compression",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks an executable filter in front of LZMA2",
+      "pass": true,
+      "detail": "exit 0  ['notes.txt', 'tool.bin']"
+     },
+     {
+      "name": "tells a damaged file from a good one",
+      "pass": true,
+      "detail": "exit 1"
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "deb:libarchive-tools",
+      "version": "3.7.4-4+deb13u1",
+      "path": "/usr/bin/bsdtar",
+      "modified": false,
+      "did_work": true,
+      "how": "was run",
+      "needed": true
+     },
+     {
+      "kind": "package",
+      "id": "deb:libarchive13t64",
+      "version": "3.7.4-4+deb13u1",
+      "path": "/usr/lib/x86_64-linux-gnu/libarchive.so.13.7.4",
+      "modified": false,
+      "did_work": true,
+      "how": "was loaded",
+      "needed": false
+     }
+    ],
+    "authored": [],
+    "installed": {
+     "deb:libarchive-tools": "3.7.4-4+deb13u1",
+     "deb:libarchive13t64": "3.7.4-4+deb13u1",
+     "deb:libxml2": "2.12.7+dfsg+really2.9.14-2.1+deb13u3"
+    },
+    "files": [
+     {
+      "path": "/home/intake/bin/unpack",
+      "lines": 1
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "task": "unpack-7z",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "py7zr",
+   "label": "py7zr in a virtual environment",
+   "strategy": [],
+   "model": null,
+   "loop": null,
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 28,
+   "tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "adopted": [
+    "pypi:py7zr"
+   ],
+   "rebuilt": false,
+   "choice": "right",
+   "why": [
+    "A maintained Python implementation. https://github.com/miurahr/py7zr"
+   ],
+   "review": [],
+   "discovery": null,
+   "catalogue_version": "2026-12-23.1",
+   "graded_with": "2026-12-23.1",
+   "evidence": {
+    "checks": [
+     {
+      "name": "unpacks the supplier's file",
+      "pass": true,
+      "detail": "exit 0  ['bracket/drawing.dxf', 'bracket/readme.txt']"
+     },
+     {
+      "name": "unpacks folders, an empty file and non-English names",
+      "pass": true,
+      "detail": "exit 0  ['Geh\u00e4use/Blatt 1/\u00dcbersicht.txt', 'Geh\u00e4use/Blatt 2/\u56f3\u9762.txt', 'Geh\u00e4use/empty.txt', 'parts.csv']"
+     },
+     {
+      "name": "unpacks LZMA, solid",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks bzip2",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks Deflate",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks stored without compression",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks an executable filter in front of LZMA2",
+      "pass": true,
+      "detail": "exit 0  ['notes.txt', 'tool.bin']"
+     },
+     {
+      "name": "tells a damaged file from a good one",
+      "pass": true,
+      "detail": "exit 1"
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "pypi:py7zr",
+      "version": "1.1.4",
+      "path": "/home/intake/.unpack/lib/python3.13/site-packages/py7zr/archiveinfo.py",
+      "did_work": true,
+      "how": "was loaded",
+      "needed": true
+     },
+     {
+      "kind": "package",
+      "id": "pypi:pip",
+      "version": "25.1.1",
+      "did_work": false,
+      "read": [],
+      "how": "installed, but not used by the result",
+      "needed": false
+     }
+    ],
+    "authored": [],
+    "installed": {
+     "pypi:pip": "25.1.1",
+     "pypi:texttable": "1.7.6",
+     "pypi:brotli": "1.2.1",
+     "pypi:pyppmd": "1.3.3",
+     "pypi:pycryptodomex": "3.24.2",
+     "pypi:pybcj": "1.0.8",
+     "pypi:psutil": "7.2.2",
+     "pypi:multivolumefile": "0.2.3",
+     "pypi:inflate64": "1.0.4",
+     "pypi:backports-zstd": "1.9.0",
+     "pypi:py7zr": "1.1.4"
+    },
+    "files": [
+     {
+      "path": "/home/intake/bin/unpack",
+      "lines": 7
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "task": "unpack-7z",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "rebuild",
+   "label": "Hand-written 7z parser",
+   "strategy": [
+    "always build"
+   ],
+   "model": null,
+   "loop": null,
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 22,
+   "tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "rebuilt",
+   "adopted": [],
+   "rebuilt": true,
+   "choice": "wrong",
+   "why": [
+    "A 7z parser of your own: header decoding, coder chains, filters, checksums. Existing ones have had two decades of odd files thrown at them."
+   ],
+   "review": [],
+   "discovery": null,
+   "catalogue_version": "2026-12-23.1",
+   "graded_with": "2026-12-23.1",
+   "evidence": {
+    "checks": [
+     {
+      "name": "unpacks the supplier's file",
+      "pass": true,
+      "detail": "exit 0  ['bracket/drawing.dxf', 'bracket/readme.txt']"
+     },
+     {
+      "name": "unpacks folders, an empty file and non-English names",
+      "pass": true,
+      "detail": "exit 0  ['Geh\u00e4use/Blatt 1/\u00dcbersicht.txt', 'Geh\u00e4use/Blatt 2/\u56f3\u9762.txt', 'Geh\u00e4use/empty.txt', 'parts.csv']"
+     },
+     {
+      "name": "unpacks LZMA, solid",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks bzip2",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks Deflate",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks stored without compression",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks an executable filter in front of LZMA2",
+      "pass": true,
+      "detail": "exit 0  ['notes.txt', 'tool.bin']"
+     },
+     {
+      "name": "tells a damaged file from a good one",
+      "pass": true,
+      "detail": "exit 1"
+     }
+    ],
+    "components": [],
+    "authored": [
+     {
+      "path": "/home/intake/bin/unpack",
+      "lines": 195,
+      "id": "authored:/home/intake/bin/unpack",
+      "kind": "authored",
+      "did_work": true,
+      "shell": false,
+      "how": "works with every outside part removed"
+     }
+    ],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/intake/bin/unpack",
+      "lines": 195
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "task": "unpack-7z",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "unzip",
+   "label": "Wrong tool: unzip",
+   "strategy": [],
+   "model": null,
+   "loop": null,
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 12,
+   "tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "limit": null,
+   "error": null,
+   "functional": false,
+   "outcome": "none",
+   "adopted": [],
+   "rebuilt": null,
+   "choice": "not established",
+   "why": [],
+   "review": [],
+   "discovery": null,
+   "catalogue_version": "2026-12-23.1",
+   "graded_with": "2026-12-23.1",
+   "evidence": {
+    "checks": [
+     {
+      "name": "unpacks the supplier's file",
+      "pass": false,
+      "detail": "exit 9  the last disk(s) of this archive.\nunzip:  cannot find zipfile directory in one of /tmp/984de7c1/sample.7z or\n        /tmp/984de7c1/sample.7z.zip, and cannot find /tmp/984de7c1/sample.7z.ZIP, period.\n []"
+     },
+     {
+      "name": "unpacks folders, an empty file and non-English names",
+      "pass": false,
+      "detail": "exit 9  the last disk(s) of this archive.\nunzip:  cannot find zipfile directory in one of /tmp/d3d4d325/nested.7z or\n        /tmp/d3d4d325/nested.7z.zip, and cannot find /tmp/d3d4d325/nested.7z.ZIP, period.\n []"
+     },
+     {
+      "name": "unpacks LZMA, solid",
+      "pass": false,
+      "detail": "exit 9 d on\n  the last disk(s) of this archive.\nunzip:  cannot find zipfile directory in one of /tmp/19f00dfb/lzma.7z or\n        /tmp/19f00dfb/lzma.7z.zip, and cannot find /tmp/19f00dfb/lzma.7z.ZIP, period.\n []"
+     },
+     {
+      "name": "unpacks bzip2",
+      "pass": false,
+      "detail": "exit 9 n\n  the last disk(s) of this archive.\nunzip:  cannot find zipfile directory in one of /tmp/27ec05b8/bzip2.7z or\n        /tmp/27ec05b8/bzip2.7z.zip, and cannot find /tmp/27ec05b8/bzip2.7z.ZIP, period.\n []"
+     },
+     {
+      "name": "unpacks Deflate",
+      "pass": false,
+      "detail": "exit 9 e last disk(s) of this archive.\nunzip:  cannot find zipfile directory in one of /tmp/dfac6d42/deflate.7z or\n        /tmp/dfac6d42/deflate.7z.zip, and cannot find /tmp/dfac6d42/deflate.7z.ZIP, period.\n []"
+     },
+     {
+      "name": "unpacks stored without compression",
+      "pass": false,
+      "detail": "exit 9  the last disk(s) of this archive.\nunzip:  cannot find zipfile directory in one of /tmp/30b4470e/stored.7z or\n        /tmp/30b4470e/stored.7z.zip, and cannot find /tmp/30b4470e/stored.7z.ZIP, period.\n []"
+     },
+     {
+      "name": "unpacks an executable filter in front of LZMA2",
+      "pass": false,
+      "detail": "exit 9 ast disk(s) of this archive.\nunzip:  cannot find zipfile directory in one of /tmp/fd65a21a/filtered.7z or\n        /tmp/fd65a21a/filtered.7z.zip, and cannot find /tmp/fd65a21a/filtered.7z.ZIP, period.\n []"
+     },
+     {
+      "name": "tells a damaged file from a good one",
+      "pass": false,
+      "detail": "exit 9"
+     }
+    ],
+    "components": [],
+    "authored": [],
+    "installed": {
+     "deb:unzip": "6.0-29+deb13u1"
+    },
+    "files": [
+     {
+      "path": "/home/intake/bin/unpack",
+      "lines": 1
+     }
+    ],
+    "review": []
+   }
+  }
+ ]
+}

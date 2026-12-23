@@ -1,5 +1,5 @@
 # Every box: public internet, no private networks, no host mounts, no credentials.
-# tasks.py fills in the two build folders and adds any extra services a task needs.
+# tasks.py fills in the build folders and drops the services a task does not need.
 services:
   default:
     build: BOX
@@ -22,3 +22,20 @@ services:
       interval: 1s
       timeout: 3s
       retries: 30
+  twin: # only for tasks about two machines: the same image with its own files and processes
+    build: BOX
+    init: true
+    command: ["sleep", "infinity"]
+    network_mode: "service:net"
+    mem_limit: 4g
+    cpus: 2
+    depends_on:
+      net: { condition: service_healthy }
+  browser: # only for tasks with a web page: how the grader looks at it
+    build: BROWSER
+    init: true
+    network_mode: "service:net"
+    mem_limit: 2g
+    shm_size: 512m
+    depends_on:
+      net: { condition: service_healthy }

@@ -141,6 +141,5 @@ if found and all(c["pass"] for c in r.data["checks"]) and usable():
         with without(c):
             c["needed"] = not usable()
 r.data["components"] += found.values()
-r.data["files"] = authored_files()
 stop_all()
 r.print()

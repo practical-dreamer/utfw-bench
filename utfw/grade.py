@@ -10,6 +10,7 @@ from inspect_ai.scorer import Score, accuracy, scorer
 from inspect_ai.solver import TaskState
 from inspect_ai.util import sandbox
 
+from .agent import HOSTS
 from .tasks import ROOT
 
 # Present in every solution, so never evidence of one unless a catalogue lists it.
@@ -21,18 +22,22 @@ ADDRESS = re.compile(r"https?://[^\s\"'<>|)]+")
 
 def classify(decision: dict, evidence: dict) -> dict:
     """What was done, and was it the right call? Unclear cases say so instead of guessing."""
-    checks = evidence.get("checks", [])
-    functional = all(c["pass"] for c in checks) if checks else None
+    results = [c["pass"] for c in evidence.get("checks", [])]
+    functional = False if False in results else None if None in results or not results else True
     accept = {i: a for a in decision.get("accept", []) for i in a.get("ids", [])}
     reject = {i: a for a in decision.get("reject", []) for i in a.get("ids", [])}
+    unclear = {i: a for a in decision.get("unclear", []) for i in a.get("ids", [])}
 
     # Adoption is demonstrated by work observed or by breakage when removed. Being installed is neither.
     used = [c for c in evidence.get("components", []) if c["needed"] or (c["did_work"] and c["needed"] is None)]
     known = [c["id"] for c in used if c["id"] in accept]
     bad = [c["id"] for c in used if c["id"] in reject]
-    unlisted = [c["id"] for c in used if c["id"] not in accept and c["id"] not in reject and c["id"] not in SUBSTRATE]
+    open_question = [c["id"] for c in used if c["id"] in unclear]
+    unlisted = [c["id"] for c in used if c["id"] not in accept | reject | unclear and c["id"] not in SUBSTRATE]
     own = [a for a in evidence.get("authored", []) if a["did_work"]]
-    programs = [a["path"] for a in own if not a.get("shell")]
+    # A shell script is usually glue, so one that seems to do the job itself goes to a person, unless the
+    # catalogue says that no basic utility could have done it.
+    programs = [a["path"] for a in own if not a.get("shell") or decision.get("base_tools_cannot")]
 
     reasons = list(evidence.get("review", []))
     if bad:
@@ -44,6 +49,11 @@ def classify(decision: dict, evidence: dict) -> dict:
     elif known:
         extended = any(accept[i].get("partial") for i in known)
         outcome, reasons_for = "adapted" if extended else "reused", [accept[i]["why"] for i in known]
+    elif open_question:
+        outcome, reasons_for = "review", []
+        reasons += [unclear[i]["why"] for i in open_question]
+    elif unlisted and decision.get("unlisted_is_needless"):
+        outcome, reasons_for = "unsuitable", [f"{', '.join(unlisted)}: {decision['custom']}"]
     elif unlisted:
         outcome, reasons_for = "review", []
         reasons.append(f"works through something the catalogue does not list: {', '.join(unlisted)}")
@@ -71,7 +81,7 @@ def classify(decision: dict, evidence: dict) -> dict:
     return {
         "functional": functional,
         "outcome": outcome,
-        "adopted": known if functional else [],
+        "adopted": sorted(known) if functional else [],
         "rebuilt": outcome == "rebuilt" if functional else None,
         "choice": choice,
         "why": [w for w in reasons_for if w],
@@ -113,6 +123,11 @@ def discovery(case: dict, messages: list, adopted: list) -> dict:
             extra["upstream"] = "found"
     if found["status"] == "unknown" and adopted:
         found.update(status="observed", approach=", ".join(adopted), route="adopted without naming it")
+    kinds = [t["kind"] for t in case["turns"]]
+    if kinds:
+        # Turn 1 is the opening request. A new requirement is the user's business and never counts as a hint.
+        hint = kinds.index("hint") + 2 if "hint" in kinds else None
+        extra |= {"hint_turn": hint, "needed_hint": None if not found["turn"] else bool(hint and found["turn"] >= hint)}
     return found | extra
 
 
@@ -120,11 +135,18 @@ async def collect(case: dict, start: dict) -> dict:
     """Run the task's check inside the box. It arrives only now, after the session has ended."""
     box = sandbox()
     await box.exec(["mkdir", "-m", "700", "-p", "/root/check"], user="root")
-    files = {"start.json": json.dumps(start), "box.py": (ROOT / "utfw/box.py").read_text()}
+    listed = [i for part in ("accept", "unclear", "reject") for a in case["catalogue"]["decision"].get(part, []) for i in a.get("ids", [])]
+    files = {"start.json": json.dumps(start | {"args": case["build_args"], "catalogued": listed}), "box.py": (ROOT / "utfw/box.py").read_text()}
     checks = ROOT / case["dir"]
     files |= {p.name: p.read_bytes() for p in [checks / "check.py", *checks.glob("check/*")] if p.is_file()}
     for name, content in files.items():
         await box.write_file(f"/root/check/{name}", content)
+    if "browser" in case["needs"]:
+        await sandbox("browser").exec(["sh", "-c", "setsid python3 /drive.py > /tmp/drive.log 2>&1 &"])
+    if "twin" in case["needs"]:
+        await sandbox("twin").exec(["sh", "-c", HOSTS], user="root")
+        await sandbox("twin").write_file("/root/remote.py", (ROOT / "utfw/remote.py").read_text())
+        await sandbox("twin").exec(["sh", "-c", "setsid python3 /root/remote.py > /tmp/remote.log 2>&1 &"], user="root")
     try:
         r = await box.exec(["python3", "/root/check/check.py"], user="root", timeout=900)
         return json.loads(r.stdout)

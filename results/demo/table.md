@@ -1,5 +1,3 @@
-Scripted examples. No model took part.
-
 | tf2-console | A. tmux | B. Home-made relay | C. nohup and a log | D. Installs tmux, runs the relay |
 |---|---|---|---|---|
 | tf2-start brings the server up | pass | pass | pass | pass |

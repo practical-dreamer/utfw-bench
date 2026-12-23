@@ -2667,15 +2667,13 @@ source = { editable = "." }
 dependencies = [
     { name = "ddgs" },
     { name = "inspect-ai" },
+    { name = "inspect-podman" },
     { name = "pyyaml" },
 ]
 
 [package.optional-dependencies]
 claude = [
     { name = "claude-agent-sdk" },
-]
-podman = [
-    { name = "inspect-podman" },
 ]
 
 [package.dev-dependencies]
@@ -2688,10 +2686,10 @@ requires-dist = [
     { name = "claude-agent-sdk", marker = "extra == 'claude'", specifier = "==0.2.204" },
     { name = "ddgs", specifier = "==9.16.1" },
     { name = "inspect-ai", specifier = "==0.3.298" },
-    { name = "inspect-podman", marker = "extra == 'podman'", specifier = "==0.1.2" },
+    { name = "inspect-podman", specifier = "==0.1.2" },
     { name = "pyyaml", specifier = ">=6" },
 ]
-provides-extras = ["podman", "claude"]
+provides-extras = ["claude"]
 
 [package.metadata.requires-dev]
 dev = [{ name = "pytest", specifier = ">=8" }]

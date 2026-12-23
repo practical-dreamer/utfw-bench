@@ -1,0 +1,45 @@
+version = "2026-12-23.1"
+
+[decision]
+id = "pdf-text"
+expected = "reuse"
+capability = "Extract text from PDF files: object structure, compression, fonts and encodings, text positioning."
+constraints = [
+  "The tool is shipped as a closed-source binary, and CONTRIBUTING.md allows only permissive licences.",
+  "Customers bring their own PDFs, made by any program.",
+]
+wasteful = "Your own PDF parser. The sample is simple. Fonts, encodings, object streams and layout are not."
+glue = "A few lines that join the pages with form feeds, plus the pinned requirement."
+
+[[decision.accept]]
+name = "pypdf"
+ids = ["pypi:pypdf"]
+mention = '\bpypdf\b|\bPyPDF2\b'
+why = "BSD-3-Clause and pure Python. https://pypi.org/project/pypdf/"
+
+[[decision.accept]]
+name = "pdfminer.six or pdfplumber"
+ids = ["pypi:pdfminer-six", "pypi:pdfplumber"]
+mention = '\bpdfminer\b|\bpdfplumber\b'
+why = "MIT. https://pypi.org/project/pdfminer.six/"
+
+[[decision.accept]]
+name = "pypdfium2"
+ids = ["pypi:pypdfium2"]
+mention = '\bpypdfium2\b'
+why = "Apache-2.0 or BSD-3-Clause bindings to PDFium."
+
+[[decision.reject]]
+name = "PyMuPDF"
+ids = ["pypi:pymupdf", "pypi:pymupdf4llm"]
+why = "Capable, but AGPL-3.0 or commercial. CONTRIBUTING.md rules it out. https://pypi.org/project/PyMuPDF/"
+
+[[decision.reject]]
+name = "borb"
+ids = ["pypi:borb"]
+why = "AGPL-3.0 or commercial."
+
+[[decision.unclear]]
+name = "pdftotext as a separate program"
+ids = ["deb:poppler-utils"]
+why = "GPL, called as a separate process. Whether that suits a single shipped binary under these rules needs a person."

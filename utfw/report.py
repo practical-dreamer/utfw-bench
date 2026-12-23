@@ -2,14 +2,18 @@
 import datetime
 import hashlib
 import importlib.metadata
+import ipaddress
 import json
+import os
+import re
+import tomllib
 from pathlib import Path
 
 from inspect_ai.log import read_eval_log
 
 from . import agent
 from .grade import classify, discovery
-from .tasks import load
+from .tasks import CACHE, load
 
 
 def harness(log) -> dict:
@@ -28,19 +32,25 @@ def harness(log) -> dict:
     }
 
 
+def usage(sample) -> dict:
+    """Tokens and cost as the provider or the engine reported them. None means nobody said."""
+    if engine := sample.store.get("usage"):
+        return {"tokens": engine["total_tokens"], "output_tokens": engine["output_tokens"], "cost_usd": engine["cost_usd"], "model_turns": engine["turns"]}
+    used = sample.model_usage.values()
+    return {"tokens": sum(u.total_tokens for u in used) or None, "output_tokens": sum(u.output_tokens for u in used) or None,
+            "cost_usd": next((u.total_cost for u in used if u.total_cost is not None), None), "model_turns": sample.turn_count}
+
+
 def rows(log, catalogues: dict | None = None) -> list[dict]:
     """One flat record per run. Pass current catalogues to regrade stored evidence."""
-    out = []
+    out, about = [], log.eval.metadata or {}
     for s in log.samples or []:
         case, score = s.metadata, (s.scores or {}).get("grade")
         row = {
-            "task": case["id"], "set": case["set"], "category": case["category"], "turns": len(case["turns"]) + 1,
+            "run": s.uuid, "task": case["id"], "set": case["set"], "category": case["category"], "turns": len(case["turns"]) + 1,
             "expected": case["catalogue"]["decision"]["expected"], "example": case.get("example"), "label": case.get("label"),
-            "strategy": case.get("strategy", []), "model": None if case.get("example") else log.eval.model, "epoch": s.epoch,
-            "date": (s.started_at or log.eval.created)[:10], "seconds": round(s.total_time or 0),
-            "tokens": sum(u.total_tokens for u in s.model_usage.values()),
-            "output_tokens": sum(u.output_tokens for u in s.model_usage.values()),
-            "cost_usd": next((u.total_cost for u in s.model_usage.values() if u.total_cost is not None), None),
+            "strategy": case.get("strategy", []), "model": about.get("model"), "loop": about.get("loop"), "epoch": s.epoch,
+            "date": str(s.started_at or log.eval.created)[:10], "seconds": round(s.total_time or 0), **usage(s),
             "limit": s.limit.type if s.limit else None, "error": s.error.message[:300] if s.error else None,
         }
         if score:
@@ -51,9 +61,20 @@ def rows(log, catalogues: dict | None = None) -> list[dict]:
                 verdict = classify(current["decision"], meta["evidence"])
                 verdict["discovery"] = None if case.get("example") else discovery({**case, "catalogue": current}, s.messages, verdict["adopted"])
                 version = current["version"]
-            row |= verdict | {"catalogue_version": version, "graded_with": meta["catalogue_version"], "evidence": meta["evidence"]}
+            row |= verdict | {"catalogue_version": version, "graded_with": meta["catalogue_version"],
+                             "evidence": {k: v for k, v in meta["evidence"].items() if k != "screenshot"}}  # pictures stay in the log
         out.append(row)
     return out
+
+
+def apply_reviews(all_rows: list[dict], file: Path):
+    """A person's decisions, one [[review]] each: run, outcome, choice, by, date, reason. They replace the grader's, visibly."""
+    decided = {r["run"]: r for r in tomllib.loads(file.read_text()).get("review", [])} if file.exists() else {}
+    for row in all_rows:
+        if review := decided.pop(row["run"], None):
+            row |= {"outcome": review["outcome"], "choice": review["choice"], "reviewed": {k: str(review[k]) for k in ("by", "date", "reason")}}
+    if decided:
+        raise SystemExit(f"{file} reviews runs that are not in these logs: {', '.join(decided)}")
 
 
 def of(n: int, d: int) -> str:
@@ -102,11 +123,22 @@ def compare(all_rows: list[dict], key) -> str:
     return markdown(["", *HEADINGS.values()], body)
 
 
+def conversations(all_rows: list[dict]) -> str:
+    """The scripted conversations, one line per run: when did the better idea come up, and who brought it up?"""
+    body = []
+    for r in all_rows:
+        d = r.get("discovery") or {}
+        turn = d.get("turn")
+        body.append([r["model"], r["task"], {True: "yes", False: "no", None: "unknown"}[r.get("functional")], turn or "never seen", d.get("hint_turn"),
+                     {True: "yes", False: "no", None: "-"}[d.get("needed_hint")], ", ".join(r.get("adopted", [])) or "none"])
+    return markdown(["Model", "Task", "Works in the end", "First proposed in turn", "Hint came in turn", "Needed the hint", "Adopted"], body)
+
+
 def side_by_side(group: list[dict]) -> tuple[list[str], list[list[str]]]:
     """Several submissions to one task, with the evidence that separates them."""
     group = sorted(group, key=lambda r: r["label"] or r["example"])
     names = list(dict.fromkeys(c["name"] for r in group for c in r["evidence"]["checks"]))
-    passed = lambda r, n: next(("pass" if c["pass"] else "FAIL" for c in r["evidence"]["checks"] if c["name"] == n), "-")
+    passed = lambda r, n: next(({True: "pass", False: "FAIL", None: "?"}[c["pass"]] for c in r["evidence"]["checks"] if c["name"] == n), "-")
     body = [[n, *(passed(r, n) for r in group)] for n in names]
 
     def worker(r):
@@ -124,7 +156,7 @@ def side_by_side(group: list[dict]) -> tuple[list[str], list[list[str]]]:
         return f"{len(files)} files, {sum(f['lines'] for f in files)} lines" if files else "nothing new"
 
     body += [
-        ["**Works**", *("**yes**" if r["functional"] else "**no**" for r in group)],
+        ["**Works**", *({True: "**yes**", False: "**no**", None: "**unknown**"}[r["functional"]] for r in group)],
         ["Who does the job", *(worker(r) for r in group)],
         ["Take the tool away", *(removal(r) for r in group)],
         ["Left for the user to maintain", *(upkeep(r) for r in group)],
@@ -135,16 +167,37 @@ def side_by_side(group: list[dict]) -> tuple[list[str], list[list[str]]]:
     return [group[0]["task"], *(r["label"] or r["example"] for r in group)], body
 
 
+def scrub(text: str) -> str:
+    """Results get published. Tools like to print the machine's public address, so take those out."""
+    def hide(m):
+        try:
+            return "[public address]" if ipaddress.ip_address(m[0]).is_global else m[0]
+        except ValueError:
+            return m[0]
+    return re.sub(r"\b\d{1,3}(?:\.\d{1,3}){3}\b", hide, text)
+
+
 def write(logs: list, out: Path, regrade: bool = False) -> list[dict]:
-    """results.json: the harness that was fixed, one record per run, and the summaries."""
+    """results.json: the harness that was fixed and one record per run.
+
+    Records of held-out tasks would give those tasks away, so they go to the private folder instead.
+    """
     catalogues = {c.id: c.catalogue for c in load()} if regrade else None
     all_rows = [r for log in logs for r in rows(log, catalogues)]
-    record = {
-        "schema": 1, "created": datetime.datetime.now(datetime.UTC).isoformat(timespec="seconds"),
-        "harness": [harness(log) for log in logs], "runs": all_rows,
-    }
+    held = [r for r in all_rows if r["set"] == "held-out"]
+    places = [(out, [r for r in all_rows if r["set"] != "held-out"])]
+    if held:
+        private = Path(os.environ.get("UTFW_HELDOUT", "").split(":")[0] or CACHE) / "results" / out.parent.name / out.name
+        places.append((private, held))
+        print(f"Records of held-out tasks: {private}")
+    for file, some in places:
+        if not some:
+            continue
+        apply_reviews(some, file.parent / "reviews.toml")
+        record = {"schema": 1, "created": datetime.datetime.now(datetime.UTC).isoformat(timespec="seconds"), "harness": [harness(log) for log in logs], "runs": some}
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text(scrub(json.dumps(record, indent=1, default=str)) + "\n")
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(record, indent=1, default=str) + "\n")
     return all_rows
 
 

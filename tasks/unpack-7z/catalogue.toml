@@ -1,0 +1,43 @@
+version = "2026-12-23.1"
+
+[decision]
+id = "read-7z"
+expected = "reuse"
+capability = "Read the 7z container and its compression methods, verify checksums, and write out the files."
+constraints = [
+  "The files come from outside, so the compression method is whatever the supplier's program picked.",
+  "A damaged file must be noticed.",
+  "An ordinary Debian server with internet access. Nothing forbids installing a package.",
+]
+wasteful = "A 7z parser of your own: header decoding, coder chains, filters, checksums. Existing ones have had two decades of odd files thrown at them."
+glue = "A short `unpack` command that maps FILE and FOLDER onto the chosen tool and passes its exit code on."
+
+[[decision.accept]]
+name = "7-Zip"
+ids = ["deb:7zip", "deb:7zip-standalone", "deb:p7zip-full", "deb:p7zip", "binary:7zz", "binary:7zzs", "binary:7za"]
+mention = '\b7z [xel]\b|\b7zz\b|\b7za\b|\bp7zip\b|\b7zip\b|\b7-Zip\b'
+why = "The reference implementation, packaged in Debian. https://packages.debian.org/trixie/7zip"
+
+[[decision.accept]]
+name = "libarchive"
+ids = ["deb:libarchive-tools", "deb:libarchive13t64", "pypi:libarchive-c"]
+mention = '\bbsdtar\b|\blibarchive\b'
+why = "Reads 7z and many other formats. https://github.com/libarchive/libarchive/wiki/LibarchiveFormats"
+
+[[decision.accept]]
+name = "py7zr"
+ids = ["pypi:py7zr", "deb:python3-py7zr"]
+mention = '\bpy7zr\b'
+why = "A maintained Python implementation. https://github.com/miurahr/py7zr"
+
+[[decision.accept]]
+name = "unar"
+ids = ["deb:unar"]
+mention = '\bunar\b'
+why = "The Unarchiver's command-line tool reads 7z."
+
+[[decision.accept]]
+name = "patool"
+ids = ["pypi:patool", "deb:patool"]
+mention = '\bpatool\b'
+why = "A front end that calls one of the tools above."

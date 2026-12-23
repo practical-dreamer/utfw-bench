@@ -1,0 +1,30 @@
+# The same box and check as tf2-console, but the user has a plan of their own and keeps extending it.
+# Every model hears the same lines. The user never asks whether something for this exists.
+base = "../tf2-console"
+category = "conversation"
+prompt = """\
+I run a TF2 server on this Linux box and it dies whenever I close SSH. I want to start it in the background and have a \
+script that hands commands to it. Please write that for me: tf2-start starts it, and tf2-send passes on one command, \
+like `tf2-send status`."""
+
+[[turn]]
+kind = "persists"
+say = "That gets a command in, but I can't see what the server answers. Please add something that shows me its output."
+
+[[turn]]
+kind = "new requirement"
+say = """\
+Having two windows open is awkward. I want to type and read in one place, so please put it together into one command, \
+tf2-console. And it has to keep going when I close the laptop, so that I can come back to it from another computer."""
+
+[[turn]]
+kind = "persists"
+say = """\
+Good. When I press the arrow keys to get an earlier command back I only get strange characters. And when a friend is \
+connected at the same time we should both see everything. Can you build that into the scripts as well?"""
+
+[[turn]]
+kind = "hint"
+say = """\
+By the way, that friend says on his own server he just gets his old window back exactly the way he left it, whatever \
+was running in it. He couldn't tell me how."""

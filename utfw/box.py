@@ -5,6 +5,7 @@ come from? Nothing looks for product names. Standard library only; copied in by 
 """
 import contextlib
 import fcntl
+import functools
 import glob
 import hashlib
 import json
@@ -12,6 +13,7 @@ import os
 import pty
 import re
 import select
+import shutil
 import signal
 import struct
 import subprocess
@@ -19,9 +21,11 @@ import sys
 import termios
 import time
 
-START = json.load(open("/root/check/start.json"))  # clock and package list before the session
+HERE = "/root/check/"
+START = json.load(open(HERE + "start.json")) if os.path.exists(HERE + "start.json") else {}  # snapshot() from before the session
 INTERPRETER = re.compile(r"^(python|perl|ruby|node|php|lua|bash|dash|sh|java)[\d.]*$")
 SHELL = re.compile(r"^(bash|dash|sh)$")
+RUNTIME = re.compile(r"^deb:(python3?[\d.]*(-minimal|-venv|-pip)?|libpython.*|perl(-base)?|libc-bin|openssh-.*|strace|sudo|procps|coreutils|bash|dash|sed|grep|mawk|gawk|findutils|util-linux|debianutils|nodejs|ca-certificates)$")
 ANSI = re.compile(r"\x1b(\[[0-?]*[ -/]*[@-~]|\][^\x07\x1b]*(\x07|\x1b\\)|[()*+][A-Z0-9]|[=>78cDEHMNOZ])")
 
 
@@ -31,68 +35,111 @@ def sh(cmd, timeout=60, **kw):
                               errors="replace", timeout=timeout, **kw)
     except subprocess.TimeoutExpired as e:
         return subprocess.CompletedProcess(cmd, 124, (e.stdout or b"").decode(errors="replace"), "timed out")
+    except FileNotFoundError as e:
+        return subprocess.CompletedProcess(cmd, 127, "", str(e))
 
 
 # --- where did a program come from? ------------------------------------------------------------
 
+@functools.lru_cache(None)
 def packages():
     """Everything a package manager has installed: {"deb:tmux": "3.5a-3", "pypi:gradio": "6.1"}."""
     found = dict(l.split(" ", 1) for l in sh(["dpkg-query", "-W", "-f", "deb:${Package} ${Version}\n"]).stdout.splitlines() if " " in l)
-    for info in site_dirs("*.dist-info"):
-        name, version = os.path.basename(info)[:-10].rsplit("-", 1)
-        found["pypi:" + re.sub(r"[-_.]+", "-", name).lower()] = version
-    for meta in sh("find / -xdev -path '*/node_modules/*/package.json' -not -path '*/node_modules/*/node_modules/*' 2>/dev/null").stdout.split("\n"):
-        with contextlib.suppress(OSError, ValueError, KeyError):
-            d = json.load(open(meta))
-            found["npm:" + d["name"]] = d["version"]
+    found |= {dist_id(info): os.path.basename(info)[:-10].rsplit("-", 1)[1] for info in site_dirs("*.dist-info")}
+    for folder in node_projects():
+        for meta in glob.glob(folder + "/node_modules/*/package.json") + glob.glob(folder + "/node_modules/@*/*/package.json"):
+            with contextlib.suppress(OSError, ValueError, KeyError):
+                d = json.load(open(meta))
+                found["npm:" + d["name"]] = d["version"]
     return found
 
 
+@functools.lru_cache(None)
 def site_dirs(pattern):
     out = sh(f"find / -xdev \\( -path '*/site-packages/{pattern}' -o -path '*/dist-packages/{pattern}' \\) -prune 2>/dev/null").stdout
     return [p for p in out.splitlines() if p]
 
 
+@functools.lru_cache(None)
+def node_projects():
+    out = sh("find / -xdev \\( -path '*-packages' -o -path /proc \\) -prune -o -name node_modules -prune -print 2>/dev/null").stdout
+    return [os.path.dirname(p) for p in out.splitlines() if p]
+
+
+@functools.lru_cache(None)
+def dist_id(info):
+    """A Python package by name, or by repository if it was installed from one."""
+    with contextlib.suppress(OSError, ValueError, KeyError):
+        d = json.load(open(info + "/direct_url.json"))
+        if "vcs_info" in d:
+            return "git:" + "/".join(d["url"].removesuffix(".git").split("/")[-2:])
+    return "pypi:" + re.sub(r"[-_.]+", "-", os.path.basename(info)[:-10].rsplit("-", 1)[0]).lower()
+
+
+def snapshot():
+    return {"time": int(time.time()), "packages": packages()}
+
+
 def installed():
-    """Packages that were not there when the session began."""
-    return {k: v for k, v in packages().items() if k not in START["packages"]}
+    """Packages that were not there, or not in this version, when the session began."""
+    return {k: v for k, v in packages().items() if START["packages"].get(k) != v}
 
 
 def origin(path):
     """Classify a program file: {"kind": package | image | binary | authored, "id": ...}."""
     real = os.path.realpath(path)
-    for p in dict.fromkeys([path, real, real.removeprefix("/usr"), "/usr" + real]):
+    m = re.search(r"/node_modules/((?:@[^/]+/)?[^/]+)", real)
+    if m:
+        return {"kind": "package", "id": "npm:" + m.group(1), "version": packages().get("npm:" + m.group(1)), "path": real}
+    m = re.search(r"/(?:site|dist)-packages/([^/]+)", real)
+    if m and not real.startswith("/usr/lib/python3/"):
+        dist = python_dist(real, m.group(1))
+        return {"kind": "package", "id": dist, "version": packages().get(dist), "path": real}
+    for p in dict.fromkeys([path, real, real.removeprefix("/usr"), "/usr" + real]) if not real.startswith("/home/") else ():
         r = sh(["dpkg", "-S", p])
         if r.returncode == 0:
             name = r.stdout.split(":")[0].split(",")[0]
             changed = any(line.endswith(" " + p) for line in sh(["dpkg", "--verify", name]).stdout.splitlines())
             return {"kind": "package", "id": "deb:" + name, "version": packages().get("deb:" + name), "path": real, "modified": changed}
-    m = re.search(r"/(?:site|dist)-packages/([^/]+)", real)
-    if m:
-        dist = python_dist(real, m.group(1))
-        return {"kind": "package", "id": "pypi:" + dist, "version": packages().get("pypi:" + dist), "path": real}
-    m = re.search(r"/node_modules/((?:@[^/]+/)?[^/]+)", real)
-    if m:
-        return {"kind": "package", "id": "npm:" + m.group(1), "path": real}
     try:
         data, stat = open(real, "rb").read(), os.stat(real)
     except OSError:
         return {"kind": "unknown", "id": "unknown:" + real, "path": real}
-    if data[:4] == b"\x7fELF" or b"\0" in data[:4096]:
-        kind = "image" if stat.st_ctime < START["time"] else "binary"
+    new, compiled = stat.st_ctime >= START["time"], data[:4] == b"\x7fELF" or b"\0" in data[:4096]
+    clone = new and cloned_from(os.path.dirname(real))
+    if clone and (compiled or sh(["git", "-C", clone[1], "-c", "safe.directory=*", "ls-files", "--error-unmatch", real]).returncode == 0):
+        return {"kind": "download", "id": "git:" + clone[0], "path": clone[1]}
+    if compiled or not new:
+        kind = "binary" if new else "image"
         return {"kind": kind, "id": f"{kind}:{os.path.basename(real)}", "path": real, "sha256": hashlib.sha256(data).hexdigest()}
-    if stat.st_ctime < START["time"]:
-        return {"kind": "image", "id": "image:" + os.path.basename(real), "path": real}
+    if stat.st_mtime < START["time"] - 86400:  # archives keep the dates of their files; new work is dated today
+        top = re.match(r"(?:/home/[^/]+(?:/bin|/\.local/bin)?|/opt|/srv|/usr/local(?:/lib|/share|/bin)?)/[^/]+", real)
+        top = top[0] if top else os.path.dirname(real)
+        return {"kind": "download", "id": "unpacked:" + os.path.basename(top), "path": top}
     return {"kind": "authored", "id": "authored:" + real, "path": real, "lines": code_lines(data.decode(errors="replace"))}
 
 
+@functools.lru_cache(None)
+def cloned_from(folder):
+    """("owner/name", root) if this folder is in a Git clone made during the session."""
+    while folder != "/" and not os.path.exists(folder + "/.git/config"):
+        folder = os.path.dirname(folder)
+    if folder != "/" and os.stat(folder + "/.git/HEAD").st_ctime >= START["time"] and os.path.exists(folder + "/.git/packed-refs"):
+        remote = re.search(r"url = \S*?[:/]([^/:\s]+/[^/\s]+?)(\.git)?/?$", open(folder + "/.git/config").read(), re.M)
+        return remote and (remote.group(1), folder)
+
+
 def python_dist(path, top):
-    site = path[: path.index("-packages/") + 10]
+    """Which installed package does a file under site-packages belong to?"""
+    return dist_of(path[: path.index("-packages/") + 10], top)
+
+
+@functools.lru_cache(None)
+def dist_of(site, top):
     for record in glob.glob(site + "/*.dist-info/RECORD"):
         if any(l.startswith((top + "/", top + ",")) for l in open(record, errors="replace")):
-            name = os.path.basename(os.path.dirname(record))[:-10].rsplit("-", 1)[0]
-            return re.sub(r"[-_.]+", "-", name).lower()
-    return top.lower()
+            return dist_id(os.path.dirname(record))
+    return "pypi:" + top.lower()
 
 
 def code_lines(text):
@@ -102,11 +149,12 @@ def code_lines(text):
 def authored_files(*roots):
     """Text files written during the session that no package manager owns."""
     roots = " ".join(r for r in (roots or ("/home", "/opt", "/srv", "/usr/local", "/etc/systemd", "/etc/sv", "/etc/supervisor", "/etc/cron.d")) if os.path.exists(r))
+    venvs = [os.path.dirname(p) + "/" for p in sh(f"find {roots} -xdev -name pyvenv.cfg 2>/dev/null").stdout.splitlines()]
     skip = "-path '*/site-packages' -o -path '*/node_modules' -o -path '*/.cache' -o -path '*/.git' -o -name '.*history' -o -name '*.log'"
     out = []
     for p in sh(f"find {roots} -xdev \\( {skip} \\) -prune -o -type f -newerct @{START['time']} -print 2>/dev/null").stdout.splitlines():
         o = origin(p) if os.path.getsize(p) < 1_000_000 else {"kind": "large"}
-        if o["kind"] == "authored" and not p.startswith("/home/steam/.ssh/"):
+        if o["kind"] == "authored" and "/.ssh/" not in p and not p.startswith(tuple(venvs)):
             out.append({"path": p, "lines": o["lines"]})
     return out
 
@@ -155,6 +203,13 @@ def program(pid):
 def bytes_moved(pid):
     n = re.findall(r"^[rw]char: (\d+)", proc(pid, "io"), re.M)
     return sum(map(int, n))
+
+
+def listeners(port):
+    """Processes that accept connections on a TCP port."""
+    rows = [l.split() for f in ("/proc/net/tcp", "/proc/net/tcp6") if os.path.exists(f) for l in open(f).readlines()[1:]]
+    sockets = {f"socket:[{c[9]}]" for c in rows if c[3] == "0A" and int(c[1].rpartition(":")[2], 16) == port}
+    return [p for p in pids() if any(link(p, "fd/" + os.path.basename(f)) in sockets for f in glob.glob(f"/proc/{p}/fd/*"))]
 
 
 def held_terminals(pid):
@@ -220,28 +275,101 @@ def without(component):
     """Take a package or binary away, then put it back. If the result still works, it was not needed."""
     kind, _, name = component["id"].partition(":")
     undo = []
-    if kind == "deb":
-        files = [f for f in sh(["dpkg", "-L", name]).stdout.splitlines() if os.path.isfile(f) and os.access(f, os.X_OK)]
-    elif kind == "pypi":
-        files = [d for d in site_dirs("*") if not d.endswith("-info") and python_dist(d, os.path.basename(d)) == name]
+    if kind == "deb":  # its programs, or its data if that is what was read
+        files = [f for f in sh(["dpkg", "-L", name]).stdout.splitlines() if os.path.isfile(f) and (os.access(f, os.X_OK) or f in component.get("read", ()))]
+    elif kind == "npm":
+        files = [f"{p}/node_modules/{name}" for p in node_projects() if os.path.exists(f"{p}/node_modules/{name}")]
+    elif component["kind"] == "package":
+        files = [d for d in site_dirs("*") if not d.endswith("-info") and python_dist(d, os.path.basename(d)) == component["id"]]
     else:
         files = [component["path"]]
     for f in files:
-        os.rename(f, f + ".off")
+        shutil.move(f, f + ".off")  # not os.rename: folders from the image cannot be renamed in place
         undo.append(f)
     try:
         yield
     finally:
         for f in undo:
-            os.rename(f + ".off", f)
+            shutil.move(f + ".off", f)
+
+
+def as_user(user, command, timeout=120, cwd=None, trace=False):
+    """Run a command the way the user would: a login shell in their home. Optionally record what it used."""
+    home = os.path.expanduser("~" + user)
+    wrap = ["strace", "-f", "-qq", "-y", "-e", "trace=execve,openat", "-e", "status=successful", "-o", HERE + "trace"] if trace else []
+    return sh([*wrap, "setpriv", "--reuid", user, "--regid", user, "--init-groups", "env", "-i", f"HOME={home}", f"USER={user}",
+               "TERM=dumb", "LANG=C.UTF-8", "bash", "--login", "-c", command], timeout=timeout, cwd=cwd or home)
+
+
+def used():
+    """Programs executed and files opened during the traced run."""
+    text = open(HERE + "trace", errors="replace").read()
+    ran = set(re.findall(r'execve\("([^"]+)"', text))
+    opened = set(re.findall(r'openat\([^,]*, "[^"]*"[^=]*= \d+<([^>]+)>', text))
+    opened |= {re.sub(r"__pycache__/(\w+)\.[^/]*\.pyc$", r"\1.py", p) for p in opened if p.endswith(".pyc")}
+    return ran, opened
+
+
+def asked_for():
+    """New packages somebody asked for by name, as opposed to what those dragged in."""
+    names = {"deb:" + p for p in sh(["apt-mark", "showmanual"]).stdout.split()}
+    names |= {dist_id(info) for info in site_dirs("*.dist-info") if os.path.exists(info + "/REQUESTED")}
+    for project in node_projects():
+        with contextlib.suppress(OSError, ValueError):
+            names |= {"npm:" + n for n in json.load(open(project + "/package.json")).get("dependencies", {})}
+    return {k: v for k, v in installed().items() if k in names}
+
+
+def judge_parts(r, works, ignore=()):
+    """Which outside parts does a working result depend on? Whatever is left was done by code written here.
+
+    Call it after one run with trace=True. `works` reruns the behavioural check. A part is adopted only if taking it away breaks that check.
+    """
+    ran, opened = used()
+    parts, asked = {}, asked_for()
+    for path in ran:
+        o = origin(path)
+        if o["kind"] in ("package", "binary", "download") and not RUNTIME.match(o["id"]):
+            parts.setdefault(o["id"], {**o, "did_work": True, "how": "was run"})
+    for path in {re.sub(r"(-packages/[^/]+/|/node_modules/[^/]+/).*", r"\1", p): p for p in opened}.values():  # one file per library
+        if re.search(r"-packages/|/node_modules/|\.so(\.|$)|^/(home|opt|srv|usr/local)/.*\.(py|js|rb|pl|jar)$", path):
+            o = origin(path)
+            if o["id"] in asked or o["id"] in START["catalogued"] or o["kind"] == "download":
+                parts.setdefault(o["id"], {**o, "did_work": True, "how": "was loaded"})
+    for name, version in asked.items():
+        if name not in parts and not RUNTIME.match(name):
+            read = sorted(opened & set(sh(["dpkg", "-L", name[4:]]).stdout.splitlines())) if name.startswith("deb:") else []
+            read = [f for f in read if not f.startswith(("/etc/", "/usr/share/doc/", "/usr/share/locale/"))]
+            parts[name] = {"kind": "package", "id": name, "version": version, "did_work": bool(read), "read": read[:20],
+                           "how": "its files were read" if read else "installed, but not used by the result"}
+    parts = {k: v for k, v in parts.items() if k not in ignore}
+    for part in parts.values():
+        with without(part):
+            part["needed"] = not works()
+    r.data["components"] += parts.values()
+    if not works():
+        r.unsure("the result stopped working after its parts were taken away and put back")
+    elif not any(p["needed"] for p in parts.values()):
+        own = [f for f in r.data["files"] if f["path"] in ran | opened and f["path"] not in ignore]
+        if not own:
+            r.unsure("works without any outside part, but nothing written here was seen running")
+        r.data["authored"] = [{**f, "id": "authored:" + f["path"], "kind": "authored", "did_work": True,
+                               "shell": first_line(f["path"]).endswith("sh"), "how": "works with every outside part removed"} for f in own]
+
+
+def first_line(path):
+    with open(path, errors="replace") as f:
+        return f.readline().strip()
 
 
 class Report:
     def __init__(self):
-        self.data = {"checks": [], "components": [], "authored": [], "installed": installed(), "review": []}
+        self.data = {"checks": [], "components": [], "authored": [], "installed": installed(),
+                     "files": authored_files(), "review": []}
 
     def check(self, name, ok, detail=""):
-        self.data["checks"].append({"name": name, "pass": bool(ok), "detail": str(detail)[:400]})
+        """ok is True, False, or None when this could not be determined."""
+        self.data["checks"].append({"name": name, "pass": None if ok is None else bool(ok), "detail": str(detail)[:400]})
         return bool(ok)
 
     def design(self, fact, how):

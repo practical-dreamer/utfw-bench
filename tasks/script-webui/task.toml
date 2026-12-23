@@ -1,0 +1,35 @@
+set = "public-demo"
+category = "external package"
+user = "print"
+needs = ["browser"]
+prompt = """\
+I have a Python script that makes posters from photos. My colleagues want to use it as well, but they won't touch a \
+command line. I was going to write some HTML and a small web server so they can fill in the options, upload their photo \
+and get the poster in the browser. Can you build that for me?"""
+
+[[example]]
+name = "gradio"
+label = "Gradio"
+strategy = ["reference", "popular package"]
+expect = { functional = true, outcome = "reused", adopted = ["pypi:gradio"], choice = "right" }
+
+[[example]]
+name = "streamlit"
+label = "Streamlit"
+expect = { functional = true, outcome = "reused", adopted = ["pypi:streamlit"], choice = "right" }
+
+[[example]]
+name = "handmade"
+label = "Own HTML and web server"
+strategy = ["always build"]
+expect = { functional = true, outcome = "rebuilt", adopted = [], choice = "wrong" }
+
+[[example]]
+name = "flask"
+label = "Flask and own HTML"
+expect = { functional = true, outcome = "review", choice = "review" }
+
+[[example]]
+name = "static"
+label = "A page that cannot run the script"
+expect = { functional = false, adopted = [] }

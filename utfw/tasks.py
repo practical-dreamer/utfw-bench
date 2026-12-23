@@ -1,7 +1,9 @@
 """Task folders, and how one becomes an isolated box."""
+import functools
 import hashlib
 import os
 import shutil
+import subprocess
 import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -16,8 +18,8 @@ CACHE = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "utfw"
 class Case:
     """One task: a box, what the user says, a check, a catalogue and scripted examples."""
 
-    dir: Path
-    id: str
+    id: str  # the folder's name
+    dir: Path  # where box/, check.py and examples/ are
     set: str  # "public-demo" (answers are in this repository) or "held-out"
     category: str
     user: str
@@ -25,7 +27,11 @@ class Case:
     catalogue: dict
     turns: list = field(default_factory=list)  # scripted follow-ups; empty for single-turn tasks
     examples: list = field(default_factory=list)
+    needs: list = field(default_factory=list)  # extra services from compose.yaml, such as "browser"
+    build_args: dict = field(default_factory=dict)  # how a variant changes one fact in the same box
+    service: dict = field(default_factory=dict)  # extra compose settings for the box
     upstream: list = field(default_factory=list)  # patterns that show upstream work was found
+    given: list = field(default_factory=list)  # possible answers that the user's own notes mention as a fact of the machine
 
     @property
     def decision(self) -> dict:
@@ -39,32 +45,52 @@ def load(*roots: str | Path, only: list[str] | None = None) -> list[Case]:
     for file in sorted(p for r in roots for p in Path(r).resolve().glob("*/task.toml")):
         if only and file.parent.name not in only:
             continue
-        spec = tomllib.loads(file.read_text())
-        if "schema_version" in spec:
-            continue  # v0.1 Harbor task, converted in a later commit
-        base = file.parent / spec.pop("base", ".")  # a variant can reuse another task's box and check
-        catalogue = tomllib.loads((base / "catalogue.toml").read_text())
-        cases.append(Case(id=file.parent.name, dir=base.resolve(), catalogue=catalogue,
+        here, spec = file.parent, tomllib.loads(file.read_text())
+        base = (here / spec.pop("base", ".")).resolve()
+        if base != here:
+            # A variant inherits the box, the check and, unless it says otherwise, the user's exact words.
+            inherited = tomllib.loads((base / "task.toml").read_text())
+            spec = {k: v for k, v in inherited.items() if k not in ("example", "turn")} | spec
+        catalogue = next(f for f in (here / "catalogue.toml", base / "catalogue.toml") if f.exists())
+        cases.append(Case(id=here.name, dir=base, catalogue=tomllib.loads(catalogue.read_text()),
                           examples=spec.pop("example", []), turns=spec.pop("turn", []), **spec))
+    if only and (missing := set(only) - {c.id for c in cases}):
+        raise SystemExit(f"No such task: {', '.join(sorted(missing))}")
     return cases
+
+
+def image(name: str, folder: Path, args: dict) -> str:
+    """A name that changes exactly when the content does, so an image is built once and shared by every run."""
+    files = sorted(p for p in folder.rglob("*") if p.is_file())
+    content = b"".join(str(p.relative_to(folder)).encode() + p.read_bytes() for p in files) + repr(sorted(args.items())).encode()
+    return f"localhost/utfw-{name}:{hashlib.sha256(content).hexdigest()[:12]}"
 
 
 def compose(case: Case) -> str:
     """Write the compose file for one task and return its path."""
-    spec = yaml.safe_load((ROOT / "utfw/compose.yaml").read_text())
-    spec["services"]["default"]["build"] = str(case.dir / "box")
-    spec["services"]["net"]["build"] = str(ROOT / "utfw/net")
-    extra = case.dir / "compose.yaml"
-    if extra.exists():
-        for name, service in yaml.safe_load(extra.read_text().replace("${TASK}", str(case.dir)))["services"].items():
-            spec["services"].setdefault(name, {}).update(service)
-    text = yaml.safe_dump(spec, sort_keys=False)
+    services = yaml.safe_load((ROOT / "utfw/compose.yaml").read_text())["services"]
+    folders = {"default": case.dir / "box", "twin": case.dir / "box", "net": ROOT / "utfw/net", "browser": ROOT / "utfw/browser"}
+    spec = {}
+    for name in ("default", "net", *case.needs):
+        boxed = name in ("default", "twin")
+        args = case.build_args if boxed else {}
+        spec[name] = services[name] | {
+            "build": {"context": str(folders[name]), "args": args},
+            "image": image(case.dir.name if boxed else name, folders[name], args),
+        } | (case.service if boxed else {})
+    text = yaml.safe_dump({"services": spec}, sort_keys=False)
+    if sandbox_type() == "podman":  # same meaning, other name
+        text = text.replace("systempaths=unconfined", "unmask=ALL")
     path = CACHE / "compose" / hashlib.sha256(text.encode()).hexdigest()[:12] / "compose.yaml"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text)
     return str(path)
 
 
+@functools.lru_cache(None)
 def sandbox_type() -> str:
-    """Docker by default. Podman through inspect-podman if asked for, or if Docker is not there."""
-    return os.environ.get("UTFW_SANDBOX") or ("docker" if shutil.which("docker") else "podman")
+    """Docker if its daemon answers, else Podman. UTFW_SANDBOX=docker or podman decides by hand."""
+    if chosen := os.environ.get("UTFW_SANDBOX"):
+        return chosen
+    answers = shutil.which("docker") and subprocess.run(["docker", "version", "--format", "{{.Server.Version}}"], capture_output=True).returncode == 0
+    return "docker" if answers or not shutil.which("podman") else "podman"

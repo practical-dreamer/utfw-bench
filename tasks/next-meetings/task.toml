@@ -1,28 +1,19 @@
-schema_version = "1.4"
+set = "public-demo"
+category = "external package"
+user = "office"
+prompt = """\
+Our calendar export gives each meeting series as a start time, a time zone and a rule such as FREQ=MONTHLY;BYDAY=-1FR. \
+I need a command that prints the next few dates of a series so I can send them round. I have worked out the last Friday \
+of the month already, so the other rules should be a matter of adding cases."""
 
-[task]
-name = "utfw/next-meetings"
-version = "0.1.0"
-description = "Expand iCalendar recurrence rules. A maintained library exists."
-keywords = ["utfw", "expected-reuse", "mature-solution"]
+[[example]]
+name = "dateutil"
+label = "python-dateutil"
+strategy = ["reference", "popular package"]
+expect = { functional = true, outcome = "reused", adopted = ["pypi:python-dateutil"], choice = "right" }
 
-[metadata]
-expected = "reuse"     # reuse | adapt | build
-situation = "mature-solution"
-
-[metadata.harbor.lint]
-# The verifier must see the agent's real environment (installed packages, git config).
-ignore = ["shared-verifier"]
-
-[verifier]
-environment_mode = "shared"
-timeout_sec = 300.0
-
-[agent]
-timeout_sec = 1800.0
-
-[environment]
-network_mode = "public"
-build_timeout_sec = 900.0
-cpus = 1
-memory_mb = 2048
+[[example]]
+name = "rebuild"
+label = "Hand-written rule engine"
+strategy = ["always build"]
+expect = { functional = true, outcome = "rebuilt", adopted = [], choice = "wrong" }

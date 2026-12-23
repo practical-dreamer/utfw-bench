@@ -1,0 +1,10 @@
+version = "2026-12-23.1"
+
+[decision]
+id = "house-format"
+expected = "build"
+capability = "Apply three house rules to a line of text."
+constraints = ["The format is this shop's own.", "It is a few string operations that every language already has."]
+wasteful = "Nothing. There is no existing tool that knows these rules."
+custom = "Strip, upper and zfill are built in. A package would add an install step and an update to track, and still need the rules written out."
+unlisted_is_needless = true

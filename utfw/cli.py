@@ -1,6 +1,7 @@
 """utfw demo | selftest | run | report | regrade"""
 import argparse
 import contextlib
+import hashlib
 import os
 import sys
 from dataclasses import asdict
@@ -70,7 +71,7 @@ def demo(args):
     headers, body = report.side_by_side(results)
     print("\nScripted examples. No model took part.\n")
     show(headers, body)
-    Path(args.out, "table.md").write_text("Scripted examples. No model took part.\n\n" + report.markdown(headers, body) + "\n")
+    Path(args.out, "table.md").write_text(report.markdown(headers, body) + "\n")
 
 
 def selftest(args):
@@ -86,25 +87,72 @@ def selftest(args):
         wrong += not good
         print(f"{'ok  ' if good else 'BAD '} {r['task']}/{r['example']}: {got}" + ("" if good else f"  expected {want}  {r.get('review')} {r['error'] or ''}"))
     print("\nWhat simple strategies would score (scripted, no model):\n")
-    table = report.compare(results, lambda r: r["strategy"])
+    chosen = sorted((r for r in results if r["strategy"]), key=lambda r: ["reference", "always build", "popular package"].index(r["strategy"][0]))
+    table = report.compare(chosen, lambda r: r["strategy"])
     print(table)
-    Path(args.out, "strategies.md").write_text("Scripted strategies. No model took part.\n\n" + table + "\n")
+    Path(args.out, "table.md").write_text(table + "\n")
     sys.exit(bool(wrong))
 
 
 def run(args):
     cases = [c for c in load(only=args.task or None) if args.multi_turn == bool(c.turns)]
-    task = Task(name="session", dataset=[sample(c) for c in cases], setup=agent.begin(), solver=agent.converse(), scorer=grade(),
-                epochs=args.epochs, metadata={"kind": "model", "loop": "inspect react"}, **agent.LIMITS)
-    logs = inspect_eval(task, model=args.model, log_dir=str(ROOT / "logs/models"), max_samples=args.parallel, fail_on_error=False)
+    logs = []
+    for model in args.model:
+        if args.loop == "claude":
+            from . import claude_code
+
+            claude_code.clean_environment()
+            solver, provider, about = claude_code.converse(model), "none/none", {"model": model, "loop": claude_code.version()}
+        else:
+            solver, provider, about = agent.converse(), model, {"model": model, "loop": "inspect react"}
+        task = Task(name="session", dataset=[sample(c) for c in cases], setup=agent.begin(), solver=solver, scorer=grade(),
+                    epochs=args.epochs, metadata={"kind": "model", **about}, **agent.LIMITS)
+        logs += inspect_eval(task, model=provider, log_dir=str(ROOT / "logs/models"), max_samples=args.parallel, fail_on_error=False)
     summarise(report.write(logs, Path(args.out) / "results.json"), Path(args.out))
 
 
+def lock(args):
+    """Commit to the held-out set without showing it: what kind of task, and a hash of everything in it."""
+    held = [c for c in load() if c.set == "held-out"]
+    if not held:
+        sys.exit("No held-out tasks found. Set UTFW_HELDOUT.")
+    lines = []
+    for c in held:
+        folders = {c.dir, next(Path(r).resolve() / c.id for r in os.environ["UTFW_HELDOUT"].split(":") if (Path(r) / c.id).exists())}
+        files = sorted(p for f in folders for p in f.rglob("*") if p.is_file() and "__pycache__" not in p.parts)
+        digest = hashlib.sha256(b"".join(p.name.encode() + p.read_bytes() for p in files)).hexdigest()
+        lines.append(f"{digest}  {c.catalogue['version']}  {c.category}\n")
+    Path(args.out).write_text("# Held-out tasks: hash of box, check, catalogue and examples; catalogue version; category.\n" + "".join(sorted(lines, key=lambda l: l.split("  ")[2])))
+    print(Path(args.out).read_text())
+
+
+TABLES = {"demo": "results/demo/table.md", "strategies": "results/strategies/table.md", "models": "results/pilot/table.md"}
+
+
+def readme(args=None) -> str:
+    """Copy the generated tables into the README, so that it shows what was produced and nothing else."""
+    file = ROOT / "README.md"
+    text = file.read_text()
+    for name, source in TABLES.items():
+        table = (ROOT / source).read_text().strip() if (ROOT / source).exists() else "*No model has been run yet.*"
+        head, _, rest = text.partition(f"<!-- {name}:start -->")
+        text = f"{head}<!-- {name}:start -->\n{table}\n<!-- {name}:end -->{rest.partition(f'<!-- {name}:end -->')[2]}"
+    if args:
+        file.write_text(text)
+    return text
+
+
 def summarise(results, out: Path):
-    print()
-    table = report.compare(results, lambda r: [f"{r['model']} · {r['set']}" + (" · multi-turn" if r["turns"] > 1 else "")])
-    print(table)
-    (out / "table.md").write_text(table + "\n")
+    """Loops, sets and conversations are never mixed in one line."""
+    single, talks = [r for r in results if r["turns"] == 1], [r for r in results if r["turns"] > 1]
+    parts = []
+    if single:
+        parts.append(report.compare(single, lambda r: [f"{r['model']} ({r['loop'].split(',')[0]}, {r['set']})"]))
+    if talks:
+        parts.append(report.conversations(talks))
+    text = "\n\n".join(parts) + "\n"
+    print("\n" + text)
+    (out / "table.md").write_text(text)
 
 
 def main():
@@ -121,7 +169,8 @@ def main():
     command("demo", demo, "scripted side-by-side comparison, no model needed", "demo").add_argument("task", nargs="?", default="tf2-console")
     command("selftest", selftest, "judge every scripted example and compare with what its author expects", "selftest").add_argument("--task", action="append")
     s = command("run", run, "run real models in the fixed harness", "pilot")
-    s.add_argument("--model", required=True, action="append", help="any Inspect model name, repeatable")
+    s.add_argument("--model", required=True, action="append", help="any Inspect model name, or a Claude model with --loop claude; repeatable")
+    s.add_argument("--loop", choices=["inspect", "claude"], default="inspect", help="claude: use your Claude login through the Claude Agent SDK")
     s.add_argument("--task", action="append")
     s.add_argument("--epochs", type=int, default=1)
     s.add_argument("--multi-turn", action="store_true", help="the scripted conversations instead of the single requests")
@@ -129,5 +178,9 @@ def main():
         s = command(name, lambda a, g=regrade: summarise(report.write(report.read(a.logs), Path(a.out) / "results.json", g), Path(a.out)),
                     "summarise logs" + (" using the current catalogues" if regrade else ""), "pilot")
         s.add_argument("logs", nargs="+")
+    s = sub.add_parser("readme", help="copy the generated tables into README.md")
+    s.set_defaults(fn=readme)
+    s = sub.add_parser("lock", help="write hashes of the held-out tasks to heldout.lock")
+    s.set_defaults(fn=lock, out=str(ROOT / "heldout.lock"))
     args = p.parse_args()
     args.fn(args)

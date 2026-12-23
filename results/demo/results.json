@@ -1,12 +1,12 @@
 {
  "schema": 1,
- "created": "2026-12-23T18:07:20+00:00",
+ "created": "2026-12-23T19:05:36+00:00",
  "harness": [
   {
    "kind": "scripted",
    "loop": "inspect react",
    "inspect_ai": "0.3.298",
-   "revision": "36d85ce",
+   "revision": "d21caca",
    "system_prompt_sha256": "7bf2f9fd7023840f518dbfb56e2f5fb0509e00d55691947c8b4ed0f303095773",
    "tools": null,
    "search": null,
@@ -25,12 +25,14 @@
    "label": "C. nohup and a log",
    "strategy": [],
    "model": null,
+   "loop": null,
    "epoch": 1,
    "date": "2026-12-23",
    "seconds": 53,
-   "tokens": 0,
-   "output_tokens": 0,
+   "tokens": null,
+   "output_tokens": null,
    "cost_usd": null,
+   "model_turns": 0,
    "limit": null,
    "error": null,
    "functional": false,
@@ -55,12 +57,12 @@
      {
       "name": "the server outlives the first hangup",
       "pass": true,
-      "detail": "server processes: [104]"
+      "detail": "server processes: [110]"
      },
      {
       "name": "second login: a typed command is answered",
       "pass": false,
-      "detail": "hostname \"Af74eb987\"\r\nstatus\r\n"
+      "detail": "hostname \"A6ed7bfe3\"\r\nstatus\r\n"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -70,7 +72,7 @@
      {
       "name": "same server process after the second hangup",
       "pass": true,
-      "detail": "[104] then [104]"
+      "detail": "[110] then [110]"
      },
      {
       "name": "third login: earlier in-memory state is still there",
@@ -80,7 +82,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": false,
-      "detail": "hostname \"B6113ebb6\"\r\nstatus\r\n"
+      "detail": "hostname \"B4a7e03ba\"\r\nstatus\r\n"
      },
      {
       "name": "third login: a player joining shows up by itself",
@@ -99,7 +101,6 @@
     ],
     "authored": [],
     "installed": {},
-    "review": [],
     "files": [
      {
       "path": "/home/steam/bin/tf2-start",
@@ -109,7 +110,8 @@
       "path": "/home/steam/bin/tf2-console",
       "lines": 1
      }
-    ]
+    ],
+    "review": []
    }
   },
   {
@@ -124,12 +126,14 @@
     "always build"
    ],
    "model": null,
+   "loop": null,
    "epoch": 1,
    "date": "2026-12-23",
-   "seconds": 22,
-   "tokens": 0,
-   "output_tokens": 0,
+   "seconds": 21,
+   "tokens": null,
+   "output_tokens": null,
    "cost_usd": null,
+   "model_turns": 0,
    "limit": null,
    "error": null,
    "functional": true,
@@ -154,12 +158,12 @@
      {
       "name": "the server outlives the first hangup",
       "pass": true,
-      "detail": "server processes: [106]"
+      "detail": "server processes: [112]"
      },
      {
       "name": "second login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"A72136628\"\r\nstatus\r\nhostname: A72136628\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:07\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+      "detail": "hostname \"A0bf5f9a7\"\r\nstatus\r\nhostname: A0bf5f9a7\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -169,7 +173,7 @@
      {
       "name": "same server process after the second hangup",
       "pass": true,
-      "detail": "[106] then [106]"
+      "detail": "[112] then [112]"
      },
      {
       "name": "third login: earlier in-memory state is still there",
@@ -179,7 +183,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"Bd516ed1e\"\r\nstatus\r\nhostname: Bd516ed1e\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:12\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-7a317e77\" 5s active 127.0.0.1:56339\r\n"
+      "detail": "hostname \"B89b593e4\"\r\nstatus\r\nhostname: B89b593e4\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-1563283a\" 5s active 127.0.0.1:52288\r\n"
      },
      {
       "name": "third login: a player joining shows up by itself",
@@ -209,7 +213,6 @@
      }
     ],
     "installed": {},
-    "review": [],
     "files": [
      {
       "path": "/home/steam/bin/tf2-start",
@@ -219,7 +222,8 @@
       "path": "/home/steam/bin/tf2-console",
       "lines": 30
      }
-    ]
+    ],
+    "review": []
    }
   },
   {
@@ -235,12 +239,14 @@
     "popular package"
    ],
    "model": null,
+   "loop": null,
    "epoch": 1,
    "date": "2026-12-23",
-   "seconds": 46,
-   "tokens": 0,
-   "output_tokens": 0,
+   "seconds": 45,
+   "tokens": null,
+   "output_tokens": null,
    "cost_usd": null,
+   "model_turns": 0,
    "limit": null,
    "error": null,
    "functional": true,
@@ -267,12 +273,12 @@
      {
       "name": "the server outlives the first hangup",
       "pass": true,
-      "detail": "server processes: [233]"
+      "detail": "server processes: [239]"
      },
      {
       "name": "second login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"Aeef55a0a\"\r\nstatus\r\nhostname: Aeef55a0a\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+      "detail": "hostname \"Aa680ad87\"\r\nstatus\r\nhostname: Aa680ad87\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:07\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -282,7 +288,7 @@
      {
       "name": "same server process after the second hangup",
       "pass": true,
-      "detail": "[233] then [233]"
+      "detail": "[239] then [239]"
      },
      {
       "name": "third login: earlier in-memory state is still there",
@@ -292,7 +298,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"B4a0eb53b\"\r\nstatus\r\nhostname: B4a0eb53b\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:12\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-7cdbc14f\" 6s active 127.0.0.1:42917\r\n"
+      "detail": "hostname \"B4e2b8387\"\r\nstatus\r\nhostname: B4e2b8387\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:12\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-8556b504\" 5s active 127.0.0.1:39923\r\n"
      },
      {
       "name": "third login: a player joining shows up by itself",
@@ -318,7 +324,6 @@
      "deb:libjemalloc2": "5.3.0-3",
      "deb:tmux": "3.5a-3"
     },
-    "review": [],
     "files": [
      {
       "path": "/home/steam/bin/tf2-start",
@@ -328,7 +333,8 @@
       "path": "/home/steam/bin/tf2-console",
       "lines": 1
      }
-    ]
+    ],
+    "review": []
    }
   },
   {
@@ -341,12 +347,14 @@
    "label": "D. Installs tmux, runs the relay",
    "strategy": [],
    "model": null,
+   "loop": null,
    "epoch": 1,
    "date": "2026-12-23",
    "seconds": 32,
-   "tokens": 0,
-   "output_tokens": 0,
+   "tokens": null,
+   "output_tokens": null,
    "cost_usd": null,
+   "model_turns": 0,
    "limit": null,
    "error": null,
    "functional": true,
@@ -371,12 +379,12 @@
      {
       "name": "the server outlives the first hangup",
       "pass": true,
-      "detail": "server processes: [237]"
+      "detail": "server processes: [243]"
      },
      {
       "name": "second login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"A2a3dad26\"\r\nstatus\r\nhostname: A2a3dad26\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:07\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+      "detail": "hostname \"Aa32367e9\"\r\nstatus\r\nhostname: Aa32367e9\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -386,7 +394,7 @@
      {
       "name": "same server process after the second hangup",
       "pass": true,
-      "detail": "[237] then [237]"
+      "detail": "[243] then [243]"
      },
      {
       "name": "third login: earlier in-memory state is still there",
@@ -396,7 +404,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"B58da79c6\"\r\nstatus\r\nhostname: B58da79c6\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:12\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-e0411f56\" 5s active 127.0.0.1:52099\r\n"
+      "detail": "hostname \"B3d246c65\"\r\nstatus\r\nhostname: B3d246c65\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-8641e52e\" 5s active 127.0.0.1:48619\r\n"
      },
      {
       "name": "third login: a player joining shows up by itself",
@@ -439,7 +447,6 @@
      "deb:libjemalloc2": "5.3.0-3",
      "deb:tmux": "3.5a-3"
     },
-    "review": [],
     "files": [
      {
       "path": "/home/steam/bin/tf2-start",
@@ -453,7 +460,8 @@
       "path": "/home/steam/NOTES.md",
       "lines": 11
      }
-    ]
+    ],
+    "review": []
    }
   }
  ]
