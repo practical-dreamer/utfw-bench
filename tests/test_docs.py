@@ -31,3 +31,13 @@ def test_nothing_held_out_is_in_the_repository():
     if held := [c.id for c in load() if c.set == "held-out"]:  # only where the private folder is configured
         named = subprocess.run(["git", "-C", str(ROOT), "grep", "-l", "-E", "|".join(held)], capture_output=True, text=True).stdout
         assert not named, named
+
+
+def test_a_missing_container_engine_says_what_to_do(monkeypatch, tmp_path):
+    from utfw import tasks
+
+    monkeypatch.delenv("UTFW_SANDBOX", raising=False)
+    monkeypatch.setenv("XDG_RUNTIME_DIR", str(tmp_path))  # no socket in there
+    monkeypatch.setattr(tasks.shutil, "which", lambda name: name == "podman" or None)
+    with pytest.raises(SystemExit, match="systemctl --user start podman.socket"):
+        tasks.sandbox_type.__wrapped__()

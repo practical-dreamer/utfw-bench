@@ -138,6 +138,7 @@ judged again, the set was frozen again, and the runs in the README were made aft
 | Weakness | Now | Later |
 |---|---|---|
 | The catalogues are one author's view | Unlisted solutions go to review | A second reviewer, reported agreement |
+| Tasks, checks and catalogues were written with Claude Code, and the first models measured are Claude models | Said here. Shared blind spots are likely | Tasks and reviews by others, models from other makers |
 | Few runs per task | Counts are shown, no percentages | Repeats, once a budget exists |
 | Live web and package mirrors move | Dates recorded | *Planned:* a dated mirror |
 | Discovery is found by matching names | "Unknown" when nothing matches; quotes stored | Labels by two people |

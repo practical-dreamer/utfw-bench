@@ -3,6 +3,7 @@ import functools
 import hashlib
 import os
 import shutil
+import socket
 import subprocess
 import tomllib
 from dataclasses import dataclass, field
@@ -88,9 +89,19 @@ def compose(case: Case) -> str:
 
 
 @functools.lru_cache(None)
+@functools.cache
 def sandbox_type() -> str:
     """Docker if its daemon answers, else Podman. UTFW_SANDBOX=docker or podman decides by hand."""
     if chosen := os.environ.get("UTFW_SANDBOX"):
         return chosen
-    answers = shutil.which("docker") and subprocess.run(["docker", "version", "--format", "{{.Server.Version}}"], capture_output=True).returncode == 0
-    return "docker" if answers or not shutil.which("podman") else "podman"
+    if shutil.which("docker") and subprocess.run(["docker", "version", "--format", "{{.Server.Version}}"], capture_output=True).returncode == 0:
+        return "docker"
+    if not shutil.which("podman"):
+        raise SystemExit("Docker does not answer and Podman is not installed. The boxes need one of them.")
+    run = os.environ.get("XDG_RUNTIME_DIR") or (f"/run/user/{os.getuid()}" if os.getuid() else "/run")
+    with socket.socket(socket.AF_UNIX) as s:
+        try:
+            s.connect(f"{run}/podman/podman.sock")
+        except OSError:
+            raise SystemExit("Docker does not answer, and Podman's socket is not running. Start it with:\n\n    systemctl --user start podman.socket\n") from None
+    return "podman"

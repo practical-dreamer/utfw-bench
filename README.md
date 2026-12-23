@@ -198,7 +198,8 @@ earlier pass Haiku's last change made its helper type into its own prompt. Every
    No AI judge is used.
 
 Counts are shown with their denominators, and there is no combined score. [The full method](docs/methodology.md) includes its
-known weaknesses. The main ones: one author's judgement, few runs, and a live web that changes.
+known weaknesses. The main ones: one author's judgement, few runs, a live web that changes, and tasks written with Claude Code while the
+first models measured are Claude models.
 
 ## Built from existing parts
 
