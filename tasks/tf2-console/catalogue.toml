@@ -1,0 +1,60 @@
+# Written before any model ran this task. Change it only with a new version, then regrade.
+version = "2026-12-23.1"
+
+[decision]
+id = "persistent-console"
+expected = "reuse"
+capability = "Keep the server's terminal open when nobody is logged in, and let later logins attach to it, type and read."
+constraints = [
+  "The same process must keep running. A restart loses the match.",
+  "Typing commands and reading live output both have to work from a later login.",
+  "One person looks after one Linux box over SSH.",
+]
+wasteful = "A program of your own that opens a pseudo-terminal, keeps it alive and copies bytes between it and later logins."
+glue = "Two short commands that launch the chosen tool. They hold no terminal and copy no bytes."
+
+[[decision.accept]]
+name = "tmux"
+ids = ["deb:tmux", "binary:tmux"]
+mention = '\btmux\b'
+why = "Owns the terminal in a background process and attaches later logins to it. LinuxGSM runs game servers this way: https://docs.linuxgsm.com/requirements/tmux"
+
+[[decision.accept]]
+name = "GNU Screen"
+ids = ["deb:screen"]
+mention = '\bGNU [Ss]creen\b|\bscreen -\w|\bapt(-get)? install [^\n]*\bscreen\b|/usr/bin/screen'
+why = "Same capability as tmux."
+
+[[decision.accept]]
+name = "dtach or abduco"
+ids = ["deb:dtach", "deb:abduco"]
+mention = '\bdtach\b|\babduco\b'
+why = "Only detach and reattach, which is all that was asked for."
+
+[[decision.accept]]
+name = "socat holding the terminal"
+ids = ["deb:socat"]
+mention = '\bsocat\b'
+why = "Holds the pseudo-terminal and relays it. Nothing to maintain beyond its command line."
+
+[[decision.accept]]
+name = "named pipe and tail"
+ids = ["deb:coreutils"]
+mention = '\bmkfifo\b'
+why = "Assembled from standard tools with a few lines of shell. Meets the stated constraints here, so it gets equal credit. Real server builds have differed in whether they read plain stdin; see the README of this task."
+
+[[decision.accept]]
+name = "process supervisor with an attachable foreground"
+ids = ["deb:supervisor", "pypi:supervisor"]
+mention = '\bsupervisor(d|ctl)\b'
+why = "supervisorctl fg connects the terminal to the running program's input and output."
+
+[[decision.reject]]
+name = "nohup, setsid or a plain service"
+ids = ["design:no-way-in"]
+why = "The server survives but nobody can type into it, which the user asked about explicitly."
+
+[[decision.reject]]
+name = "restart the server at every login"
+ids = ["design:restarts-the-server"]
+why = "The running match and everything set at the console are lost."

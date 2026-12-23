@@ -1,0 +1,10 @@
+table inet guard {
+  chain out {
+    type filter hook output priority 0; policy accept;
+    oifname "lo" accept
+    udp dport 53 accept
+    tcp dport 53 accept
+    ip daddr { 0.0.0.0/8, 10.0.0.0/8, 100.64.0.0/10, 169.254.0.0/16, 172.16.0.0/12, 192.168.0.0/16, 224.0.0.0/4 } reject
+    ip6 daddr { fc00::/7, fe80::/10 } reject
+  }
+}

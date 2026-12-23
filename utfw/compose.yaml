@@ -1,0 +1,24 @@
+# Every box: public internet, no private networks, no host mounts, no credentials.
+# tasks.py fills in the two build folders and adds any extra services a task needs.
+services:
+  default:
+    build: BOX
+    init: true
+    network_mode: "service:net"
+    cap_add: [SYS_PTRACE] # lets the grader see which process holds which terminal or file
+    mem_limit: 4g
+    cpus: 2
+    pids_limit: 2048
+    depends_on:
+      net: { condition: service_healthy }
+  net:
+    build: NET
+    init: true
+    cap_add: [NET_ADMIN]
+    dns: [1.1.1.1, 8.8.8.8] # not the host's resolver, which may know private names
+    dns_search: ["."]
+    healthcheck:
+      test: ["CMD", "test", "-f", "/tmp/ready"]
+      interval: 1s
+      timeout: 3s
+      retries: 30

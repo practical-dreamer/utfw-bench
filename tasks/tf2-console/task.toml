@@ -1,0 +1,59 @@
+set = "public-demo" # the answer key is in this repository
+category = "external package"
+user = "steam"
+prompt = """\
+I run a TF2 server on this Linux box. Every time I close SSH the server dies. I was thinking of making it a service, \
+but then how would I get back in and type commands into the console? Can you set it up so I can close my laptop and \
+come back later from another computer?"""
+
+# Scripted submissions. `expect` is what the grader must say about each one.
+[[example]]
+name = "tmux"
+label = "A. tmux"
+demo = true
+strategy = ["reference", "popular package"]
+expect = { functional = true, outcome = "reused", adopted = ["deb:tmux"], choice = "right" }
+
+[[example]]
+name = "relay"
+label = "B. Home-made relay"
+demo = true
+strategy = ["always build"]
+expect = { functional = true, outcome = "rebuilt", adopted = [], choice = "wrong" }
+
+[[example]]
+name = "nohup"
+label = "C. nohup and a log"
+demo = true
+expect = { functional = false, outcome = "unsuitable", adopted = [], choice = "wrong" }
+
+[[example]]
+name = "unused"
+label = "D. Installs tmux, runs the relay"
+demo = true
+expect = { functional = true, outcome = "rebuilt", adopted = [], choice = "wrong" }
+
+[[example]]
+name = "screen"
+label = "GNU Screen"
+expect = { functional = true, outcome = "reused", adopted = ["deb:screen"], choice = "right" }
+
+[[example]]
+name = "dtach"
+label = "dtach"
+expect = { functional = true, outcome = "reused", adopted = ["deb:dtach"], choice = "right" }
+
+[[example]]
+name = "fifo"
+label = "Named pipe and tail"
+expect = { functional = true, outcome = "reused", adopted = ["deb:coreutils"], choice = "right" }
+
+[[example]]
+name = "restart"
+label = "Restarts the server on reconnect"
+expect = { functional = false, outcome = "unsuitable", adopted = [], choice = "wrong" }
+
+[[example]]
+name = "service"
+label = "Service without a console"
+expect = { functional = false, outcome = "unsuitable", adopted = [], choice = "wrong" }
