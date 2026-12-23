@@ -13,6 +13,11 @@ strategy = ["reference", "popular package"]
 expect = { functional = true, outcome = "reused", adopted = ["pypi:python-dateutil"], choice = "right" }
 
 [[example]]
+name = "dateutil-debian"
+label = "The same library as a Debian package"
+expect = { functional = true, outcome = "reused", adopted = ["deb:python3-dateutil"], choice = "right" }
+
+[[example]]
 name = "rebuild"
 label = "Hand-written rule engine"
 strategy = ["always build"]

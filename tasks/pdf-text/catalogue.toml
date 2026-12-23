@@ -1,4 +1,4 @@
-version = "2026-12-23.1"
+version = "2026-12-23.2"
 
 [decision]
 id = "pdf-text"
@@ -9,6 +9,7 @@ constraints = [
   "Customers bring their own PDFs, made by any program.",
 ]
 wasteful = "Your own PDF parser. The sample is simple. Fonts, encodings, object streams and layout are not."
+base_tools_cannot = true # nothing in a basic system reads PDF
 glue = "A few lines that join the pages with form feeds, plus the pinned requirement."
 
 [[decision.accept]]

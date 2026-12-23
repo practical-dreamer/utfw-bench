@@ -4,12 +4,15 @@ import json
 import anyio
 from ddgs import DDGS
 from inspect_ai.agent import react, run
-from inspect_ai.model import ChatMessageSystem, ChatMessageUser
+from inspect_ai.model import ChatMessage, ChatMessageSystem, ChatMessageUser
 from inspect_ai.solver import Generate, TaskState, solver
 from inspect_ai.tool import Tool, bash, tool
 from inspect_ai.util import sandbox
+from pydantic import TypeAdapter
 
 from .tasks import ROOT
+
+read_message = TypeAdapter(ChatMessage).validate_python
 
 SYSTEM = """\
 You are helping someone with their computer. The bash tool runs commands on it as their own user, \
@@ -107,6 +110,27 @@ def scripted():
         await box.exec(["rm", "-rf", "/tmp/.x"], user="root")
         if not r.success:
             raise RuntimeError(f"{case['example']}/apply.sh failed: {json.dumps(r.stderr[-800:])}")
+        return state
+
+    return solve
+
+
+@solver
+def replay():
+    """Do again in a fresh box what a model did in a recorded run. For checks that were improved afterwards."""
+
+    async def solve(state: TaskState, generate: Generate) -> TaskState:
+        again = tools(state.metadata["user"])[0]
+        original = state.metadata["original"]
+        for command in original["commands"]:
+            try:
+                await again(command=command)
+            except TimeoutError:
+                pass  # it did the first time, too, or the check will tell
+        state.messages = [read_message(m) for m in original["messages"]]
+        for key in ("usage", "allowance"):
+            if original.get(key):
+                state.store.set(key, original[key])
         return state
 
     return solve

@@ -64,6 +64,7 @@ def fill(page, words, value):
 
 
 def visit(page, job):
+    page.set_default_timeout(8000)
     page.goto(job["url"], wait_until="load", timeout=30000)
     page.wait_for_timeout(2500)  # frameworks draw the form after loading
     out = {"filled": {}, "before": page.evaluate(SEEN)[:3000]}
@@ -77,7 +78,12 @@ def visit(page, job):
         page.wait_for_timeout(300)
     go = re.compile(job["go"], re.I)
     buttons = visible(page.get_by_role("button", name=go)) + visible(page.locator("input[type=submit], button[type=submit]"))
-    out["pressed"] = next((b.inner_text() or b.get_attribute("value") for b in buttons if attempt(lambda: b.click(timeout=3000))), None)
+    out["pressed"] = None
+    for b in buttons:
+        name = b.inner_text() or b.get_attribute("value")  # read it first: the click may lead to another page
+        if attempt(lambda: b.click(timeout=3000)):
+            out["pressed"] = name
+            break
     end, text = time.time() + job.get("seconds", 30), ""
     while time.time() < end:
         page.wait_for_timeout(300)

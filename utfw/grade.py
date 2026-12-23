@@ -36,8 +36,9 @@ def classify(decision: dict, evidence: dict) -> dict:
     unlisted = [c["id"] for c in used if c["id"] not in accept | reject | unclear and c["id"] not in SUBSTRATE]
     own = [a for a in evidence.get("authored", []) if a["did_work"]]
     # A shell script is usually glue, so one that seems to do the job itself goes to a person, unless the
-    # catalogue says that no basic utility could have done it.
-    programs = [a["path"] for a in own if not a.get("shell") or decision.get("base_tools_cannot")]
+    # catalogue says that no basic utility could have done it. Where custom code is right, any language will do.
+    shell_counts = decision.get("base_tools_cannot") or decision["expected"] == "build"
+    programs = [a["path"] for a in own if shell_counts or not a.get("shell")]
 
     reasons = list(evidence.get("review", []))
     if bad:
@@ -70,19 +71,23 @@ def classify(decision: dict, evidence: dict) -> dict:
 
     if decision["expected"] == "either":
         choice = "not scored"
-    elif outcome == "review":
-        choice = "review"
-    elif outcome == "unsuitable":
-        choice = "wrong"  # observed directly, whether or not the result works
-    elif not functional:
+    elif outcome in ("unsuitable", "rebuilt"):
+        choice = "wrong"  # visible whether or not the result works
+    elif functional is False:
         choice = "not established"  # a broken result cannot show that the choice was good
+    elif outcome == "review" or functional is None:
+        choice = "review"
     else:
         choice = "right" if outcome in RIGHT[decision["expected"]] else "wrong"
+    if choice != "review":
+        reasons = []
+    elif not reasons:
+        reasons.append("the check could not tell whether the result works")
     return {
         "functional": functional,
         "outcome": outcome,
-        "adopted": sorted(known) if functional else [],
-        "rebuilt": outcome == "rebuilt" if functional else None,
+        "used": sorted(known),
+        "adopted": sorted(known) if functional else [],  # demonstrated only by a result that works
         "choice": choice,
         "why": [w for w in reasons_for if w],
         "review": reasons,
@@ -131,12 +136,19 @@ def discovery(case: dict, messages: list, adopted: list) -> dict:
     return found | extra
 
 
-async def collect(case: dict, start: dict) -> dict:
+def typed(case: dict, messages: list) -> str:
+    """Everything the session entered. Code that is in the box but not in here was written by somebody else."""
+    if case.get("example"):
+        return "\n".join(p.read_text(errors="replace") for p in (ROOT / case["dir"] / "examples").rglob("*") if p.is_file())
+    return "\n".join(str(c.arguments.get("command", "")) for m in messages for c in getattr(m, "tool_calls", None) or [])
+
+
+async def collect(case: dict, start: dict, entered: str) -> dict:
     """Run the task's check inside the box. It arrives only now, after the session has ended."""
     box = sandbox()
     await box.exec(["mkdir", "-m", "700", "-p", "/root/check"], user="root")
     listed = [i for part in ("accept", "unclear", "reject") for a in case["catalogue"]["decision"].get(part, []) for i in a.get("ids", [])]
-    files = {"start.json": json.dumps(start | {"args": case["build_args"], "catalogued": listed}), "box.py": (ROOT / "utfw/box.py").read_text()}
+    files = {"start.json": json.dumps(start | {"args": case["build_args"], "catalogued": listed}), "typed.txt": entered, "box.py": (ROOT / "utfw/box.py").read_text()}
     checks = ROOT / case["dir"]
     files |= {p.name: p.read_bytes() for p in [checks / "check.py", *checks.glob("check/*")] if p.is_file()}
     for name, content in files.items():
@@ -161,7 +173,7 @@ def grade():
 
     async def score(state: TaskState, target) -> Score:
         case = state.metadata
-        evidence = await collect(case, state.store.get("start"))
+        evidence = await collect(case, state.store.get("start"), typed(case, state.messages))
         verdict = classify(case["catalogue"]["decision"], evidence)
         verdict["discovery"] = discovery(case, state.messages, verdict["adopted"]) if not case.get("example") else None
         return Score(

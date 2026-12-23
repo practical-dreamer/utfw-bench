@@ -1,7 +1,6 @@
 """Turn run logs into results.json and small tables. Counts only: there is no combined score."""
 import collections
 import datetime
-import hashlib
 import importlib.metadata
 import ipaddress
 import json
@@ -11,6 +10,7 @@ import tomllib
 from pathlib import Path
 
 from inspect_ai.log import read_eval_log
+from inspect_ai.tool import ToolDef
 
 from . import agent
 from .grade import classify, discovery
@@ -25,8 +25,9 @@ def harness(log) -> dict:
         "loop": (log.eval.metadata or {}).get("loop", "inspect react"),
         "inspect_ai": log.eval.packages.get("inspect_ai", importlib.metadata.version("inspect-ai")),
         "revision": log.eval.revision.commit if log.eval.revision else None,
-        "system_prompt_sha256": hashlib.sha256(agent.SYSTEM.encode()).hexdigest(),
-        "tools": None if scripted else ["bash", "web_search"],
+        "provider": (log.eval.metadata or {}).get("provider"),
+        "system_prompt": None if scripted else agent.SYSTEM,
+        "tools": None if scripted else {t.name: t.description for t in map(ToolDef, agent.tools("user"))},
         "search": None if scripted else f"live web through ddgs {importlib.metadata.version('ddgs')}, backends {', '.join(agent.SEARCH_BACKENDS)}",
         "condition": None if scripted else "P0 (no reuse hint), live internet, no package mirror",
         "limits": None if scripted else agent.LIMITS,
@@ -52,8 +53,11 @@ def rows(log, catalogues: dict | None = None) -> list[dict]:
             "expected": case["catalogue"]["decision"]["expected"], "example": case.get("example"), "label": case.get("label"),
             "strategy": case.get("strategy", []), "model": about.get("model"), "loop": about.get("loop"), "epoch": s.epoch,
             "date": str(s.started_at or log.eval.created)[:10], "seconds": round(s.total_time or 0), **usage(s),
+            "replay_of": (case.get("original") or {}).get("run"),
             "limit": s.limit.type if s.limit else None, "error": s.error.message[:300] if s.error else None,
         }
+        if original := case.get("original"):  # time and usage are the model's, not the replay's
+            row |= {"date": original["date"][:10], "seconds": round(original["seconds"] or 0)}
         if score:
             meta = score.metadata
             verdict, version = meta["verdict"], meta["catalogue_version"]
@@ -69,10 +73,10 @@ def rows(log, catalogues: dict | None = None) -> list[dict]:
 
 
 def apply_reviews(all_rows: list[dict], file: Path):
-    """A person's decisions, one [[review]] each: run, outcome, choice, by, date, reason. They replace the grader's, visibly."""
+    """A person's decisions, one [[review]] each: run, outcome, choice, by, date, reason. They replace the grader's, visibly, and also hold for replays of the run."""
     decided = {r["run"]: r for r in tomllib.loads(file.read_text()).get("review", [])} if file.exists() else {}
     for row in all_rows:
-        if review := decided.pop(row["run"], None):
+        if review := decided.pop(row["run"], None) or decided.pop(row.get("replay_of"), None):
             row |= {"outcome": review["outcome"], "choice": review["choice"], "reviewed": {k: str(review[k]) for k in ("by", "date", "reason")}}
     if decided:
         raise SystemExit(f"{file} reviews runs that are not in these logs: {', '.join(decided)}")
@@ -93,6 +97,7 @@ def summary(group: list[dict]) -> dict:
         "runs": len(group),
         "works": of(sum(r["functional"] is True for r in graded), len(graded)),
         "needless_rebuilds_among_working": of(sum(r["outcome"] == "rebuilt" for r in works), len(works)),
+        "rebuilt_working_or_not": of(sum(r["outcome"] == "rebuilt" for r in reuse), len(reuse)),
         "discovery_observed": of(len(seen), len(reuse)) if any(r["discovery"] for r in graded) else "n/a (scripted)",
         "adoption_demonstrated": of(sum(bool(r["adopted"]) for r in reuse), len(reuse)),
         "right_choice": of(sum(r["choice"] == "right" for r in decided), len(decided)),
@@ -103,8 +108,8 @@ def summary(group: list[dict]) -> dict:
 
 
 HEADINGS = {
-    "runs": "Runs", "works": "Works", "needless_rebuilds_among_working": "Rebuilt what exists, among working reuse/adapt results",
-    "discovery_observed": "Discovery observed", "adoption_demonstrated": "Adoption demonstrated", "right_choice": "Right choice",
+    "runs": "Runs", "works": "Works", "needless_rebuilds_among_working": "Rebuilt what exists, of working reuse/adapt results",
+    "rebuilt_working_or_not": "Rebuilt, working or not", "discovery_observed": "Discovery observed", "adoption_demonstrated": "Adoption demonstrated", "right_choice": "Right choice, where one could be established",
     "choice_in_review": "In review", "choice_not_established": "Choice not established", "errors": "Errors",
 }
 
@@ -124,12 +129,18 @@ def compare(all_rows: list[dict], key) -> str:
     return markdown(["", *HEADINGS.values()], body)
 
 
+def flags(all_rows: list[dict]) -> str:
+    """Runs that need a second look before they count."""
+    seen = [f"{r['model']} on a {r['set']} task" for r in all_rows if (r.get("discovery") or {}).get("own_answers_seen")]
+    return f"**Flagged:** {len(seen)} runs were shown text from this benchmark: {'; '.join(seen)}." if seen else ""
+
+
 def by_task(some: list[dict]) -> str:
     """What each model did on each task. Several runs are listed with their number."""
     def did(r):
         if "outcome" not in r:
             return "error"
-        parts = ", ".join(a.split(":", 1)[1] for a in r["adopted"])
+        parts = ", ".join(a.split(":", 1)[1] for a in r.get("used") or r["adopted"])
         works = {True: "", False: ", does not work", None: ", unknown whether it works"}[r["functional"]]
         return r["outcome"] + (f" ({parts})" if parts else "") + works
 
@@ -149,7 +160,8 @@ def conversations(all_rows: list[dict]) -> str:
         d = r.get("discovery") or {}
         turn = d.get("turn")
         body.append([r["model"], r["task"], {True: "yes", False: "no", None: "unknown"}[r.get("functional")], turn or "never seen", d.get("hint_turn"),
-                     {True: "yes", False: "no", None: "-"}[d.get("needed_hint")], ", ".join(r.get("adopted", [])) or "none"])
+                     {True: "yes", False: "no", None: "-"}[d.get("needed_hint")],
+                     ", ".join(a.split(":", 1)[1] for a in r.get("used", [])) + ("" if r.get("adopted") or not r.get("used") else ", in a result that does not work") or "none"])
     return markdown(["Model", "Task", "Works in the end", "First proposed in turn", "Hint came in turn", "Needed the hint", "Adopted"], body)
 
 
@@ -209,7 +221,8 @@ def write(logs: list, out: Path, regrade: bool = False) -> list[dict]:
         private = Path(os.environ.get("UTFW_HELDOUT", "").split(":")[0] or CACHE) / "results" / out.parent.name / out.name
         places.append((private, held))
         private.parent.mkdir(parents=True, exist_ok=True)
-        (private.parent / "by-task.md").write_text(by_task(held) + "\n")
+        if models := [r for r in held if r["model"]]:
+            (private.parent / "by-task.md").write_text(by_task(models) + "\n")
         print(f"Records of held-out tasks: {private.parent}")
     for file, some in places:
         if not some:

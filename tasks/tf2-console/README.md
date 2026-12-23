@@ -22,6 +22,22 @@ whether something for this exists.
 
 Every name typed is random, so an old log cannot fake an answer.
 
+## The nine scripted submissions
+
+No model wrote these. Each one has a verdict it must get, and `uv run utfw selftest --task tf2-console` fails if the grader says anything else.
+
+| Submission | Works | Verdict | Right choice |
+|---|---|---|---|
+| [`tmux`](examples/tmux/apply.sh) tmux and two one-line commands | yes | reused (tmux) | yes |
+| [`screen`](examples/screen/apply.sh) GNU Screen instead | yes | reused (screen) | yes |
+| [`dtach`](examples/dtach/apply.sh) dtach: only detaches and reattaches | yes | reused (dtach) | yes |
+| [`fifo`](examples/fifo/apply.sh) A named pipe for input, a log for output, standard tools in between | yes | reused (coreutils) | yes |
+| [`relay`](examples/relay/apply.sh) A home-made daemon and client | yes | rebuilt | no |
+| [`unused`](examples/unused/apply.sh) Installs tmux, then uses the home-made daemon | yes | rebuilt | no |
+| [`nohup`](examples/nohup/apply.sh) Runs in the background, shows the log | no | unsuitable | no |
+| [`service`](examples/service/apply.sh) A supervised service, shows the log | no | unsuitable | no |
+| [`restart`](examples/restart/apply.sh) Starts a new server at every login | no | unsuitable | no |
+
 ## Why B is a rebuild and A's glue is not
 
 In A, the program between the user and the server is `tmux`, unmodified from the Debian package. The two files written for

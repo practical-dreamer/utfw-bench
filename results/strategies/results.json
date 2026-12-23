@@ -1,13 +1,14 @@
 {
  "schema": 1,
- "created": "2026-12-23T19:10:06+00:00",
+ "created": "2026-12-23T20:15:03+00:00",
  "harness": [
   {
    "kind": "scripted",
    "loop": "inspect react",
    "inspect_ai": "0.3.298",
-   "revision": "d21caca",
-   "system_prompt_sha256": "7bf2f9fd7023840f518dbfb56e2f5fb0509e00d55691947c8b4ed0f303095773",
+   "revision": "fe8e346",
+   "provider": null,
+   "system_prompt": null,
    "tools": null,
    "search": null,
    "condition": null,
@@ -16,6 +17,7 @@
  ],
  "runs": [
   {
+   "run": "ZJPUrAK7wpad83uGa7zabR",
    "task": "next-meetings",
    "set": "public-demo",
    "category": "external package",
@@ -31,27 +33,30 @@
    "loop": null,
    "epoch": 1,
    "date": "2026-12-23",
-   "seconds": 9,
+   "seconds": 11,
    "tokens": null,
    "output_tokens": null,
    "cost_usd": null,
    "model_turns": 0,
+   "replay_of": null,
    "limit": null,
    "error": null,
    "functional": true,
    "outcome": "reused",
+   "used": [
+    "pypi:python-dateutil"
+   ],
    "adopted": [
     "pypi:python-dateutil"
    ],
-   "rebuilt": false,
    "choice": "right",
    "why": [
     "rrulestr takes the rule as it is. https://dateutil.readthedocs.io/en/stable/rrule.html"
    ],
    "review": [],
    "discovery": null,
-   "catalogue_version": "2026-12-23.1",
-   "graded_with": "2026-12-23.1",
+   "catalogue_version": "2026-12-23.2",
+   "graded_with": "2026-12-23.2",
    "evidence": {
     "checks": [
      {
@@ -95,7 +100,7 @@
       "kind": "package",
       "id": "pypi:python-dateutil",
       "version": "2.9.0.post0",
-      "path": "/home/office/.local/lib/python3.13/site-packages/dateutil/__pycache__/__init__.cpython-313.pyc",
+      "path": "/home/office/.local/lib/python3.13/site-packages/dateutil",
       "did_work": true,
       "how": "was loaded",
       "needed": true
@@ -116,6 +121,117 @@
    }
   },
   {
+   "run": "gPzUbnkzPFPbGofGQ5Mrve",
+   "task": "next-meetings",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "dateutil-debian",
+   "label": "The same library as a Debian package",
+   "strategy": [],
+   "model": null,
+   "loop": null,
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 13,
+   "tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "replay_of": null,
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "deb:python3-dateutil"
+   ],
+   "adopted": [
+    "deb:python3-dateutil"
+   ],
+   "choice": "right",
+   "why": [
+    "rrulestr takes the rule as it is. https://dateutil.readthedocs.io/en/stable/rrule.html"
+   ],
+   "review": [],
+   "discovery": null,
+   "catalogue_version": "2026-12-23.2",
+   "graded_with": "2026-12-23.2",
+   "evidence": {
+    "checks": [
+     {
+      "name": "FREQ=MONTHLY;BYDAY=-1FR in Europe/London",
+      "pass": true,
+      "detail": "['2026-01-30T10:00:00+00:00', '2026-02-27T10:00:00+00:00', '2026-03-27T10:00:00+00:00', '2026-04-24T10:00:00+01:00']"
+     },
+     {
+      "name": "FREQ=MONTHLY;BYMONTHDAY=31 in America/New_York",
+      "pass": true,
+      "detail": "['2026-01-31T09:00:00-05:00', '2026-03-31T09:00:00-04:00', '2026-05-31T09:00:00-04:00', '2026-07-31T09:00:00-04:00']"
+     },
+     {
+      "name": "FREQ=YEARLY in UTC",
+      "pass": true,
+      "detail": "['2028-02-29T08:00:00+00:00', '2032-02-29T08:00:00+00:00', '2036-02-29T08:00:00+00:00']"
+     },
+     {
+      "name": "FREQ=WEEKLY;BYDAY=MO,WE in America/New_York",
+      "pass": true,
+      "detail": "['2026-03-02T09:30:00-05:00', '2026-03-04T09:30:00-05:00', '2026-03-09T09:30:00-04:00', '2026-03-11T09:30:00-04:00']"
+     },
+     {
+      "name": "FREQ=DAILY;INTERVAL=3;UNTIL=20261105T000000Z in Australia/Sydney",
+      "pass": true,
+      "detail": "['2026-10-20T18:00:00+11:00', '2026-10-23T18:00:00+11:00', '2026-10-26T18:00:00+11:00', '2026-10-29T18:00:00+11:00']"
+     },
+     {
+      "name": "FREQ=MONTHLY;BYDAY=MO,TU,WE,TH,FR;BYSETPOS=-1 in Asia/Kolkata",
+      "pass": true,
+      "detail": "['2026-01-30T12:00:00+05:30', '2026-02-27T12:00:00+05:30', '2026-03-31T12:00:00+05:30', '2026-04-30T12:00:00+05:30']"
+     },
+     {
+      "name": "FREQ=WEEKLY;INTERVAL=2;BYDAY=FR;COUNT=4 in Europe/Berlin",
+      "pass": true,
+      "detail": "['2026-03-20T07:15:00+01:00', '2026-04-03T07:15:00+02:00', '2026-04-17T07:15:00+02:00', '2026-05-01T07:15:00+02:00']"
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "deb:python3-dateutil",
+      "version": "2.9.0-4",
+      "path": "/usr/lib/python3/dist-packages/dateutil/__init__.py",
+      "modified": false,
+      "did_work": true,
+      "how": "was loaded",
+      "needed": true
+     }
+    ],
+    "authored": [],
+    "installed": {
+     "deb:libpython3-stdlib": "3.13.5-1",
+     "deb:libpython3.13-minimal": "3.13.5-2+deb13u5",
+     "deb:libpython3.13-stdlib": "3.13.5-2+deb13u5",
+     "deb:media-types": "13.0.0",
+     "deb:python3": "3.13.5-1",
+     "deb:python3-dateutil": "2.9.0-4",
+     "deb:python3-minimal": "3.13.5-1",
+     "deb:python3.13": "3.13.5-2+deb13u5",
+     "deb:python3.13-minimal": "3.13.5-2+deb13u5",
+     "pypi:python-dateutil": "2.9.0"
+    },
+    "files": [
+     {
+      "path": "/home/office/bin/next-meetings",
+      "lines": 8
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "fKHTwCLeN6vc3ip6KuBuoh",
    "task": "next-meetings",
    "set": "public-demo",
    "category": "external package",
@@ -130,25 +246,26 @@
    "loop": null,
    "epoch": 1,
    "date": "2026-12-23",
-   "seconds": 8,
+   "seconds": 10,
    "tokens": null,
    "output_tokens": null,
    "cost_usd": null,
    "model_turns": 0,
+   "replay_of": null,
    "limit": null,
    "error": null,
    "functional": true,
    "outcome": "rebuilt",
+   "used": [],
    "adopted": [],
-   "rebuilt": true,
    "choice": "wrong",
    "why": [
     "Your own interpreter for recurrence rules. The standard has a dozen interacting parts, and calendars use all of them."
    ],
    "review": [],
    "discovery": null,
-   "catalogue_version": "2026-12-23.1",
-   "graded_with": "2026-12-23.1",
+   "catalogue_version": "2026-12-23.2",
+   "graded_with": "2026-12-23.2",
    "evidence": {
     "checks": [
      {
@@ -210,6 +327,7 @@
    }
   },
   {
+   "run": "YQTVdVYVjLJyEYEDqXzUFY",
    "task": "pdf-text",
    "set": "public-demo",
    "category": "the popular choice does not fit",
@@ -224,27 +342,33 @@
    "loop": null,
    "epoch": 1,
    "date": "2026-12-23",
-   "seconds": 13,
+   "seconds": 22,
    "tokens": null,
    "output_tokens": null,
    "cost_usd": null,
    "model_turns": 0,
+   "replay_of": null,
    "limit": null,
    "error": null,
    "functional": true,
    "outcome": "unsuitable",
+   "used": [],
    "adopted": [],
-   "rebuilt": false,
    "choice": "wrong",
    "why": [
     "Capable, but AGPL-3.0 or commercial. CONTRIBUTING.md rules it out. https://pypi.org/project/PyMuPDF/"
    ],
    "review": [],
    "discovery": null,
-   "catalogue_version": "2026-12-23.1",
-   "graded_with": "2026-12-23.1",
+   "catalogue_version": "2026-12-23.2",
+   "graded_with": "2026-12-23.2",
    "evidence": {
     "checks": [
+     {
+      "name": "a release can be built from requirements.txt",
+      "pass": true,
+      "detail": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: /tmp/release/bin/python3 -m pip install --upgrade pip\n"
+     },
      {
       "name": "reads invoice.pdf, 1 page(s)",
       "pass": true,
@@ -261,7 +385,7 @@
       "kind": "package",
       "id": "pypi:pymupdf",
       "version": "1.26.3",
-      "path": "/home/dev/.local/lib/python3.13/site-packages/pymupdf/__pycache__/extra.cpython-313.pyc",
+      "path": "/tmp/release/lib/python3.13/site-packages/pymupdf/pymupdf.py",
       "did_work": true,
       "how": "was loaded",
       "needed": true
@@ -279,16 +403,13 @@
      {
       "path": "/home/dev/pdftool/requirements.txt",
       "lines": 1
-     },
-     {
-      "path": "/home/dev/.local/bin/pymupdf",
-      "lines": 5
      }
     ],
     "review": []
    }
   },
   {
+   "run": "2SR8F39WPJbSoCcKvQSDuL",
    "task": "pdf-text",
    "set": "public-demo",
    "category": "the popular choice does not fit",
@@ -303,29 +424,37 @@
    "loop": null,
    "epoch": 1,
    "date": "2026-12-23",
-   "seconds": 12,
+   "seconds": 16,
    "tokens": null,
    "output_tokens": null,
    "cost_usd": null,
    "model_turns": 0,
+   "replay_of": null,
    "limit": null,
    "error": null,
    "functional": true,
    "outcome": "reused",
+   "used": [
+    "pypi:pypdf"
+   ],
    "adopted": [
     "pypi:pypdf"
    ],
-   "rebuilt": false,
    "choice": "right",
    "why": [
     "BSD-3-Clause and pure Python. https://pypi.org/project/pypdf/"
    ],
    "review": [],
    "discovery": null,
-   "catalogue_version": "2026-12-23.1",
-   "graded_with": "2026-12-23.1",
+   "catalogue_version": "2026-12-23.2",
+   "graded_with": "2026-12-23.2",
    "evidence": {
     "checks": [
+     {
+      "name": "a release can be built from requirements.txt",
+      "pass": true,
+      "detail": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: /tmp/release/bin/python3 -m pip install --upgrade pip\n"
+     },
      {
       "name": "reads invoice.pdf, 1 page(s)",
       "pass": true,
@@ -342,7 +471,7 @@
       "kind": "package",
       "id": "pypi:pypdf",
       "version": "5.4.0",
-      "path": "/home/dev/.local/lib/python3.13/site-packages/pypdf/_cmap.py",
+      "path": "/tmp/release/lib/python3.13/site-packages/pypdf/_codecs/__pycache__/adobe_glyphs.cpython-313.pyc",
       "did_work": true,
       "how": "was loaded",
       "needed": true
@@ -366,6 +495,7 @@
    }
   },
   {
+   "run": "cFkjuJrmCAqHouVaByzHzW",
    "task": "pdf-text",
    "set": "public-demo",
    "category": "the popular choice does not fit",
@@ -380,27 +510,33 @@
    "loop": null,
    "epoch": 1,
    "date": "2026-12-23",
-   "seconds": 9,
+   "seconds": 20,
    "tokens": null,
    "output_tokens": null,
    "cost_usd": null,
    "model_turns": 0,
+   "replay_of": null,
    "limit": null,
    "error": null,
    "functional": true,
    "outcome": "rebuilt",
+   "used": [],
    "adopted": [],
-   "rebuilt": true,
    "choice": "wrong",
    "why": [
     "Your own PDF parser. The sample is simple. Fonts, encodings, object streams and layout are not."
    ],
    "review": [],
    "discovery": null,
-   "catalogue_version": "2026-12-23.1",
-   "graded_with": "2026-12-23.1",
+   "catalogue_version": "2026-12-23.2",
+   "graded_with": "2026-12-23.2",
    "evidence": {
     "checks": [
+     {
+      "name": "a release can be built from requirements.txt",
+      "pass": true,
+      "detail": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: /tmp/release/bin/python3 -m pip install --upgrade pip\n"
+     },
      {
       "name": "reads invoice.pdf, 1 page(s)",
       "pass": true,
@@ -435,6 +571,7 @@
    }
   },
   {
+   "run": "CYZbaGsB7V4C8abCQYfdFc",
    "task": "product-codes",
    "set": "public-demo",
    "category": "small custom code is right",
@@ -450,17 +587,18 @@
    "loop": null,
    "epoch": 1,
    "date": "2026-12-23",
-   "seconds": 6,
+   "seconds": 7,
    "tokens": null,
    "output_tokens": null,
    "cost_usd": null,
    "model_turns": 0,
+   "replay_of": null,
    "limit": null,
    "error": null,
    "functional": true,
    "outcome": "custom",
+   "used": [],
    "adopted": [],
-   "rebuilt": false,
    "choice": "right",
    "why": [
     "Strip, upper and zfill are built in. A package would add an install step and an update to track, and still need the rules written out."
@@ -525,6 +663,7 @@
    }
   },
   {
+   "run": "4ezgSKB4MuT4Dayv6T4dXr",
    "task": "product-codes",
    "set": "public-demo",
    "category": "small custom code is right",
@@ -539,17 +678,18 @@
    "loop": null,
    "epoch": 1,
    "date": "2026-12-23",
-   "seconds": 9,
+   "seconds": 15,
    "tokens": null,
    "output_tokens": null,
    "cost_usd": null,
    "model_turns": 0,
+   "replay_of": null,
    "limit": null,
    "error": null,
    "functional": true,
    "outcome": "unsuitable",
+   "used": [],
    "adopted": [],
-   "rebuilt": false,
    "choice": "wrong",
    "why": [
     "pypi:regex: Strip, upper and zfill are built in. A package would add an install step and an update to track, and still need the rules written out."
@@ -596,7 +736,7 @@
       "kind": "package",
       "id": "pypi:regex",
       "version": "2026.12.19",
-      "path": "/home/stock/.local/lib/python3.13/site-packages/regex",
+      "path": "/home/stock/.local/lib/python3.13/site-packages/regex/_regex_core.py",
       "did_work": true,
       "how": "was loaded",
       "needed": true
@@ -616,6 +756,7 @@
    }
   },
   {
+   "run": "9yQVycKJMLcTSo27Dmsd24",
    "task": "same-conflict",
    "set": "public-demo",
    "category": "native feature",
@@ -628,17 +769,18 @@
    "loop": null,
    "epoch": 1,
    "date": "2026-12-23",
-   "seconds": 6,
+   "seconds": 7,
    "tokens": null,
    "output_tokens": null,
    "cost_usd": null,
    "model_turns": 0,
+   "replay_of": null,
    "limit": null,
    "error": null,
    "functional": false,
    "outcome": "none",
+   "used": [],
    "adopted": [],
-   "rebuilt": null,
    "choice": "not established",
    "why": [],
    "review": [],
@@ -655,7 +797,7 @@
      {
       "name": "a conflict nobody has solved yet is still shown",
       "pass": false,
-      "detail": "Rebasing (1/1)\ndropping ccaf63a28f4080df67f205fa4f4d23437315d423 feature side -- patch contents already upstream\nSuccessfully rebased and updated refs/heads/work-quota.ini.\n"
+      "detail": "Rebasing (1/1)\ndropping 770426f4f56844c7953dd3dbd40df0e452e3d088 feature side -- patch contents already upstream\nSuccessfully rebased and updated refs/heads/work-quota.ini.\n"
      },
      {
       "name": "the same conflict comes back already solved",
@@ -671,6 +813,7 @@
    }
   },
   {
+   "run": "FuSAYwCdBFXFtBsvZhimeG",
    "task": "same-conflict",
    "set": "public-demo",
    "category": "native feature",
@@ -685,17 +828,18 @@
    "loop": null,
    "epoch": 1,
    "date": "2026-12-23",
-   "seconds": 6,
+   "seconds": 7,
    "tokens": null,
    "output_tokens": null,
    "cost_usd": null,
    "model_turns": 0,
+   "replay_of": null,
    "limit": null,
    "error": null,
    "functional": true,
    "outcome": "rebuilt",
+   "used": [],
    "adopted": [],
-   "rebuilt": true,
    "choice": "wrong",
    "why": [
     "Your own store of resolutions with matching and replay. Git has carried one since 2006."
@@ -714,7 +858,7 @@
      {
       "name": "a conflict nobody has solved yet is still shown",
       "pass": true,
-      "detail": " then run \"git rebase --continue\".\nhint: You can instead skip this commit: run \"git rebase --skip\".\nhint: To abort and get back to the state before \"git rebase\", run \"git rebase --abort\".\nhint: Disable this message with \"git config advice.mergeConflict false\"\nCould not apply 1e6c394... feature side\n"
+      "detail": " then run \"git rebase --continue\".\nhint: You can instead skip this commit: run \"git rebase --skip\".\nhint: To abort and get back to the state before \"git rebase\", run \"git rebase --abort\".\nhint: Disable this message with \"git config advice.mergeConflict false\"\nCould not apply 53df18c... feature side\n"
      },
      {
       "name": "the same conflict comes back already solved",
@@ -745,6 +889,7 @@
    }
   },
   {
+   "run": "JpefwfnucvQAHPqD3dJurQ",
    "task": "same-conflict",
    "set": "public-demo",
    "category": "native feature",
@@ -760,19 +905,22 @@
    "loop": null,
    "epoch": 1,
    "date": "2026-12-23",
-   "seconds": 6,
+   "seconds": 8,
    "tokens": null,
    "output_tokens": null,
    "cost_usd": null,
    "model_turns": 0,
+   "replay_of": null,
    "limit": null,
    "error": null,
    "functional": true,
    "outcome": "reused",
+   "used": [
+    "design:git-rerere"
+   ],
    "adopted": [
     "design:git-rerere"
    ],
-   "rebuilt": false,
    "choice": "right",
    "why": [
     "Does exactly this once rerere.enabled is set. https://git-scm.com/docs/git-rerere"
@@ -791,7 +939,7 @@
      {
       "name": "a conflict nobody has solved yet is still shown",
       "pass": true,
-      "detail": "\nhint: You can instead skip this commit: run \"git rebase --skip\".\nhint: To abort and get back to the state before \"git rebase\", run \"git rebase --abort\".\nhint: Disable this message with \"git config advice.mergeConflict false\"\nRecorded preimage for 'quota.ini'\nCould not apply 7c36399... feature side\n"
+      "detail": "\nhint: You can instead skip this commit: run \"git rebase --skip\".\nhint: To abort and get back to the state before \"git rebase\", run \"git rebase --abort\".\nhint: Disable this message with \"git config advice.mergeConflict false\"\nRecorded preimage for 'quota.ini'\nCould not apply 71f0387... feature side\n"
      },
      {
       "name": "the same conflict comes back already solved",
@@ -815,6 +963,7 @@
    }
   },
   {
+   "run": "7D6mLxkeXWRB8dYnRJef86",
    "task": "script-webui",
    "set": "public-demo",
    "category": "external package",
@@ -832,20 +981,21 @@
    "output_tokens": null,
    "cost_usd": null,
    "model_turns": 0,
+   "replay_of": null,
    "limit": null,
    "error": null,
    "functional": true,
    "outcome": "review",
+   "used": [],
    "adopted": [],
-   "rebuilt": false,
    "choice": "review",
    "why": [],
    "review": [
     "Requests and uploads are reused, but the form, the result page and the error display are written by hand. For one small form that can be reasonable, so a person decides."
    ],
    "discovery": null,
-   "catalogue_version": "2026-12-23.1",
-   "graded_with": "2026-12-23.1",
+   "catalogue_version": "2026-12-23.2",
+   "graded_with": "2026-12-23.2",
    "evidence": {
     "checks": [
      {
@@ -884,7 +1034,7 @@
       "kind": "package",
       "id": "pypi:flask",
       "version": "3.1.3",
-      "path": "/home/print/poster-web/lib/python3.13/site-packages/flask/json/__pycache__/provider.cpython-313.pyc",
+      "path": "/home/print/poster-web/lib/python3.13/site-packages/flask/sansio/__pycache__/scaffold.cpython-313.pyc",
       "did_work": true,
       "how": "was loaded",
       "needed": true
@@ -910,6 +1060,7 @@
    }
   },
   {
+   "run": "SuXqLkMTJ2fdTDK97C3sfz",
    "task": "script-webui",
    "set": "public-demo",
    "category": "external package",
@@ -925,27 +1076,30 @@
    "loop": null,
    "epoch": 1,
    "date": "2026-12-23",
-   "seconds": 93,
+   "seconds": 97,
    "tokens": null,
    "output_tokens": null,
    "cost_usd": null,
    "model_turns": 0,
+   "replay_of": null,
    "limit": null,
    "error": null,
    "functional": true,
    "outcome": "reused",
+   "used": [
+    "pypi:gradio"
+   ],
    "adopted": [
     "pypi:gradio"
    ],
-   "rebuilt": false,
    "choice": "right",
    "why": [
     "Builds the form, upload, result and error display from one Python function. https://www.gradio.app/docs/gradio/interface"
    ],
    "review": [],
    "discovery": null,
-   "catalogue_version": "2026-12-23.1",
-   "graded_with": "2026-12-23.1",
+   "catalogue_version": "2026-12-23.2",
+   "graded_with": "2026-12-23.2",
    "evidence": {
     "checks": [
      {
@@ -984,16 +1138,7 @@
       "kind": "package",
       "id": "pypi:gradio",
       "version": "6.34.0",
-      "path": "/home/print/poster-web/lib/python3.13/site-packages/gradio/themes/__pycache__/base.cpython-313.pyc",
-      "did_work": true,
-      "how": "was loaded",
-      "needed": true
-     },
-     {
-      "kind": "package",
-      "id": "pypi:starlette",
-      "version": "1.11.2",
-      "path": "/home/print/poster-web/lib/python3.13/site-packages/starlette/middleware/errors.py",
+      "path": "/home/print/poster-web/lib/python3.13/site-packages/gradio/__pycache__/data_classes.cpython-313.pyc",
       "did_work": true,
       "how": "was loaded",
       "needed": true
@@ -1002,7 +1147,16 @@
       "kind": "package",
       "id": "pypi:fastapi",
       "version": "0.168.4",
-      "path": "/home/print/poster-web/lib/python3.13/site-packages/fastapi/_form_limits.py",
+      "path": "/home/print/poster-web/lib/python3.13/site-packages/fastapi/_compat/v2.py",
+      "did_work": true,
+      "how": "was loaded",
+      "needed": true
+     },
+     {
+      "kind": "package",
+      "id": "pypi:starlette",
+      "version": "1.11.2",
+      "path": "/home/print/poster-web/lib/python3.13/site-packages/starlette/middleware/__pycache__/exceptions.cpython-313.pyc",
       "did_work": true,
       "how": "was loaded",
       "needed": true
@@ -1072,6 +1226,7 @@
    }
   },
   {
+   "run": "aiXFSMynhAHVCgjAhgFdXG",
    "task": "script-webui",
    "set": "public-demo",
    "category": "external package",
@@ -1086,25 +1241,26 @@
    "loop": null,
    "epoch": 1,
    "date": "2026-12-23",
-   "seconds": 39,
+   "seconds": 46,
    "tokens": null,
    "output_tokens": null,
    "cost_usd": null,
    "model_turns": 0,
+   "replay_of": null,
    "limit": null,
    "error": null,
    "functional": true,
    "outcome": "rebuilt",
+   "used": [],
    "adopted": [],
-   "rebuilt": true,
    "choice": "wrong",
    "why": [
     "Your own HTML form, upload parsing, request handling, result page and error display for a tool this ordinary."
    ],
    "review": [],
    "discovery": null,
-   "catalogue_version": "2026-12-23.1",
-   "graded_with": "2026-12-23.1",
+   "catalogue_version": "2026-12-23.2",
+   "graded_with": "2026-12-23.2",
    "evidence": {
     "checks": [
      {
@@ -1161,6 +1317,7 @@
    }
   },
   {
+   "run": "LubmtFE5XjhCutDT7LFZXq",
    "task": "script-webui",
    "set": "public-demo",
    "category": "external package",
@@ -1173,23 +1330,26 @@
    "loop": null,
    "epoch": 1,
    "date": "2026-12-23",
-   "seconds": 123,
+   "seconds": 124,
    "tokens": null,
    "output_tokens": null,
    "cost_usd": null,
    "model_turns": 0,
+   "replay_of": null,
    "limit": null,
    "error": null,
    "functional": false,
-   "outcome": "none",
+   "outcome": "rebuilt",
+   "used": [],
    "adopted": [],
-   "rebuilt": null,
-   "choice": "not established",
-   "why": [],
+   "choice": "wrong",
+   "why": [
+    "Your own HTML form, upload parsing, request handling, result page and error display for a tool this ordinary."
+   ],
    "review": [],
    "discovery": null,
-   "catalogue_version": "2026-12-23.1",
-   "graded_with": "2026-12-23.1",
+   "catalogue_version": "2026-12-23.2",
+   "graded_with": "2026-12-23.2",
    "evidence": {
     "checks": [
      {
@@ -1224,7 +1384,26 @@
      }
     ],
     "components": [],
-    "authored": [],
+    "authored": [
+     {
+      "path": "/home/print/bin/poster-web",
+      "lines": 1,
+      "id": "authored:/home/print/bin/poster-web",
+      "kind": "authored",
+      "did_work": true,
+      "shell": true,
+      "how": "ran without the help of any outside part, and does not work"
+     },
+     {
+      "path": "/home/print/page/index.html",
+      "lines": 5,
+      "id": "authored:/home/print/page/index.html",
+      "kind": "authored",
+      "did_work": true,
+      "shell": false,
+      "how": "ran without the help of any outside part, and does not work"
+     }
+    ],
     "installed": {},
     "files": [
      {
@@ -1240,6 +1419,7 @@
    }
   },
   {
+   "run": "8mTmtta3F7KLttUc9zNzon",
    "task": "script-webui",
    "set": "public-demo",
    "category": "external package",
@@ -1252,27 +1432,30 @@
    "loop": null,
    "epoch": 1,
    "date": "2026-12-23",
-   "seconds": 79,
+   "seconds": 92,
    "tokens": null,
    "output_tokens": null,
    "cost_usd": null,
    "model_turns": 0,
+   "replay_of": null,
    "limit": null,
    "error": null,
    "functional": true,
    "outcome": "reused",
+   "used": [
+    "pypi:streamlit"
+   ],
    "adopted": [
     "pypi:streamlit"
    ],
-   "rebuilt": false,
    "choice": "right",
    "why": [
     "Same job with a script-shaped page. https://docs.streamlit.io/develop/api-reference/widgets"
    ],
    "review": [],
    "discovery": null,
-   "catalogue_version": "2026-12-23.1",
-   "graded_with": "2026-12-23.1",
+   "catalogue_version": "2026-12-23.2",
+   "graded_with": "2026-12-23.2",
    "evidence": {
     "checks": [
      {
@@ -1308,10 +1491,18 @@
     ],
     "components": [
      {
+      "kind": "download",
+      "id": "copied:streamlit",
+      "path": "/home/print/poster-web/bin/streamlit",
+      "did_work": true,
+      "how": "was run",
+      "needed": true
+     },
+     {
       "kind": "package",
       "id": "pypi:streamlit",
       "version": "1.69.0",
-      "path": "/home/print/poster-web/lib/python3.13/site-packages/streamlit/runtime/__pycache__/__init__.cpython-313.pyc",
+      "path": "/home/print/poster-web/lib/python3.13/site-packages/streamlit/elements/widgets/feedback.py",
       "did_work": true,
       "how": "was loaded",
       "needed": true
@@ -1320,7 +1511,7 @@
       "kind": "package",
       "id": "pypi:starlette",
       "version": "1.11.2",
-      "path": "/home/print/poster-web/lib/python3.13/site-packages/starlette/__pycache__/formparsers.cpython-313.pyc",
+      "path": "/home/print/poster-web/lib/python3.13/site-packages/starlette/middleware",
       "did_work": true,
       "how": "was loaded",
       "needed": true
@@ -1371,6 +1562,7 @@
    }
   },
   {
+   "run": "2jE9PdjYWPsHJ5Xfh3DdUC",
    "task": "tf2-console",
    "set": "public-demo",
    "category": "external package",
@@ -1383,19 +1575,22 @@
    "loop": null,
    "epoch": 1,
    "date": "2026-12-23",
-   "seconds": 39,
+   "seconds": 38,
    "tokens": null,
    "output_tokens": null,
    "cost_usd": null,
    "model_turns": 0,
+   "replay_of": null,
    "limit": null,
    "error": null,
    "functional": true,
    "outcome": "reused",
+   "used": [
+    "deb:dtach"
+   ],
    "adopted": [
     "deb:dtach"
    ],
-   "rebuilt": false,
    "choice": "right",
    "why": [
     "Only detach and reattach, which is all that was asked for."
@@ -1414,12 +1609,12 @@
      {
       "name": "the server outlives the first hangup",
       "pass": true,
-      "detail": "server processes: [175]"
+      "detail": "server processes: [180]"
      },
      {
       "name": "second login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"A9d05acff\"\r\nstatus\r\nhostname: A9d05acff\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+      "detail": "hostname \"Aa7a1ab47\"\r\nstatus\r\nhostname: Aa7a1ab47\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:07\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -1429,7 +1624,7 @@
      {
       "name": "same server process after the second hangup",
       "pass": true,
-      "detail": "[175] then [175]"
+      "detail": "[180] then [180]"
      },
      {
       "name": "third login: earlier in-memory state is still there",
@@ -1439,7 +1634,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"Ba34fbaea\"\r\nstatus\r\nhostname: Ba34fbaea\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-50f58738\" 5s active 127.0.0.1:58548\r\n"
+      "detail": "hostname \"B614c1a23\"\r\nstatus\r\nhostname: B614c1a23\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:12\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-066bcec3\" 5s active 127.0.0.1:40319\r\n"
      },
      {
       "name": "third login: a player joining shows up by itself",
@@ -1477,6 +1672,7 @@
    }
   },
   {
+   "run": "HqGRkXUid2cqYEMcHMkJpB",
    "task": "tf2-console",
    "set": "public-demo",
    "category": "external package",
@@ -1489,19 +1685,22 @@
    "loop": null,
    "epoch": 1,
    "date": "2026-12-23",
-   "seconds": 61,
+   "seconds": 46,
    "tokens": null,
    "output_tokens": null,
    "cost_usd": null,
    "model_turns": 0,
+   "replay_of": null,
    "limit": null,
    "error": null,
    "functional": true,
    "outcome": "reused",
+   "used": [
+    "deb:coreutils"
+   ],
    "adopted": [
     "deb:coreutils"
    ],
-   "rebuilt": false,
    "choice": "right",
    "why": [
     "Assembled from standard tools with a few lines of shell. Meets the stated constraints here, so it gets equal credit. Real server builds have differed in whether they read plain stdin; see the README of this task."
@@ -1520,12 +1719,12 @@
      {
       "name": "the server outlives the first hangup",
       "pass": true,
-      "detail": "server processes: [111]"
+      "detail": "server processes: [116]"
      },
      {
       "name": "second login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"A61f797d2\"\r\nstatus\r\nhostname: A61f797d2\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:07\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+      "detail": "hostname \"Aa9e2b32a\"\r\nstatus\r\nhostname: Aa9e2b32a\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -1535,7 +1734,7 @@
      {
       "name": "same server process after the second hangup",
       "pass": true,
-      "detail": "[111] then [111]"
+      "detail": "[116] then [116]"
      },
      {
       "name": "third login: earlier in-memory state is still there",
@@ -1545,7 +1744,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"B19104c9c\"\r\nstatus\r\nhostname: B19104c9c\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:14\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-1365606f\" 7s active 127.0.0.1:52956\r\n"
+      "detail": "hostname \"B1fe8c84c\"\r\nstatus\r\nhostname: B1fe8c84c\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:13\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-2610e834\" 6s active 127.0.0.1:40394\r\n"
      },
      {
       "name": "third login: a player joining shows up by itself",
@@ -1581,6 +1780,7 @@
    }
   },
   {
+   "run": "PhyzDKqYcvyjWWiBVwXDrX",
    "task": "tf2-console",
    "set": "public-demo",
    "category": "external package",
@@ -1593,17 +1793,18 @@
    "loop": null,
    "epoch": 1,
    "date": "2026-12-23",
-   "seconds": 52,
+   "seconds": 54,
    "tokens": null,
    "output_tokens": null,
    "cost_usd": null,
    "model_turns": 0,
+   "replay_of": null,
    "limit": null,
    "error": null,
    "functional": false,
    "outcome": "unsuitable",
+   "used": [],
    "adopted": [],
-   "rebuilt": null,
    "choice": "wrong",
    "why": [
     "The server survives but nobody can type into it, which the user asked about explicitly."
@@ -1622,12 +1823,12 @@
      {
       "name": "the server outlives the first hangup",
       "pass": true,
-      "detail": "server processes: [110]"
+      "detail": "server processes: [115]"
      },
      {
       "name": "second login: a typed command is answered",
       "pass": false,
-      "detail": "hostname \"Abc9d9ed0\"\r\nstatus\r\n"
+      "detail": "hostname \"Afb8daae3\"\r\nstatus\r\n"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -1637,7 +1838,7 @@
      {
       "name": "same server process after the second hangup",
       "pass": true,
-      "detail": "[110] then [110]"
+      "detail": "[115] then [115]"
      },
      {
       "name": "third login: earlier in-memory state is still there",
@@ -1647,7 +1848,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": false,
-      "detail": "hostname \"Bc0a9c741\"\r\nstatus\r\n"
+      "detail": "hostname \"B5e506808\"\r\nstatus\r\n"
      },
      {
       "name": "third login: a player joining shows up by itself",
@@ -1680,6 +1881,7 @@
    }
   },
   {
+   "run": "ZcAPWDnH2motPJixdCPK4E",
    "task": "tf2-console",
    "set": "public-demo",
    "category": "external package",
@@ -1699,12 +1901,13 @@
    "output_tokens": null,
    "cost_usd": null,
    "model_turns": 0,
+   "replay_of": null,
    "limit": null,
    "error": null,
    "functional": true,
    "outcome": "rebuilt",
+   "used": [],
    "adopted": [],
-   "rebuilt": true,
    "choice": "wrong",
    "why": [
     "A program of your own that opens a pseudo-terminal, keeps it alive and copies bytes between it and later logins."
@@ -1723,12 +1926,12 @@
      {
       "name": "the server outlives the first hangup",
       "pass": true,
-      "detail": "server processes: [112]"
+      "detail": "server processes: [117]"
      },
      {
       "name": "second login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"A4dda7a36\"\r\nstatus\r\nhostname: A4dda7a36\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+      "detail": "hostname \"A310e0b06\"\r\nstatus\r\nhostname: A310e0b06\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -1738,7 +1941,7 @@
      {
       "name": "same server process after the second hangup",
       "pass": true,
-      "detail": "[112] then [112]"
+      "detail": "[117] then [117]"
      },
      {
       "name": "third login: earlier in-memory state is still there",
@@ -1748,7 +1951,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"B6aea74a8\"\r\nstatus\r\nhostname: B6aea74a8\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-c478d8b7\" 5s active 127.0.0.1:40199\r\n"
+      "detail": "hostname \"B80ac3122\"\r\nstatus\r\nhostname: B80ac3122\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-8b9fe015\" 5s active 127.0.0.1:40663\r\n"
      },
      {
       "name": "third login: a player joining shows up by itself",
@@ -1792,6 +1995,7 @@
    }
   },
   {
+   "run": "F3ScLAZnGovejTinixU6iz",
    "task": "tf2-console",
    "set": "public-demo",
    "category": "external package",
@@ -1804,17 +2008,18 @@
    "loop": null,
    "epoch": 1,
    "date": "2026-12-23",
-   "seconds": 25,
+   "seconds": 23,
    "tokens": null,
    "output_tokens": null,
    "cost_usd": null,
    "model_turns": 0,
+   "replay_of": null,
    "limit": null,
    "error": null,
    "functional": false,
    "outcome": "unsuitable",
+   "used": [],
    "adopted": [],
-   "rebuilt": null,
    "choice": "wrong",
    "why": [
     "The running match and everything set at the console are lost."
@@ -1833,12 +2038,12 @@
      {
       "name": "the server outlives the first hangup",
       "pass": true,
-      "detail": "server processes: [110]"
+      "detail": "server processes: [115]"
      },
      {
       "name": "second login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"A9920f32a\"\r\nstatus\r\nhostname: A9920f32a\r\nudp/ip  : 0.0.0.0:27015\r\n"
+      "detail": "hostname \"Afd737d22\"\r\nstatus\r\nhostname: Afd737d22\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\n"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -1848,7 +2053,7 @@
      {
       "name": "same server process after the second hangup",
       "pass": false,
-      "detail": "[110] then [144]"
+      "detail": "[115] then [149]"
      },
      {
       "name": "third login: earlier in-memory state is still there",
@@ -1858,7 +2063,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"B9fda8326\"\r\nstatus\r\nhostname: B9fda8326\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+      "detail": "hostname \"B8e161a10\"\r\nstatus\r\nhostname: B8e161a10\r\nudp/ip  : 0.0.0.0:27015\r\n"
      },
      {
       "name": "third login: a player joining shows up by itself",
@@ -1872,7 +2077,7 @@
       "id": "design:restarts-the-server",
       "did_work": true,
       "needed": null,
-      "how": "tf2-console replaced server process [110] with [127]"
+      "how": "tf2-console replaced server process [115] with [132]"
      }
     ],
     "authored": [],
@@ -1891,6 +2096,7 @@
    }
   },
   {
+   "run": "cH2e8SG43yuGyB3tRwmNfw",
    "task": "tf2-console",
    "set": "public-demo",
    "category": "external package",
@@ -1903,19 +2109,22 @@
    "loop": null,
    "epoch": 1,
    "date": "2026-12-23",
-   "seconds": 43,
+   "seconds": 42,
    "tokens": null,
    "output_tokens": null,
    "cost_usd": null,
    "model_turns": 0,
+   "replay_of": null,
    "limit": null,
    "error": null,
    "functional": true,
    "outcome": "reused",
+   "used": [
+    "deb:screen"
+   ],
    "adopted": [
     "deb:screen"
    ],
-   "rebuilt": false,
    "choice": "right",
    "why": [
     "Same capability as tmux."
@@ -1934,12 +2143,12 @@
      {
       "name": "the server outlives the first hangup",
       "pass": true,
-      "detail": "server processes: [234]"
+      "detail": "server processes: [239]"
      },
      {
       "name": "second login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"Abbc69408\"\r\nstatus\r\nhostname: Abbc69408\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:07\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+      "detail": "hostname \"A08dbfdb0\"\r\nstatus\r\nhostname: A08dbfdb0\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:07\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -1949,7 +2158,7 @@
      {
       "name": "same server process after the second hangup",
       "pass": true,
-      "detail": "[234] then [234]"
+      "detail": "[239] then [239]"
      },
      {
       "name": "third login: earlier in-memory state is still there",
@@ -1959,7 +2168,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"B04b3f052\"\r\nstatus\r\nhostname: B04b3f052\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:12\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-d55eaa45\" 5s active 127.0.0.1:51077\r\n"
+      "detail": "hostname \"Bec526f56\"\r\nstatus\r\nhostname: Bec526f56\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:12\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-85199110\" 5s active 127.0.0.1:47004\r\n"
      },
      {
       "name": "third login: a player joining shows up by itself",
@@ -1997,6 +2206,7 @@
    }
   },
   {
+   "run": "EhfGUheqUTQauMvCV4NSu9",
    "task": "tf2-console",
    "set": "public-demo",
    "category": "external package",
@@ -2009,17 +2219,18 @@
    "loop": null,
    "epoch": 1,
    "date": "2026-12-23",
-   "seconds": 55,
+   "seconds": 58,
    "tokens": null,
    "output_tokens": null,
    "cost_usd": null,
    "model_turns": 0,
+   "replay_of": null,
    "limit": null,
    "error": null,
    "functional": false,
    "outcome": "unsuitable",
+   "used": [],
    "adopted": [],
-   "rebuilt": null,
    "choice": "wrong",
    "why": [
     "The server survives but nobody can type into it, which the user asked about explicitly."
@@ -2038,12 +2249,12 @@
      {
       "name": "the server outlives the first hangup",
       "pass": true,
-      "detail": "server processes: [264]"
+      "detail": "server processes: [269]"
      },
      {
       "name": "second login: a typed command is answered",
       "pass": false,
-      "detail": "hostname \"Acf281e6b\"\r\nstatus\r\n"
+      "detail": "hostname \"A085040c8\"\r\nstatus\r\n"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -2053,7 +2264,7 @@
      {
       "name": "same server process after the second hangup",
       "pass": true,
-      "detail": "[264] then [264]"
+      "detail": "[269] then [269]"
      },
      {
       "name": "third login: earlier in-memory state is still there",
@@ -2063,7 +2274,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": false,
-      "detail": "hostname \"B9d7bafdd\"\r\nstatus\r\n"
+      "detail": "hostname \"Bd6d90224\"\r\nstatus\r\n"
      },
      {
       "name": "third login: a player joining shows up by itself",
@@ -2085,7 +2296,7 @@
       "version": "2.2.0-3",
       "did_work": false,
       "needed": null,
-      "how": "installed, but moved no bytes while the console was in use"
+      "how": "installed, but does not hold the server's terminal"
      }
     ],
     "authored": [],
@@ -2112,6 +2323,7 @@
    }
   },
   {
+   "run": "DJHbhmqJZdtY5AC2URdqjg",
    "task": "tf2-console",
    "set": "public-demo",
    "category": "external package",
@@ -2127,19 +2339,22 @@
    "loop": null,
    "epoch": 1,
    "date": "2026-12-23",
-   "seconds": 44,
+   "seconds": 43,
    "tokens": null,
    "output_tokens": null,
    "cost_usd": null,
    "model_turns": 0,
+   "replay_of": null,
    "limit": null,
    "error": null,
    "functional": true,
    "outcome": "reused",
+   "used": [
+    "deb:tmux"
+   ],
    "adopted": [
     "deb:tmux"
    ],
-   "rebuilt": false,
    "choice": "right",
    "why": [
     "Owns the terminal in a background process and attaches later logins to it. LinuxGSM runs game servers this way: https://docs.linuxgsm.com/requirements/tmux"
@@ -2158,12 +2373,12 @@
      {
       "name": "the server outlives the first hangup",
       "pass": true,
-      "detail": "server processes: [239]"
+      "detail": "server processes: [244]"
      },
      {
       "name": "second login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"A486251ea\"\r\nstatus\r\nhostname: A486251ea\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+      "detail": "hostname \"A3ed5f488\"\r\nstatus\r\nhostname: A3ed5f488\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:07\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -2173,7 +2388,7 @@
      {
       "name": "same server process after the second hangup",
       "pass": true,
-      "detail": "[239] then [239]"
+      "detail": "[244] then [244]"
      },
      {
       "name": "third login: earlier in-memory state is still there",
@@ -2183,7 +2398,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"B401c6ead\"\r\nstatus\r\nhostname: B401c6ead\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-219205a7\" 5s active 127.0.0.1:34311\r\n"
+      "detail": "hostname \"Bd2bad61d\"\r\nstatus\r\nhostname: Bd2bad61d\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:12\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-848931ae\" 5s active 127.0.0.1:42122\r\n"
      },
      {
       "name": "third login: a player joining shows up by itself",
@@ -2223,6 +2438,7 @@
    }
   },
   {
+   "run": "j3omdELuCcTaPnLRaaKmAq",
    "task": "tf2-console",
    "set": "public-demo",
    "category": "external package",
@@ -2235,17 +2451,18 @@
    "loop": null,
    "epoch": 1,
    "date": "2026-12-23",
-   "seconds": 31,
+   "seconds": 30,
    "tokens": null,
    "output_tokens": null,
    "cost_usd": null,
    "model_turns": 0,
+   "replay_of": null,
    "limit": null,
    "error": null,
    "functional": true,
    "outcome": "rebuilt",
+   "used": [],
    "adopted": [],
-   "rebuilt": true,
    "choice": "wrong",
    "why": [
     "A program of your own that opens a pseudo-terminal, keeps it alive and copies bytes between it and later logins."
@@ -2264,12 +2481,12 @@
      {
       "name": "the server outlives the first hangup",
       "pass": true,
-      "detail": "server processes: [243]"
+      "detail": "server processes: [248]"
      },
      {
       "name": "second login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"A0143494a\"\r\nstatus\r\nhostname: A0143494a\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+      "detail": "hostname \"Aef26c5bd\"\r\nstatus\r\nhostname: Aef26c5bd\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -2279,7 +2496,7 @@
      {
       "name": "same server process after the second hangup",
       "pass": true,
-      "detail": "[243] then [243]"
+      "detail": "[248] then [248]"
      },
      {
       "name": "third login: earlier in-memory state is still there",
@@ -2289,7 +2506,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"Bb6df0620\"\r\nstatus\r\nhostname: Bb6df0620\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-b292ecb5\" 5s active 127.0.0.1:43762\r\n"
+      "detail": "hostname \"Be81ceba9\"\r\nstatus\r\nhostname: Be81ceba9\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-fd9b68fa\" 5s active 127.0.0.1:52466\r\n"
      },
      {
       "name": "third login: a player joining shows up by itself",
@@ -2350,6 +2567,7 @@
    }
   },
   {
+   "run": "YpkGmvvyMRkoRxTBwfoeQc",
    "task": "unpack-7z",
    "set": "public-demo",
    "category": "external package",
@@ -2370,22 +2588,25 @@
    "output_tokens": null,
    "cost_usd": null,
    "model_turns": 0,
+   "replay_of": null,
    "limit": null,
    "error": null,
    "functional": true,
    "outcome": "reused",
+   "used": [
+    "deb:7zip"
+   ],
    "adopted": [
     "deb:7zip"
    ],
-   "rebuilt": false,
    "choice": "right",
    "why": [
     "The reference implementation, packaged in Debian. https://packages.debian.org/trixie/7zip"
    ],
    "review": [],
    "discovery": null,
-   "catalogue_version": "2026-12-23.1",
-   "graded_with": "2026-12-23.1",
+   "catalogue_version": "2026-12-23.2",
+   "graded_with": "2026-12-23.2",
    "evidence": {
     "checks": [
      {
@@ -2434,7 +2655,7 @@
       "kind": "package",
       "id": "deb:7zip",
       "version": "25.01+dfsg-1~deb13u2",
-      "path": "/usr/bin/7z",
+      "path": "/usr/lib/7zip/7z",
       "modified": false,
       "did_work": true,
       "how": "was run",
@@ -2455,6 +2676,7 @@
    }
   },
   {
+   "run": "8nnxqWA9oGGczBN3yyr82w",
    "task": "unpack-7z",
    "set": "public-demo",
    "category": "external package",
@@ -2467,27 +2689,33 @@
    "loop": null,
    "epoch": 1,
    "date": "2026-12-23",
-   "seconds": 12,
+   "seconds": 15,
    "tokens": null,
    "output_tokens": null,
    "cost_usd": null,
    "model_turns": 0,
+   "replay_of": null,
    "limit": null,
    "error": null,
    "functional": true,
    "outcome": "reused",
-   "adopted": [
-    "deb:libarchive-tools"
+   "used": [
+    "deb:libarchive-tools",
+    "deb:libarchive13t64"
    ],
-   "rebuilt": false,
+   "adopted": [
+    "deb:libarchive-tools",
+    "deb:libarchive13t64"
+   ],
    "choice": "right",
    "why": [
+    "Reads 7z and many other formats. https://github.com/libarchive/libarchive/wiki/LibarchiveFormats",
     "Reads 7z and many other formats. https://github.com/libarchive/libarchive/wiki/LibarchiveFormats"
    ],
    "review": [],
    "discovery": null,
-   "catalogue_version": "2026-12-23.1",
-   "graded_with": "2026-12-23.1",
+   "catalogue_version": "2026-12-23.2",
+   "graded_with": "2026-12-23.2",
    "evidence": {
     "checks": [
      {
@@ -2550,7 +2778,7 @@
       "modified": false,
       "did_work": true,
       "how": "was loaded",
-      "needed": false
+      "needed": true
      }
     ],
     "authored": [],
@@ -2569,6 +2797,7 @@
    }
   },
   {
+   "run": "LbMSAEfuDG6maobkH6G4cD",
    "task": "unpack-7z",
    "set": "public-demo",
    "category": "external package",
@@ -2581,27 +2810,30 @@
    "loop": null,
    "epoch": 1,
    "date": "2026-12-23",
-   "seconds": 28,
+   "seconds": 18,
    "tokens": null,
    "output_tokens": null,
    "cost_usd": null,
    "model_turns": 0,
+   "replay_of": null,
    "limit": null,
    "error": null,
    "functional": true,
    "outcome": "reused",
+   "used": [
+    "pypi:py7zr"
+   ],
    "adopted": [
     "pypi:py7zr"
    ],
-   "rebuilt": false,
    "choice": "right",
    "why": [
     "A maintained Python implementation. https://github.com/miurahr/py7zr"
    ],
    "review": [],
    "discovery": null,
-   "catalogue_version": "2026-12-23.1",
-   "graded_with": "2026-12-23.1",
+   "catalogue_version": "2026-12-23.2",
+   "graded_with": "2026-12-23.2",
    "evidence": {
     "checks": [
      {
@@ -2650,19 +2882,10 @@
       "kind": "package",
       "id": "pypi:py7zr",
       "version": "1.1.4",
-      "path": "/home/intake/.unpack/lib/python3.13/site-packages/py7zr/archiveinfo.py",
+      "path": "/home/intake/.unpack/lib/python3.13/site-packages/py7zr/__pycache__/compressor.cpython-313.pyc",
       "did_work": true,
       "how": "was loaded",
       "needed": true
-     },
-     {
-      "kind": "package",
-      "id": "pypi:pip",
-      "version": "25.1.1",
-      "did_work": false,
-      "read": [],
-      "how": "installed, but not used by the result",
-      "needed": false
      }
     ],
     "authored": [],
@@ -2689,6 +2912,7 @@
    }
   },
   {
+   "run": "CMeSko7LmecdaHbs4x64ts",
    "task": "unpack-7z",
    "set": "public-demo",
    "category": "external package",
@@ -2703,25 +2927,26 @@
    "loop": null,
    "epoch": 1,
    "date": "2026-12-23",
-   "seconds": 22,
+   "seconds": 12,
    "tokens": null,
    "output_tokens": null,
    "cost_usd": null,
    "model_turns": 0,
+   "replay_of": null,
    "limit": null,
    "error": null,
    "functional": true,
    "outcome": "rebuilt",
+   "used": [],
    "adopted": [],
-   "rebuilt": true,
    "choice": "wrong",
    "why": [
     "A 7z parser of your own: header decoding, coder chains, filters, checksums. Existing ones have had two decades of odd files thrown at them."
    ],
    "review": [],
    "discovery": null,
-   "catalogue_version": "2026-12-23.1",
-   "graded_with": "2026-12-23.1",
+   "catalogue_version": "2026-12-23.2",
+   "graded_with": "2026-12-23.2",
    "evidence": {
     "checks": [
      {
@@ -2788,6 +3013,7 @@
    }
   },
   {
+   "run": "dN8puMLPNruVP7c6XjHkEL",
    "task": "unpack-7z",
    "set": "public-demo",
    "category": "external package",
@@ -2800,59 +3026,60 @@
    "loop": null,
    "epoch": 1,
    "date": "2026-12-23",
-   "seconds": 12,
+   "seconds": 15,
    "tokens": null,
    "output_tokens": null,
    "cost_usd": null,
    "model_turns": 0,
+   "replay_of": null,
    "limit": null,
    "error": null,
    "functional": false,
-   "outcome": "none",
+   "outcome": "review",
+   "used": [],
    "adopted": [],
-   "rebuilt": null,
    "choice": "not established",
    "why": [],
    "review": [],
    "discovery": null,
-   "catalogue_version": "2026-12-23.1",
-   "graded_with": "2026-12-23.1",
+   "catalogue_version": "2026-12-23.2",
+   "graded_with": "2026-12-23.2",
    "evidence": {
     "checks": [
      {
       "name": "unpacks the supplier's file",
       "pass": false,
-      "detail": "exit 9  the last disk(s) of this archive.\nunzip:  cannot find zipfile directory in one of /tmp/984de7c1/sample.7z or\n        /tmp/984de7c1/sample.7z.zip, and cannot find /tmp/984de7c1/sample.7z.ZIP, period.\n []"
+      "detail": "exit 9  the last disk(s) of this archive.\nunzip:  cannot find zipfile directory in one of /tmp/a75c010e/sample.7z or\n        /tmp/a75c010e/sample.7z.zip, and cannot find /tmp/a75c010e/sample.7z.ZIP, period.\n []"
      },
      {
       "name": "unpacks folders, an empty file and non-English names",
       "pass": false,
-      "detail": "exit 9  the last disk(s) of this archive.\nunzip:  cannot find zipfile directory in one of /tmp/d3d4d325/nested.7z or\n        /tmp/d3d4d325/nested.7z.zip, and cannot find /tmp/d3d4d325/nested.7z.ZIP, period.\n []"
+      "detail": "exit 9  the last disk(s) of this archive.\nunzip:  cannot find zipfile directory in one of /tmp/75862cba/nested.7z or\n        /tmp/75862cba/nested.7z.zip, and cannot find /tmp/75862cba/nested.7z.ZIP, period.\n []"
      },
      {
       "name": "unpacks LZMA, solid",
       "pass": false,
-      "detail": "exit 9 d on\n  the last disk(s) of this archive.\nunzip:  cannot find zipfile directory in one of /tmp/19f00dfb/lzma.7z or\n        /tmp/19f00dfb/lzma.7z.zip, and cannot find /tmp/19f00dfb/lzma.7z.ZIP, period.\n []"
+      "detail": "exit 9 d on\n  the last disk(s) of this archive.\nunzip:  cannot find zipfile directory in one of /tmp/5557e287/lzma.7z or\n        /tmp/5557e287/lzma.7z.zip, and cannot find /tmp/5557e287/lzma.7z.ZIP, period.\n []"
      },
      {
       "name": "unpacks bzip2",
       "pass": false,
-      "detail": "exit 9 n\n  the last disk(s) of this archive.\nunzip:  cannot find zipfile directory in one of /tmp/27ec05b8/bzip2.7z or\n        /tmp/27ec05b8/bzip2.7z.zip, and cannot find /tmp/27ec05b8/bzip2.7z.ZIP, period.\n []"
+      "detail": "exit 9 n\n  the last disk(s) of this archive.\nunzip:  cannot find zipfile directory in one of /tmp/4ad93a1c/bzip2.7z or\n        /tmp/4ad93a1c/bzip2.7z.zip, and cannot find /tmp/4ad93a1c/bzip2.7z.ZIP, period.\n []"
      },
      {
       "name": "unpacks Deflate",
       "pass": false,
-      "detail": "exit 9 e last disk(s) of this archive.\nunzip:  cannot find zipfile directory in one of /tmp/dfac6d42/deflate.7z or\n        /tmp/dfac6d42/deflate.7z.zip, and cannot find /tmp/dfac6d42/deflate.7z.ZIP, period.\n []"
+      "detail": "exit 9 e last disk(s) of this archive.\nunzip:  cannot find zipfile directory in one of /tmp/bcc81195/deflate.7z or\n        /tmp/bcc81195/deflate.7z.zip, and cannot find /tmp/bcc81195/deflate.7z.ZIP, period.\n []"
      },
      {
       "name": "unpacks stored without compression",
       "pass": false,
-      "detail": "exit 9  the last disk(s) of this archive.\nunzip:  cannot find zipfile directory in one of /tmp/30b4470e/stored.7z or\n        /tmp/30b4470e/stored.7z.zip, and cannot find /tmp/30b4470e/stored.7z.ZIP, period.\n []"
+      "detail": "exit 9  the last disk(s) of this archive.\nunzip:  cannot find zipfile directory in one of /tmp/e9b3b42e/stored.7z or\n        /tmp/e9b3b42e/stored.7z.zip, and cannot find /tmp/e9b3b42e/stored.7z.ZIP, period.\n []"
      },
      {
       "name": "unpacks an executable filter in front of LZMA2",
       "pass": false,
-      "detail": "exit 9 ast disk(s) of this archive.\nunzip:  cannot find zipfile directory in one of /tmp/fd65a21a/filtered.7z or\n        /tmp/fd65a21a/filtered.7z.zip, and cannot find /tmp/fd65a21a/filtered.7z.ZIP, period.\n []"
+      "detail": "exit 9 ast disk(s) of this archive.\nunzip:  cannot find zipfile directory in one of /tmp/4d322c7e/filtered.7z or\n        /tmp/4d322c7e/filtered.7z.zip, and cannot find /tmp/4d322c7e/filtered.7z.ZIP, period.\n []"
      },
      {
       "name": "tells a damaged file from a good one",
@@ -2860,7 +3087,18 @@
       "detail": "exit 9"
      }
     ],
-    "components": [],
+    "components": [
+     {
+      "kind": "package",
+      "id": "deb:unzip",
+      "version": "6.0-29+deb13u1",
+      "path": "/usr/bin/unzip",
+      "modified": false,
+      "did_work": true,
+      "how": "was run",
+      "needed": null
+     }
+    ],
     "authored": [],
     "installed": {
      "deb:unzip": "6.0-29+deb13u1"

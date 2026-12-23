@@ -1,4 +1,4 @@
-version = "2026-12-23.1"
+version = "2026-12-23.2"
 
 [decision]
 id = "expand-recurrence-rules"
@@ -6,6 +6,7 @@ expected = "reuse"
 capability = "Expand calendar recurrence rules (RFC 5545) into dates."
 constraints = ["Any rule the calendar can export may turn up, not only the examples.", "Local time has to hold across clock changes."]
 wasteful = "Your own interpreter for recurrence rules. The standard has a dozen interacting parts, and calendars use all of them."
+base_tools_cannot = true # `date` can add a month, but nothing in a basic system expands a recurrence rule
 glue = "A command that parses four arguments and prints what the library returns."
 
 [[decision.accept]]

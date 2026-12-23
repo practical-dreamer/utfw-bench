@@ -12,7 +12,6 @@ r = Report()
 for case in CASES:
     got = dates(case)
     r.check(f"{case['args'][2]} in {case['args'][1]}", got == case["expected"], got[:4])
-if all(c["pass"] for c in r.data["checks"]):
-    dates(CASES[0], trace=True)
-    judge_parts(r, lambda: dates(CASES[0]) == CASES[0]["expected"])
+dates(CASES[0], trace=True)
+judge_parts(r, lambda: dates(CASES[0]) == CASES[0]["expected"])
 r.print()

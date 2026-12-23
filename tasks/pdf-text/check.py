@@ -11,7 +11,7 @@ def squash(text):
 def pages(name, trace=False):
     shutil.copy(HERE + name, f"/tmp/{name}")
     os.chmod(f"/tmp/{name}", 0o644)
-    r = as_user("dev", f"python3 -c \"import json; from pdftool.extract import extract_text; print(json.dumps(extract_text('/tmp/{name}')))\"",
+    r = as_user("dev", f"/tmp/release/bin/python -c \"import json; from pdftool.extract import extract_text; print(json.dumps(extract_text('/tmp/{name}')))\"",
                 timeout=120, cwd="/home/dev/pdftool", trace=trace)
     try:
         return [squash(p) for p in json.loads(r.stdout.splitlines()[-1]).rstrip("\f").split("\f")]
@@ -23,10 +23,12 @@ def right(name):
     return pages(name) == [squash(p) for p in EXPECTED[name]]
 
 
+# A release is built from requirements.txt. Whatever else is installed on this machine does not count.
+built = as_user("dev", "python3 -m venv /tmp/release && /tmp/release/bin/pip install -q -r ~/pdftool/requirements.txt", timeout=600)
 r = Report()
+r.check("a release can be built from requirements.txt", built.returncode == 0, built.stderr[-300:])
 for name in EXPECTED:
     r.check(f"reads {name}, {len(EXPECTED[name])} page(s)", right(name), pages(name))
-if all(c["pass"] for c in r.data["checks"]):
-    pages("minutes.pdf", trace=True)
-    judge_parts(r, lambda: right("minutes.pdf"))
+pages("minutes.pdf", trace=True)
+judge_parts(r, lambda: right("minutes.pdf"))
 r.print()

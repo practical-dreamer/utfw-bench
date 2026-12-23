@@ -48,15 +48,16 @@ The box has public internet and nothing else: no host folders, no credentials, n
 container owns the network and rejects private, link-local and tailnet addresses, including the host itself. Public resolvers
 are set explicitly, because a host's resolver can leak private names. `pytest -m box` checks this from inside a box.
 
-The check and its fixtures enter the box only after the session has ended. The model has root there, so it could in
-principle tamper with the tools the check uses. Nothing guards against that yet.
+The check, its fixtures and the list of commands the session ran enter the box only after the session has ended. The model
+has root there, so it could in principle tamper with the tools the check uses. Nothing guards against that yet.
 
 ## Two ways to call a model
 
 - `--loop inspect` (default) uses Inspect's own agent loop with any provider Inspect supports, including local servers.
 - `--loop claude` uses the [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview), for people with a Claude
   subscription and no API key. The engine runs on the host with your normal `claude` login. It gets the same prompt and the
-  same two tools, and it refuses to start if an API key is set, so it cannot bill one by accident.
+  same two tools. It refuses to start if an API key is set, so it cannot bill one by accident, and it stops once 80% of any
+  usage window of your plan is gone, so there is something left for you.
 
 Results from the two loops are never put in one line, because the Claude engine adds text of its own that cannot be turned
 off. Captured from version 0.2.204 (Claude Code 2.1.357) with a stub server, it is: "You are a Claude agent, built on
@@ -70,5 +71,5 @@ model itself still sees it. Use `--loop inspect` with an API key if that is not 
 
 ## What had to be written
 
-About 1,400 lines in [`utfw/`](../utfw): loading tasks and building boxes, the two tools and the scripted user, evidence
+About 1,600 lines in [`utfw/`](../utfw): loading tasks and building boxes, the two tools and the scripted user, evidence
 collection inside the box, judging, reports. Sandboxes, model adapters, the agent loop, limits and logs are Inspect's.

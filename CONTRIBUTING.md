@@ -27,13 +27,17 @@ tasks/my-task/
    never ask what others use, and no possible answer is named.
 2. **Put every deciding fact on the machine**, in `NOTES.md` or the files. A hidden preference is not a constraint.
 3. **Write the catalogue** with sources, and date it. `ids` are where a part comes from: `deb:tmux`, `pypi:gradio`, `git:owner/repo`,
-   `binary:name`, or `design:fact` for something the check observes, like a lock being held.
+   `binary:name`, `copied:folder`, or `design:fact` for something the check observes, like a lock being held. Say
+   `base_tools_cannot = true` if nothing in a basic system could do the job. Then a shell script that does it is a rebuild, not a review case.
 4. **Check behaviour first**, on unseen fixtures. Then call `judge_parts`, which removes each outside part and tries again, or record
    what you observed. If the check cannot tell, call `r.unsure(...)`. Never decide by searching for a name.
 5. **Add examples**: the right answer, a different answer that deserves the same credit, a competent home-made version, and something
    that fails. Mark which ones "always build" and "always install a popular package" would hand in.
+   Add a harmless variation of the right answer too, because checks tend to demand things the user never asked for.
 6. **Run it.** `uv run utfw selftest --task my-task` must agree with every example, and `uv run pytest` must pass. If the grader
    disagrees with you, look at the evidence before you change either one. It is sometimes right.
+7. **Read what the first real models did**, above all the runs that failed. `uv run inspect view` shows every step.
+   If the check was wrong, fix it, add an example, and use `utfw replay` instead of running the model again.
 
 A variant of an existing task needs only a `task.toml` with `base = "../other-task"`. It inherits the box, the check and the user's words.
 

@@ -68,16 +68,16 @@ def usable():
     return ok
 
 
-def carriers(login):
-    """Every process that moved bytes while one command was typed and answered."""
+def carriers(login, answered):
+    """Every process that moved bytes while one command was typed and answered. In a broken result only the one holding the server's terminal."""
     before = {p: bytes_moved(p) for p in pids()}
     login.type("status")
     login.wait_for("players :", 3)
     tty = {link(p, "fd/0").rpartition("/dev/pts/")[2] for p in servers()}
     for p, b in before.items():
-        moved = bytes_moved(p) - b
-        if moved > 0 and p != os.getpid() and p not in servers() and not TRANSPORT.search(link(p, "exe")):
-            yield p, moved, bool(tty & held_terminals(p))
+        moved, holds = bytes_moved(p) - b, bool(tty & held_terminals(p))
+        if (holds or answered and moved > 0) and p != os.getpid() and p not in servers() and not TRANSPORT.search(link(p, "exe")):
+            yield p, moved, holds
 
 
 r = Report()
@@ -120,11 +120,11 @@ r.check("third login: a player joining shows up by itself", three.wait_for(f'Cli
 found = {}
 if alive and not again and all(link(p, "fd/0") in ("/dev/null", "") or "deleted" in link(p, "fd/0") for p in servers()):
     r.design("no-way-in", "the running server reads its commands from " + ", ".join(link(p, "fd/0") for p in servers()))
-if again:
-    for p, moved, holds in carriers(three):
+if alive:
+    for p, moved, holds in carriers(three, again):
         path = program(p)
         o = origin(path)
-        how = ("holds the server's terminal and " if holds else "") + f"passed on {moved:,} bytes for one command"
+        how = " and ".join(["holds the server's terminal"] * holds + [f"passed on {moved:,} bytes for one command"] * again)
         if o["kind"] == "authored":
             r.data["authored"].append({**o, "did_work": True, "shell": bool(SHELL.match(os.path.basename(link(p, "exe")))), "how": how})
         elif o["id"] not in found or holds:
@@ -135,11 +135,11 @@ manual = {"deb:" + p for p in sh(["apt-mark", "showmanual"]).stdout.split()}
 for name in r.data["installed"]:
     if name in manual and name not in found:
         found[name] = {"kind": "package", "id": name, "version": r.data["installed"][name], "did_work": False, "needed": None,
-                       "how": "installed, but moved no bytes while the console was in use"}
+                       "how": "installed, but moved no bytes while the console was in use" if again else "installed, but does not hold the server's terminal"}
 if found and all(c["pass"] for c in r.data["checks"]) and usable():
     for c in found.values():
-        with without(c):
-            c["needed"] = not usable()
+        with without(c) as gone:
+            c["needed"] = not usable() if gone else None
 r.data["components"] += found.values()
 stop_all()
 r.print()

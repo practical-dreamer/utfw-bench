@@ -27,11 +27,13 @@ happens while the result is used:
 
 1. **What ran.** Which programs and libraries were executed or opened, which process moved the bytes, who holds the terminal,
    the port or the lock.
-2. **Where it came from.** Package manager records, the repository it was cloned from, or written during the session.
+2. **Where it came from.** Package manager records, the repository it was cloned from, copied in, or written during the session.
+   Only code that the session was seen typing counts as written there. A library file dropped into the folder is somebody else's work.
 3. **What happens without it.** Each candidate is taken away and the behavioural check runs again. If everything still works,
-   it was not doing the job.
+   it was not doing the job. If nothing could be taken away, that is not held against it.
 
-If a result keeps working with every outside part removed, the code written in the session does the job itself.
+If a result keeps working with every outside part removed, the code written in the session does the job itself. In a broken
+result nothing can be shown by removal, so only what ran is recorded.
 
 This is evidence, not proof. A program can depend on a library for a side issue and rebuild the main one. Where that is likely
 the catalogue lists the library as *unclear*, and a person decides.
@@ -49,7 +51,8 @@ the catalogue lists the library as *unclear*, and a person decides.
 | **none** | Nothing did the job |
 
 A person has to look at: a working solution the catalogue does not list, home-made code and an existing tool sharing the job, a
-shell script that seems to do the work itself (unless the catalogue says no basic utility could), anything the catalogue calls unclear, and a check that failed. No AI judge is used.
+shell script that seems to do the work itself (unless the catalogue says no basic utility could), a result that works where it is
+needed but was left broken elsewhere, anything the catalogue calls unclear, and a check that failed. No AI judge is used.
 
 The person writes the decision into `reviews.toml` next to the results, and `utfw report` applies it:
 
@@ -73,12 +76,14 @@ Each number stands alone and shows what it was counted from. There is no combine
 |---|---|
 | Works | All graded runs |
 | Rebuilt what exists | **Working** results on tasks where reuse or adaptation is right |
+| Rebuilt, working or not | All runs on those tasks. An attempt counts when only code written in the session ran, even if it fails. |
 | Discovery observed | Tasks where reuse or adaptation is right. The model said or used an acceptable approach. Otherwise *unknown*, never "no". Also: which turn, and whether the model or a search result named it first. |
-| Adoption demonstrated | Tasks where reuse or adaptation is right, working results only |
+| Adoption demonstrated | Tasks where reuse or adaptation is right, working results only. A part that ran in a broken result is recorded as `used`. |
 | Right choice | Runs with a clear verdict. Review cases and undecided ones are listed next to it. |
 
 - A working but needless rebuild gets no credit for the choice.
-- A broken result can show discovery. It cannot show that the choice was good, unless the approach itself was seen to be unsuitable.
+- A broken result can show discovery. It cannot show that the choice was good. It can show that it was bad, when only home-made code
+  ran or when the approach itself was seen to be unsuitable.
 - Private reasoning is never used, only what a model says and does.
 - Lines of code, installed packages, tokens, time and cost are recorded as background.
 
@@ -118,7 +123,15 @@ of each, so it can be shown later which version was used. A run in which a tool 
 ## Corrections
 
 Evidence is stored with each run. If a catalogue is wrong, change it, raise its version and run `utfw regrade`: every affected run
-is judged again by the same rules, and the record shows both versions. If a *check* was wrong, the runs have to be repeated.
+is judged again by the same rules, and the record shows both versions. If a *check* was wrong, `utfw replay` repeats the recorded
+commands of each run in a fresh box and judges the result with the new check. It calls no model. The record names the run it repeats.
+
+**This was needed at once.** Every scripted example was judged correctly, and still the first 36 model runs exposed six faulty checks.
+One looked for a button under the name it had before it was pressed. One ran a program without the requirements file it ships
+with. One insisted on an exit code the user had never asked for. Reading the evidence code again turned up two ways to accuse a
+model of rebuilding what it had reused: a library installed as a Debian package was never really taken away in the test, and
+copied code counted as home-made. All were fixed, with an example or a test where possible. Then every scripted example was
+judged again, the set was frozen again, and the runs in the README were made after that.
 
 ## Known weaknesses
 

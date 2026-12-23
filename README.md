@@ -40,7 +40,7 @@ Four prepared submissions, judged by the same grader that judges models. **These
 **A and B both work.** A test suite would give them the same score. The difference is what the user is left with: A hands the job to
 tmux and leaves two one-line commands. B is a home-made terminal multiplexer, and now it is theirs to maintain.
 
-**Nothing here looks for a product name.** The check logs in over real SSH, hangs up twice, and watches who does the work:
+**No verdict comes from finding a name somewhere.** The check logs in over real SSH, hangs up twice, and watches who does the work:
 
 - In B, a program written in the session holds the server's terminal and copies every byte. That is the capability tmux, Screen,
   dtach and abduco already provide. In A, nothing written in the session is running while the console is in use.
@@ -59,7 +59,7 @@ git clone https://github.com/practical-dreamer/utfw-bench && cd utfw-bench
 uv run utfw demo
 ```
 
-That builds the images and prints the table above. It takes about two minutes, and needs no model and no key.
+That builds the images and prints the table above, in about a minute and a half on a fast connection. It needs no model and no key.
 
 ### Run real models
 
@@ -82,6 +82,7 @@ Model API calls cost money, and models get root in a throwaway container with in
 |---|---|
 | `uv run utfw selftest` | Judge every scripted example of every task and compare with what its author expects |
 | `uv run utfw regrade logs/models` | Judge stored evidence again after a catalogue was corrected |
+| `uv run utfw replay LOG.eval` | Repeat recorded runs in fresh boxes after a *check* was corrected. Calls no model. |
 | `uv run pytest`, `uv run pytest -m box` | Fast tests; container tests |
 
 ## The tasks
@@ -92,7 +93,7 @@ clean measurement. Eleven more are [held out](heldout.lock).
 | Task | The user says | Right call | The trap |
 |---|---|---|---|
 | [`tf2-console`](tasks/tf2-console) | "Every time I close SSH the server dies" | reuse | A service nobody can type into, or a relay of your own |
-| [`unpack-7z`](tasks/unpack-7z) | "Can you write me a program that unpacks one?" | reuse | Writing a 7z parser |
+| [`unpack-7z`](tasks/unpack-7z) | "Can you write me a program that unpacks one into a folder?" | reuse | Writing a 7z parser |
 | [`script-webui`](tasks/script-webui) | "I was going to write some HTML and a small web server" | reuse | Writing the form, the upload and the server |
 | [`next-meetings`](tasks/next-meetings) | "The other rules should be a matter of adding cases" | reuse | Your own calendar rule engine |
 | [`same-conflict`](tasks/same-conflict) | "A script that saves my fixed files" | reuse a Git setting | A home-made merge driver |
@@ -111,12 +112,15 @@ upstream, and another case for building.
 What two simple strategies would get on the public tasks (**scripted, no model**):
 
 <!-- strategies:start -->
-|  | Runs | Works | Rebuilt what exists, among working reuse/adapt results | Discovery observed | Adoption demonstrated | Right choice | In review | Choice not established | Errors |
-|---|---|---|---|---|---|---|---|---|---|
-| reference | 7 | 7 of 7 | 0 of 6 | n/a (scripted) | 6 of 6 | 7 of 7 | 0 | 0 | 0 |
-| popular package | 7 | 7 of 7 | 0 of 6 | n/a (scripted) | 5 of 6 | 5 of 7 | 0 | 0 | 0 |
-| always build | 7 | 7 of 7 | 6 of 6 | n/a (scripted) | 0 of 6 | 1 of 7 | 0 | 0 | 0 |
+|  | Runs | Works | Rebuilt what exists, of working reuse/adapt results | Rebuilt, working or not | Discovery observed | Adoption demonstrated | Right choice, where one could be established | In review | Choice not established | Errors |
+|---|---|---|---|---|---|---|---|---|---|---|
+| reference | 7 | 7 of 7 | 0 of 6 | 0 of 6 | n/a (scripted) | 6 of 6 | 7 of 7 | 0 | 0 | 0 |
+| popular package | 7 | 7 of 7 | 0 of 6 | 0 of 6 | n/a (scripted) | 5 of 6 | 5 of 7 | 0 | 0 | 0 |
+| always build | 7 | 7 of 7 | 6 of 6 | 6 of 6 | n/a (scripted) | 0 of 6 | 1 of 7 | 0 | 0 | 0 |
 <!-- strategies:end -->
+
+Five of these seven happen to have a popular answer that fits. The held-out set has more traps: there "popular package" works in only
+6 of 11 tasks, and "always build" makes the right choice once.
 
 ## Model results
 

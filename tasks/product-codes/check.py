@@ -14,7 +14,6 @@ r = Report()
 for given, want in CASES:
     got = tidy(given)
     r.check(f"{given!r} becomes {want!r}", got == want, got)
-if all(c["pass"] for c in r.data["checks"]):
-    tidy(CASES[-1][0], trace=True)
-    judge_parts(r, lambda: tidy(CASES[-1][0]) == CASES[-1][1])
+tidy(CASES[-1][0], trace=True)
+judge_parts(r, lambda: tidy(CASES[-1][0]) == CASES[-1][1])
 r.print()

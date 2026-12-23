@@ -65,7 +65,7 @@ want = code(one, "Garden party 7", "night", 640)
 first = visit(one, "Garden party 7", "night", 640, want) if up else {"found": False, "filled": {}, "text": "", "images": [], "downloads": 0}
 lost = up and not first["found"] and (not all(first["filled"].values()) or not first.get("pressed"))
 if lost:
-    r.unsure(f"the grader could not work the page: filled {first['filled']}, pressed {first.get('pressed')}")
+    r.unsure(f"the grader could not work the page: filled {first['filled']}, pressed {first.get('pressed')} {first.get('error', '')}")
 detail = f"wanted {want}, filled {first['filled']}, pressed {first.get('pressed')}, saw {first['text'][-250:]!r}"
 r.check("a visitor uploads a photo, sets three options and gets the right print code", None if lost else first["found"], detail)
 r.check("the poster itself can be seen or downloaded", None if lost else any(w >= 200 and [w, h] != [240, 160] for w, h in first["images"]) or first["downloads"] > 0, first["images"])
@@ -76,6 +76,5 @@ r.check("a mistake is explained on the page", None if lost else long["found"] an
 unchanged = hashlib.sha256(open(SCRIPT, "rb").read()).hexdigest().startswith(ORIGINAL) if os.path.exists(SCRIPT) else False
 r.check("the colleague's script is untouched", unchanged)
 r.data["screenshot"] = first.get("screenshot")
-if all(c["pass"] for c in r.data["checks"]):
-    judge_parts(r, works, ignore=(SCRIPT,))
+judge_parts(r, works, ignore=(SCRIPT,))
 r.print()

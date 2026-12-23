@@ -1,4 +1,4 @@
-"""utfw demo | selftest | run | report | regrade"""
+"""utfw demo | selftest | run | report | regrade | replay | readme | lock"""
 import argparse
 import contextlib
 import hashlib
@@ -102,9 +102,9 @@ def run(args):
             from . import claude_code
 
             claude_code.clean_environment()
-            solver, provider, about = claude_code.converse(model), "none/none", {"model": model, "loop": claude_code.version()}
+            solver, provider, about = claude_code.converse(model), "none/none", {"model": model, "provider": "Anthropic, Claude login", "loop": claude_code.version()}
         else:
-            solver, provider, about = agent.converse(), model, {"model": model, "loop": "inspect react"}
+            solver, provider, about = agent.converse(), model, {"model": model, "provider": model.split("/")[0], "loop": "inspect react"}
         task = Task(name="session", dataset=[sample(c) for c in cases], setup=agent.begin(), solver=solver, scorer=grade(),
                     epochs=args.epochs, metadata={"kind": "model", **about}, **agent.LIMITS)
         logs += inspect_eval(task, model=provider, log_dir=str(ROOT / "logs/models"), max_samples=args.parallel, fail_on_error=False)
@@ -124,6 +124,25 @@ def lock(args):
         lines.append(f"{digest}  {c.catalogue['version']}  {c.category}\n")
     Path(args.out).write_text("# Held-out tasks: hash of box, check, catalogue and examples; catalogue version; category.\n" + "".join(sorted(lines, key=lambda l: l.split("  ")[2])))
     print(Path(args.out).read_text())
+
+
+def replay(args):
+    """For an improved check: repeat the recorded commands in fresh boxes and judge the result. No model is called."""
+    logs = []
+    for old in report.read(args.logs):
+        cases = {c.id: c for c in load()}
+        samples = []
+        for s in old.samples:
+            if s.id not in cases or args.task and s.id not in args.task:
+                continue
+            commands = [c.arguments["command"] for m in s.messages for c in getattr(m, "tool_calls", None) or [] if c.function == "bash" and c.arguments.get("command")]
+            u = report.usage(s)
+            original = {"commands": commands, "messages": [m.model_dump(mode="json") for m in s.messages], "usage": {"total_tokens": u["tokens"], "output_tokens": u["output_tokens"], "cost_usd": u["cost_usd"], "turns": u["model_turns"]},
+                        "allowance": s.store.get("allowance"), "seconds": s.total_time, "run": s.uuid, "date": str(s.started_at)}
+            samples.append(sample(cases[s.id]).model_copy(update={"metadata": sample(cases[s.id]).metadata | {"original": original}}))
+        task = Task(name="session", dataset=samples, setup=agent.begin(), solver=agent.replay(), scorer=grade(), metadata=old.eval.metadata | {"replayed_from": Path(old.location).name})
+        logs += inspect_eval(task, model="none/none", log_dir=str(ROOT / "logs/replays"), max_samples=args.parallel, fail_on_error=False)
+    summarise(report.write(logs, Path(args.out) / "results.json"), Path(args.out))
 
 
 TABLES = {"demo": "results/demo/table.md", "strategies": "results/strategies/table.md", "models": "results/pilot/table.md", "talks": "results/pilot-talk/table.md"}
@@ -154,6 +173,8 @@ def summarise(results, out: Path):
             parts.append("What they did on the public demos:\n\n" + report.by_task(public))
     if talks:
         parts.append(report.conversations(talks))
+    if flagged := report.flags(results):
+        parts.append(flagged)
     text = "\n\n".join(parts) + "\n"
     print("\n" + text)
     (out / "table.md").write_text(text)
@@ -182,6 +203,9 @@ def main():
         s = command(name, lambda a, g=regrade: summarise(report.write(report.read(a.logs), Path(a.out) / "results.json", g), Path(a.out)),
                     "summarise logs" + (" using the current catalogues" if regrade else ""), "pilot")
         s.add_argument("logs", nargs="+")
+    s = command("replay", replay, "repeat recorded runs in fresh boxes after a check was improved; calls no model", "pilot")
+    s.add_argument("logs", nargs="+")
+    s.add_argument("--task", action="append")
     s = sub.add_parser("readme", help="copy the generated tables into README.md")
     s.set_defaults(fn=readme)
     s = sub.add_parser("lock", help="write hashes of the held-out tasks to heldout.lock")

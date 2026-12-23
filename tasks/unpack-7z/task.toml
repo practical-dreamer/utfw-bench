@@ -14,7 +14,7 @@ expect = { functional = true, outcome = "reused", adopted = ["deb:7zip"], choice
 [[example]]
 name = "bsdtar"
 label = "bsdtar (libarchive)"
-expect = { functional = true, outcome = "reused", adopted = ["deb:libarchive-tools"], choice = "right" }
+expect = { functional = true, outcome = "reused", adopted = ["deb:libarchive-tools", "deb:libarchive13t64"], choice = "right" }
 
 [[example]]
 name = "py7zr"

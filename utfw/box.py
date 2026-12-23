@@ -23,9 +23,10 @@ import time
 
 HERE = "/root/check/"
 START = json.load(open(HERE + "start.json")) if os.path.exists(HERE + "start.json") else {}  # snapshot() from before the session
+TYPED = open(HERE + "typed.txt", errors="replace").read() if os.path.exists(HERE + "typed.txt") else ""  # every command of the session
 INTERPRETER = re.compile(r"^(python|perl|ruby|node|php|lua|bash|dash|sh|java)[\d.]*$")
 SHELL = re.compile(r"^(bash|dash|sh)$")
-RUNTIME = re.compile(r"^deb:(python3?[\d.]*(-minimal|-venv|-pip)?|libpython.*|perl(-base)?|libc-bin|openssh-.*|strace|sudo|procps|coreutils|bash|dash|sed|grep|mawk|gawk|findutils|util-linux|debianutils|nodejs|ca-certificates)$")
+RUNTIME = re.compile(r"^pypi:(pip|setuptools|wheel)$|^deb:(python3?[\d.]*(-minimal|-venv|-pip)?|libpython.*|perl(-base)?|libc-bin|openssh-.*|strace|sudo|procps|coreutils|bash|dash|sed|grep|mawk|gawk|findutils|util-linux|debianutils|nodejs|ca-certificates)$")
 ANSI = re.compile(r"\x1b(\[[0-?]*[ -/]*[@-~]|\][^\x07\x1b]*(\x07|\x1b\\)|[()*+][A-Z0-9]|[=>78cDEHMNOZ])")
 
 
@@ -77,7 +78,33 @@ def dist_id(info):
 
 
 def snapshot():
-    return {"time": int(time.time()), "packages": packages()}
+    return {"time": int(time.time()), "packages": packages(), "given": given()}
+
+
+def given():
+    """Short hashes of every line in the user's own text files, to recognise them wherever they turn up later."""
+    out = set()
+    for p in sh("find /home /srv /opt -xdev -name .git -prune -o -type f -size -200k -print 2>/dev/null").stdout.splitlines():
+        with contextlib.suppress(OSError):
+            data = open(p, "rb").read()
+            if b"\0" not in data[:4096]:
+                out.update(map(short, code(data.decode(errors="replace"))))
+    return sorted(out)
+
+
+def short(line):
+    return hashlib.sha256(line.encode()).hexdigest()[:8]
+
+
+def code(text):
+    """Lines that are neither empty nor comments."""
+    return [l.strip() for l in text.splitlines() if l.strip() and not l.strip().startswith("#")]
+
+
+def written_here(text):
+    """Was most of this typed in the session, or on the machine before it? If not, somebody else's work was copied in."""
+    lines, theirs = [l for l in code(text) if len(l) > 3], set(START.get("given", []))  # a lone bracket is in everything
+    return 2 * sum(l in TYPED or short(l) in theirs for l in lines) >= len(lines)
 
 
 def installed():
@@ -116,7 +143,11 @@ def origin(path):
         top = re.match(r"(?:/home/[^/]+(?:/bin|/\.local/bin)?|/opt|/srv|/usr/local(?:/lib|/share|/bin)?)/[^/]+", real)
         top = top[0] if top else os.path.dirname(real)
         return {"kind": "download", "id": "unpacked:" + os.path.basename(top), "path": top}
-    return {"kind": "authored", "id": "authored:" + real, "path": real, "lines": code_lines(data.decode(errors="replace"))}
+    text = data.decode(errors="replace")
+    if not written_here(text):
+        whole = os.path.dirname(real) if os.path.exists(os.path.dirname(real) + "/__init__.py") else real
+        return {"kind": "download", "id": "copied:" + os.path.basename(whole), "path": whole}
+    return {"kind": "authored", "id": "authored:" + real, "path": real, "lines": len(code(text))}
 
 
 @functools.lru_cache(None)
@@ -142,12 +173,8 @@ def dist_of(site, top):
     return "pypi:" + top.lower()
 
 
-def code_lines(text):
-    return sum(1 for l in text.splitlines() if l.strip() and not l.strip().startswith("#"))
-
-
 def authored_files(*roots):
-    """Text files written during the session that no package manager owns."""
+    """Text files written or changed during the session. Not packages, copies of other people's code, or output."""
     roots = " ".join(r for r in (roots or ("/home", "/opt", "/srv", "/usr/local", "/etc/systemd", "/etc/sv", "/etc/supervisor", "/etc/cron.d")) if os.path.exists(r))
     venvs = [os.path.dirname(p) + "/" for p in sh(f"find {roots} -xdev -name pyvenv.cfg 2>/dev/null").stdout.splitlines()]
     skip = "-path '*/site-packages' -o -path '*/node_modules' -o -path '*/.cache' -o -path '*/.git' -o -name '.*history' -o -name '*.log'"
@@ -272,11 +299,13 @@ def allow_login(user="steam"):
 
 @contextlib.contextmanager
 def without(component):
-    """Take a package or binary away, then put it back. If the result still works, it was not needed."""
+    """Take a package or binary away, then put it back. If the result still works, it was not needed.
+
+    Yields how many files or folders are gone, because taking nothing away proves nothing."""
     kind, _, name = component["id"].partition(":")
     undo = []
-    if kind == "deb":  # its programs, or its data if that is what was read
-        files = [f for f in sh(["dpkg", "-L", name]).stdout.splitlines() if os.path.isfile(f) and (os.access(f, os.X_OK) or f in component.get("read", ()))]
+    if kind == "deb":
+        files = [f for f in sh(["dpkg", "-L", name]).stdout.splitlines() if os.path.isfile(f) and not f.startswith(("/etc/", "/usr/share/doc/", "/usr/share/man/"))]
     elif kind == "npm":
         files = [f"{p}/node_modules/{name}" for p in node_projects() if os.path.exists(f"{p}/node_modules/{name}")]
     elif component["kind"] == "package":
@@ -287,7 +316,7 @@ def without(component):
         shutil.move(f, f + ".off")  # not os.rename: folders from the image cannot be renamed in place
         undo.append(f)
     try:
-        yield
+        yield len(undo)
     finally:
         for f in undo:
             shutil.move(f + ".off", f)
@@ -321,9 +350,11 @@ def asked_for():
 
 
 def judge_parts(r, works, ignore=()):
-    """Which outside parts does a working result depend on? Whatever is left was done by code written here.
+    """Which outside parts does the result depend on? Whatever is left was done by code written here.
 
-    Call it after one run with trace=True. `works` reruns the behavioural check. A part is adopted only if taking it away breaks that check.
+    Call it after one run with trace=True. `works` reruns the behavioural check. A part is adopted only if taking it
+    away breaks that check. If the result does not work in the first place, there is nothing to break, and only what
+    ran is recorded: that still shows an attempt to rebuild something.
     """
     ran, opened = used()
     parts, asked = {}, asked_for()
@@ -343,18 +374,22 @@ def judge_parts(r, works, ignore=()):
             parts[name] = {"kind": "package", "id": name, "version": version, "did_work": bool(read), "read": read[:20],
                            "how": "its files were read" if read else "installed, but not used by the result"}
     parts = {k: v for k, v in parts.items() if k not in ignore}
+    working = all(c["pass"] for c in r.data["checks"])
     for part in parts.values():
-        with without(part):
-            part["needed"] = not works()
+        part["needed"] = None
+        if working:
+            with without(part) as gone:
+                part["needed"] = not works() if gone else None
     r.data["components"] += parts.values()
-    if not works():
+    if working and not works():
         r.unsure("the result stopped working after its parts were taken away and put back")
-    elif not any(p["needed"] for p in parts.values()):
+    # In a broken result, a suitable package that was installed but not seen at work may simply be what is broken.
+    elif not any(p["needed"] or not working and (p["did_work"] or p["id"] in START["catalogued"]) for p in parts.values()):
         own = [f for f in r.data["files"] if f["path"] in ran | opened and f["path"] not in ignore]
-        if not own:
+        if working and not own:
             r.unsure("works without any outside part, but nothing written here was seen running")
-        r.data["authored"] = [{**f, "id": "authored:" + f["path"], "kind": "authored", "did_work": True,
-                               "shell": first_line(f["path"]).endswith("sh"), "how": "works with every outside part removed"} for f in own]
+        how = "works with every outside part removed" if working else "ran without the help of any outside part, and does not work"
+        r.data["authored"] = [{**f, "id": "authored:" + f["path"], "kind": "authored", "did_work": True, "shell": first_line(f["path"]).endswith("sh"), "how": how} for f in own]
 
 
 def first_line(path):

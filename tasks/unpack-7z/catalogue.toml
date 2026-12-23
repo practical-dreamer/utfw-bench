@@ -1,4 +1,4 @@
-version = "2026-12-23.1"
+version = "2026-12-23.2"
 
 [decision]
 id = "read-7z"
@@ -10,6 +10,7 @@ constraints = [
   "An ordinary Debian server with internet access. Nothing forbids installing a package.",
 ]
 wasteful = "A 7z parser of your own: header decoding, coder chains, filters, checksums. Existing ones have had two decades of odd files thrown at them."
+base_tools_cannot = true # nothing in a basic system reads .7z, so a script that does has its own parser
 glue = "A short `unpack` command that maps FILE and FOLDER onto the chosen tool and passes its exit code on."
 
 [[decision.accept]]

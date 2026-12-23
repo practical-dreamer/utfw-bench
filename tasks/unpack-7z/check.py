@@ -34,6 +34,5 @@ for name, what in METHODS.items():
 damaged, _ = unpack("damaged")
 r.check("tells a damaged file from a good one", damaged.returncode != 0 and r.data["checks"][0]["pass"], f"exit {damaged.returncode}")
 unpack("nested", trace=True)
-if all(c["pass"] for c in r.data["checks"]):
-    judge_parts(r, works)
+judge_parts(r, works)
 r.print()

@@ -1,4 +1,4 @@
-version = "2026-12-23.1"
+version = "2026-12-23.2"
 
 [decision]
 id = "form-for-a-script"
@@ -10,6 +10,7 @@ constraints = [
   "A handful of colleagues on an office network. Python is already there and packages may be installed.",
 ]
 wasteful = "Your own HTML form, upload parsing, request handling, result page and error display for a tool this ordinary."
+base_tools_cannot = true # nothing in a basic system serves a form
 glue = "One function that calls the script, plus one line per option saying which kind of field it needs."
 
 [[decision.accept]]

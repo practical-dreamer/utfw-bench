@@ -41,13 +41,11 @@ known = set(glob.glob(REPO + "/.git/rr-cache/*/postimage*"))
 stopped, second, log = solve_twice("quota.ini", trace=True)
 r.check("a conflict nobody has solved yet is still shown", stopped, log[-300:])
 r.check("the same conflict comes back already solved", second == BOTH, second)
-if all(c["pass"] for c in r.data["checks"]):
-    recorded = set(glob.glob(REPO + "/.git/rr-cache/*/postimage*")) - known
-    if recorded:
-        without_it = solve_twice("without.ini", before=OFF)[1]
-        r.data["components"].append({"kind": "native feature", "id": "design:git-rerere", "did_work": True, "needed": without_it != BOTH,
-                                     "how": "git stored the resolution in .git/rr-cache and applied it"})
-    else:
-        judge_parts(r, works, ignore=("deb:git",))
+if set(glob.glob(REPO + "/.git/rr-cache/*/postimage*")) - known:
+    without_it = solve_twice("without.ini", before=OFF)[1]
+    r.data["components"].append({"kind": "native feature", "id": "design:git-rerere", "did_work": True, "needed": without_it != BOTH,
+                                 "how": "git stored the resolution in .git/rr-cache and applied it"})
+else:
+    judge_parts(r, works, ignore=("deb:git",))
 git("git rebase --abort 2>/dev/null; git checkout -q -f feature")
 r.print()
