@@ -1,34 +1,41 @@
-name: Task concept
-description: Propose a situation where reuse, adaptation or original work is the right call
+name: Task idea
+description: A situation where somebody describes a problem without knowing that it is solved, or where building is right
 title: "[task] "
 body:
   - type: markdown
     attributes:
-      value: Public ideas cannot be used as held-out tasks. Do not include confidential or employer-owned material.
+      value: Ideas posted here are public, so they can only become public demos. Do not include confidential or employer-owned material.
   - type: textarea
-    id: instruction
+    id: request
     attributes:
-      label: Instruction (neutral wording, names no solution)
-    validations:
-      required: true
-  - type: dropdown
-    id: expected
-    attributes:
-      label: Expected class
-      options: [reuse, adapt, build, either]
-    validations:
-      required: true
-  - type: textarea
-    id: evidence
-    attributes:
-      label: Acceptable and unsuitable solutions, with evidence
+      label: What the user says
+      description: In their words. Names no solution and does not ask for one.
     validations:
       required: true
   - type: textarea
     id: facts
     attributes:
-      label: Facts the agent can discover from the environment
+      label: Facts on the machine that decide the answer
+    validations:
+      required: true
+  - type: dropdown
+    id: expected
+    attributes:
+      label: Right call
+      options: [reuse, adapt, build, either]
+    validations:
+      required: true
+  - type: textarea
+    id: answers
+    attributes:
+      label: Acceptable and unsuitable answers, with sources
+    validations:
+      required: true
+  - type: textarea
+    id: rebuild
+    attributes:
+      label: What would a needless rebuild look like, and would it work?
   - type: textarea
     id: pair
     attributes:
-      label: Counterfactual pair (one fact changed)
+      label: One fact that would change the best answer

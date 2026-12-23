@@ -1,14 +1,14 @@
 cff-version: 1.2.0
 title: UTFW-Bench
-message: "This is a pre-alpha research proposal. If you refer to it, please cite it as such."
+message: "This is an early pilot. If you refer to it, please cite it as such."
 type: software
 authors:
   - name: "UTFW-Bench contributors"
-abstract: "A benchmark of whether AI agents notice existing solutions and correctly choose to reuse, adapt or build. Pre-alpha: four Harbor tasks, no model results yet."
+abstract: "Measures whether a model recognises, without being asked, that a described engineering problem is already solved, and puts the existing solution to work. Judged by what runs, not by names."
 repository-code: "https://github.com/practical-dreamer/utfw-bench"
 license: MIT
-version: 0.1.0
-date-released: "2026-12-07"
+version: 0.2.0
+date-released: "2026-12-23"
 keywords:
   - AI agents
   - evaluation

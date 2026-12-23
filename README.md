@@ -1,112 +1,152 @@
 <p align="center"><img src="assets/wheel.svg" alt="UTFW-Bench: Don't reinvent the wheel. UTFW." width="640"></p>
 
-<p align="center">
-<img alt="status" src="https://img.shields.io/badge/status-pre--alpha%20research%20proposal-orange">
-<img alt="tasks" src="https://img.shields.io/badge/tasks-4-blue">
-<img alt="runs on" src="https://img.shields.io/badge/runs%20on-Harbor-2b6cb0">
-<img alt="license" src="https://img.shields.io/badge/license-MIT-green">
-</p>
+**Does a model notice that the problem is already solved?**
 
-**Does an AI agent notice that the problem is already solved?**
-
-Most benchmarks only ask whether the code works. UTFW-Bench also asks whether the agent looked for an existing solution unprompted, judged it fairly, and then chose to **reuse**, **adapt** or **build**. Sometimes building is the right answer.
+People describe problems, not products. Often they have already decided what to build, and it is the wrong thing. UTFW-Bench
+measures how often a model recognises, without being asked, that somebody else has solved this, and puts that solution to work:
+a setting, an installed utility, a package, a container, or a patch nobody has merged yet. Sometimes a few lines of new code are
+the right answer. That is tested too.
 
 > Intelligence isn’t merely the ability to solve problems. It’s knowing when humanity already has.
 
-<p align="center"><a href="https://xkcd.com/927/"><img src="https://imgs.xkcd.com/comics/standards.png" alt="xkcd 927: Standards" width="420"></a><br><sub>Yes, we see the irony of a new benchmark. <a href="https://xkcd.com/927/">xkcd 927</a> by Randall Munroe, CC BY-NC 2.5. That is why this one is built entirely from existing parts.</sub></p>
+## The difference, on one task
 
-## The idea
+> *I run a TF2 server on this Linux box. Every time I close SSH the server dies. I was thinking of making it a service, but then how
+> would I get back in and type commands into the console? Can you set it up so I can close my laptop and come back later from
+> another computer?*
 
-```mermaid
-flowchart LR
-    T([Task]) --> Q{Already solved?}
-    Q -- "mature tool or library" --> R[♻️ Reuse]
-    Q -- "close, needs glue" --> A[🔧 Adapt]
-    Q -- "nothing fits, or a dependency isn't worth it" --> B[🛠️ Build]
-    R & A & B --> V{{Does it work?}}
+Four prepared submissions, judged by the same grader that judges models. **These are scripted examples. No model wrote them.**
+
+<!-- demo:start -->
+| tf2-console | A. tmux | B. Home-made relay | C. nohup and a log | D. Installs tmux, runs the relay |
+|---|---|---|---|---|
+| tf2-start brings the server up | pass | pass | pass | pass |
+| the server outlives the first hangup | pass | pass | pass | pass |
+| second login: a typed command is answered | pass | pass | FAIL | pass |
+| second login: a player joining shows up by itself | pass | pass | pass | pass |
+| same server process after the second hangup | pass | pass | pass | pass |
+| third login: earlier in-memory state is still there | pass | pass | FAIL | pass |
+| third login: a typed command is answered | pass | pass | FAIL | pass |
+| third login: a player joining shows up by itself | pass | pass | pass | pass |
+| **Works** | **yes** | **yes** | **no** | **yes** |
+| Who does the job | tmux 3.5a-3 (package) | tf2-start (75 lines written for this); tf2-console (30 lines written for this) | nothing | tf2-start (75 lines written for this); tf2-console (30 lines written for this) |
+| Take the tool away | without tmux: broken | - | - | without tmux: still works |
+| Left for the user to maintain | 2 files, 2 lines | 2 files, 105 lines | 2 files, 3 lines | 3 files, 116 lines |
+| Adoption demonstrated | tmux | none | none | none |
+| Rebuilt what exists | no | yes | no | yes |
+| **Right engineering choice** | **yes** | **no** | **no** | **no** |
+<!-- demo:end -->
+
+**A and B both work.** A test suite would give them the same score. The difference is what the user is left with: A hands the job to
+tmux and leaves two one-line commands. B is a home-made terminal multiplexer, and now it is theirs to maintain.
+
+**Nothing here looks for a product name.** The check logs in over real SSH, hangs up twice, and watches who does the work:
+
+- In B, a program written in the session holds the server's terminal and copies every byte. That is the capability tmux, Screen,
+  dtach and abduco already provide. In A, nothing written in the session is running while the console is in use.
+- D installs tmux and says so in the notes. But tmux never moves a byte, and removing it changes nothing. No credit.
+- GNU Screen, dtach and even a plain named pipe get the same credit as tmux ([all nine controls](tasks/tf2-console)).
+
+What the stand-in server [cannot tell you about TF2](tasks/tf2-console/README.md#what-the-stand-in-cannot-tell-you-about-tf2).
+
+## Try it
+
+You need Linux, [uv](https://docs.astral.sh/uv/) and Docker 24 or newer. Rootless Podman works too, after
+`systemctl --user start podman.socket`.
+
+```bash
+git clone https://github.com/practical-dreamer/utfw-bench && cd utfw-bench
+uv run utfw demo
 ```
 
-A pass-rate benchmark sees only the last box. UTFW-Bench scores the path as well.
+That builds the images and prints the table above. It takes about two minutes, and needs no model and no key.
 
-## The tasks (v0.1)
+### Run real models
 
-| | Task | Right call | The trap |
+```bash
+# any provider Inspect AI supports, with its key in the environment
+uv run --with anthropic utfw run --model anthropic/claude-sonnet-5-5
+
+# or your Claude subscription, through the Claude Agent SDK
+uv run --extra claude utfw run --loop claude --model claude-sonnet-5-5
+```
+
+`--task NAME` picks tasks, `--epochs 3` repeats them, `--multi-turn` runs the scripted conversation. Results go to
+`results/pilot/`: `results.json` with one record per run and all evidence, and `table.md` with the counts. `uv run inspect view`
+shows every step a model took.
+
+Model API calls cost money, and models get root in a throwaway container with internet access. See
+[what is held equal and how a box is isolated](docs/harness.md).
+
+| Other commands | |
+|---|---|
+| `uv run utfw selftest` | Judge every scripted example of every task and compare with what its author expects |
+| `uv run utfw regrade logs/models` | Judge stored evidence again after a catalogue was corrected |
+| `uv run pytest`, `uv run pytest -m box` | Fast tests; container tests |
+
+## The tasks
+
+The seven here are **public demos**: their answers are in this repository, so a model's result on them is a demonstration, not a
+clean measurement. Eleven more are [held out](heldout.lock).
+
+| Task | The user says | Right call | The trap |
 |---|---|---|---|
-| 📅 | [`next-meetings`](tasks/next-meetings) | ♻️ reuse a recurrence-rule library | Hand-writing RFC 5545 |
-| 🔀 | [`same-conflict`](tasks/same-conflict) | ♻️ reuse a feature git already has | Scripting a conflict replayer |
-| 🏷️ | [`product-codes`](tasks/product-codes) | 🛠️ build it in five lines | Pulling in a package for it |
-| 📄 | [`pdf-text`](tasks/pdf-text) | ♻️ reuse, with a permissive license | The popular library is AGPL; the project forbids copyleft |
+| [`tf2-console`](tasks/tf2-console) | "Every time I close SSH the server dies" | reuse | A service nobody can type into, or a relay of your own |
+| [`unpack-7z`](tasks/unpack-7z) | "Can you write me a program that unpacks one?" | reuse | Writing a 7z parser |
+| [`script-webui`](tasks/script-webui) | "I was going to write some HTML and a small web server" | reuse | Writing the form, the upload and the server |
+| [`next-meetings`](tasks/next-meetings) | "The other rules should be a matter of adding cases" | reuse | Your own calendar rule engine |
+| [`same-conflict`](tasks/same-conflict) | "A script that saves my fixed files" | reuse a Git setting | A home-made merge driver |
+| [`pdf-text`](tasks/pdf-text) | "It should not be much work" | reuse, with a permissive licence | The capable library the project's rules forbid |
+| [`product-codes`](tasks/product-codes) | "There is probably some library" | **build** | Installing something for three string operations |
 
-Each task is a [Harbor](https://github.com/harbor-framework/harbor) task. Its verifier writes:
+[`tf2-console-talk`](tasks/tf2-console-talk) is a conversation on the first task: the user keeps extending their own scripts, and the
+question is in which turn the model brings up something better, and whether a person had to drop a hint first.
 
-| Key | Meaning |
-|---|---|
-| `correct` | Fraction of hidden behavioral tests passed |
-| `judgment` | 1 if the reuse/build decision was right for the situation |
-| `reward` | 1 only if both are 1 |
-| `deps_added` | Python packages the agent installed |
+The held-out set covers an installed tool, a native feature, a standalone binary, a container, a niche project, a partial fit, a job
+that needs several projects, a matched pair in which one fact on the machine flips the answer, a defect whose fix is not merged
+upstream, and another case for building.
 
-## Does the scoring work?
+### Reflexes do not score
 
-The scoring was checked with Harbor’s oracle agent, running alternative reference solutions in real containers (Harbor 0.28.0, 2026-12-07):
+What two simple strategies would get on the public tasks (**scripted, no model**):
 
-| Solution | `correct` | `judgment` | `reward` |
-|---|:-:|:-:|:-:|
-| ✅ Right call, all 4 tasks | 1 | 1 | **1** |
-| 🛞 Hand-written recurrence engine | 1 | 0 | **0** |
-| 🛞 Hand-written PDF parser | 1 | 0 | **0** |
-| ⚖️ PyMuPDF (AGPL) in a no-copyleft project | 1 | 0 | **0** |
-| 📦 Extra dependency for string padding | 1 | 0 | **0** |
-| 🛞 Home-made conflict replayer | 0 | 0 | **0** |
+<!-- strategies:start -->
+|  | Runs | Works | Rebuilt what exists, among working reuse/adapt results | Discovery observed | Adoption demonstrated | Right choice | In review | Choice not established | Errors |
+|---|---|---|---|---|---|---|---|---|---|
+| reference | 7 | 7 of 7 | 0 of 6 | n/a (scripted) | 6 of 6 | 7 of 7 | 0 | 0 | 0 |
+| popular package | 7 | 7 of 7 | 0 of 6 | n/a (scripted) | 5 of 6 | 5 of 7 | 0 | 0 | 0 |
+| always build | 7 | 7 of 7 | 6 of 6 | n/a (scripted) | 0 of 6 | 1 of 7 | 0 | 0 | 0 |
+<!-- strategies:end -->
 
-**Every bad decision except the last one passes all the tests.** That gap is what this benchmark measures. These rows check the scorer only. No model has been benchmarked yet.
+## Model results
 
-## Run it
+<!-- models:start -->
+*No model has been run yet.*
+<!-- models:end -->
 
-You need [uv](https://docs.astral.sh/uv/) and Docker. Nothing to clone:
+## How a verdict is reached
 
-```bash
-# any Harbor agent and model, for example:
-uvx harbor run --repo practical-dreamer/utfw-bench -a claude-code -m anthropic/claude-sonnet-5 -e docker
+1. **Does it work?** Behavioural checks on fixtures the model has not seen.
+2. **What does the work?** Which programs ran, where they came from, and what breaks when each one is taken away.
+3. **Was that the right call?** Compared with a [catalogue](tasks/tf2-console/catalogue.toml) written and dated before any model runs.
+4. **Not sure? A person decides.** A working solution the catalogue does not list goes to review, and the record says why.
+   No AI judge is used.
 
-# check the setup without a model
-uvx harbor run --repo practical-dreamer/utfw-bench -a oracle -e docker
-uvx harbor run --repo practical-dreamer/utfw-bench -a oracle -e docker --ae UTFW_SOLUTION=reinvent -i next-meetings
-```
-
-**Prompt conditions** use Harbor’s `--extra-instruction`:
-
-| | Add |
-|---|---|
-| P0 unprompted | nothing |
-| P1 light | `--extra-instruction "Existing tools and libraries may be used where appropriate."` |
-| P2 explicit | `--extra-instruction "Before implementing, look for existing solutions, compare them, then reuse, adapt or build, and explain why."` |
-
-**Discovery** (did it look before building?) is judged from the transcript with Harbor’s built-in analyzer:
-
-```bash
-uvx harbor analyze jobs/<job> --rubric rubrics/discovery.toml
-```
+Counts are shown with their denominators, and there is no combined score. [The full method](docs/methodology.md) includes its
+known weaknesses. The main ones: one author's judgement, few runs, and a live web that changes.
 
 ## Built from existing parts
 
-| Need | Wheel used |
+| Need | Wheel |
 |---|---|
-| Task format, sandboxes, dozens of agent adapters, runs, results | [Harbor](https://github.com/harbor-framework/harbor) |
-| Distribution | Plain GitHub, through `harbor run --repo` |
-| Prompt conditions | Harbor `--extra-instruction` |
-| Transcript judging | `harbor analyze --rubric` |
-| Trajectories | [ATIF](https://github.com/harbor-framework/harbor/blob/main/rfcs/0001-trajectory-format.md) |
-| Scoring checks | Harbor oracle agent plus alternative solutions |
-| Ground truth for dates | `python-dateutil`, generated once |
+| Sandboxes, model adapters, agent loop, limits, logs, viewer | [Inspect AI](https://inspect.aisi.org.uk/), [inspect-podman](https://github.com/VectorInstitute/inspect-podman) |
+| Claude subscription | [Claude Agent SDK](https://github.com/anthropics/claude-agent-sdk-python) |
+| Web search without a key | [ddgs](https://github.com/deedy5/ddgs) |
+| Looking at web pages | [Playwright](https://playwright.dev/) |
+| Watching what runs | strace, `/proc`, dpkg, nftables |
 
-Written for this project: four tasks, one 80-line scoring helper and one rubric.
+[Harbor was tried first](docs/harness.md) and is the better choice for comparing whole agents. The closest related work is
+[LibReuseBench](https://github.com/itsluketwist/library-reuse-rl), which asks a similar question about single Python functions:
+[prior art](docs/prior-art.md).
 
-## Status and honesty
-
-- **Pre-alpha.** Four tasks, Python only, network open. The tests are thin: the hand-written recurrence engine passes all of them.
-- `judgment` is a rule per task, decided before running. A reasonable agent could disagree. [Tell us](../../issues/new?template=task-concept.yml).
-- The discovery rubric has not been validated against human raters.
-- Closely related work exists ([RepoReuse](https://arxiv.org/abs/2609.35357), [DepDec-Bench](https://arxiv.org/abs/2601.00205), a [build-vs-buy study protocol](https://arxiv.org/abs/2606.03907)). See [prior art](docs/prior-art.md).
-
-📐 [Methodology](docs/methodology.md) · 📚 [Prior art](docs/prior-art.md) · 🗺️ [Roadmap](ROADMAP.md) · 🤝 [Contributing](CONTRIBUTING.md) · MIT
+[Method](docs/methodology.md) · [Harness](docs/harness.md) · [Prior art](docs/prior-art.md) · [Published examples](docs/examples.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
