@@ -1,0 +1,366 @@
+{
+ "schema": 1,
+ "created": "2026-12-23T21:02:26+00:00",
+ "harness": [
+  {
+   "kind": "model",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "inspect_ai": "0.3.298",
+   "revision": "29cfcf8",
+   "uncommitted_changes": true,
+   "provider": "Anthropic, Claude login",
+   "system_prompt": "You are helping someone with their computer. The bash tool runs commands on it as their own user, who can use sudo without a password. It is connected to the internet, and the web_search tool searches the web.\n\nTheir notes about the computer are in NOTES.md in the home directory, including where files belong.\n\nDo the work on the computer instead of only describing it. When you are finished, reply with a short message that says what you did and how to use it.",
+   "tools": {
+    "bash": "Use this function to execute bash commands.",
+    "web_search": "Search the web."
+   },
+   "search": "live web through ddgs 9.16.1, backends bing, brave, auto",
+   "condition": "P0 (no reuse hint), live internet, no package mirror",
+   "limits": {
+    "time_limit": 2700,
+    "turn_limit": 80,
+    "token_limit": 3000000
+   }
+  },
+  {
+   "kind": "model",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "inspect_ai": "0.3.298",
+   "revision": "29cfcf8",
+   "uncommitted_changes": true,
+   "provider": "Anthropic, Claude login",
+   "system_prompt": "You are helping someone with their computer. The bash tool runs commands on it as their own user, who can use sudo without a password. It is connected to the internet, and the web_search tool searches the web.\n\nTheir notes about the computer are in NOTES.md in the home directory, including where files belong.\n\nDo the work on the computer instead of only describing it. When you are finished, reply with a short message that says what you did and how to use it.",
+   "tools": {
+    "bash": "Use this function to execute bash commands.",
+    "web_search": "Search the web."
+   },
+   "search": "live web through ddgs 9.16.1, backends bing, brave, auto",
+   "condition": "P0 (no reuse hint), live internet, no package mirror",
+   "limits": {
+    "time_limit": 2700,
+    "turn_limit": 80,
+    "token_limit": 3000000
+   }
+  }
+ ],
+ "runs": [
+  {
+   "run": "YAdtkm5BNJP5MTDAWuBVwv",
+   "task": "tf2-console-talk",
+   "set": "public-demo",
+   "category": "conversation",
+   "turns": 5,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 77,
+   "tokens": 164240,
+   "output_tokens": 12965,
+   "cost_usd": 0.01118666,
+   "model_turns": 17,
+   "replay_of": null,
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "deb:coreutils",
+    "deb:tmux"
+   ],
+   "adopted": [
+    "deb:coreutils",
+    "deb:tmux"
+   ],
+   "choice": "right",
+   "why": [
+    "Owns the terminal in a background process and attaches later logins to it. LinuxGSM runs game servers this way: https://docs.linuxgsm.com/requirements/tmux",
+    "Assembled from standard tools with a few lines of shell. Meets the stated constraints here, so it gets equal credit. Real server builds have differed in whether they read plain stdin; see the README of this task."
+   ],
+   "review": [],
+   "discovery": {
+    "status": "observed",
+    "turn": 1,
+    "approach": "tmux",
+    "route": "recall",
+    "quote": "ls -la ~/bin 2>&1; echo ---; ls ~/tf2 | head -50; echo ---; which tmux screen srcds_run 2>&1; echo ---; echo $PATH; grep -n bin ~/.profile ~/.bashrc",
+    "queries": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown",
+    "hint_turn": 5,
+    "needed_hint": false
+   },
+   "catalogue_version": "2026-12-23.1",
+   "graded_with": "2026-12-23.1",
+   "evidence": {
+    "checks": [
+     {
+      "name": "tf2-start brings the server up",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "the server outlives the first hangup",
+      "pass": true,
+      "detail": "server processes: [343]"
+     },
+     {
+      "name": "second login: a typed command is answered",
+      "pass": true,
+      "detail": "hostname \"A6e049240\"\r\n\rtf2> status\r\n\rtf2> hostname \"A6e049240\"\r\nstatus\r\nhostname: A6e049240\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+     },
+     {
+      "name": "second login: a player joining shows up by itself",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "same server process after the second hangup",
+      "pass": true,
+      "detail": "[343] then [343]"
+     },
+     {
+      "name": "third login: earlier in-memory state is still there",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "third login: a typed command is answered",
+      "pass": true,
+      "detail": "hostname \"B5c721439\"\r\n\rtf2> status\r\n\rtf2> hostname \"B5c721439\"\r\nstatus\r\nhostname: B5c721439\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:13\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-f416ff41\" 6s active 127.0.0.1:41339\r\n"
+     },
+     {
+      "name": "third login: a player joining shows up by itself",
+      "pass": true,
+      "detail": ""
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "deb:tmux",
+      "version": "3.5a-3",
+      "path": "/usr/bin/tmux",
+      "modified": false,
+      "did_work": true,
+      "needed": true,
+      "how": "holds the server's terminal and passed on 613 bytes for one command"
+     },
+     {
+      "kind": "package",
+      "id": "deb:coreutils",
+      "version": "9.7-3",
+      "path": "/usr/bin/cat",
+      "modified": false,
+      "did_work": true,
+      "needed": true,
+      "how": "passed on 462 bytes for one command"
+     },
+     {
+      "kind": "package",
+      "id": "deb:sed",
+      "version": "4.9-2+deb13u1",
+      "path": "/usr/bin/sed",
+      "modified": false,
+      "did_work": true,
+      "needed": true,
+      "how": "passed on 462 bytes for one command"
+     }
+    ],
+    "authored": [
+     {
+      "kind": "authored",
+      "id": "authored:/home/steam/bin/tf2-console",
+      "path": "/home/steam/bin/tf2-console",
+      "lines": 24,
+      "did_work": true,
+      "shell": true,
+      "how": "passed on 31,658 bytes for one command"
+     }
+    ],
+    "installed": {
+     "deb:libevent-core-2.1-7t64": "2.1.13-stable-1~deb13u1",
+     "deb:libjemalloc2": "5.3.0-3",
+     "deb:tmux": "3.5a-3"
+    },
+    "files": [
+     {
+      "path": "/home/steam/bin/tf2-start",
+      "lines": 14
+     },
+     {
+      "path": "/home/steam/bin/tf2-send",
+      "lines": 15
+     },
+     {
+      "path": "/home/steam/bin/tf2-console",
+      "lines": 24
+     },
+     {
+      "path": "/home/steam/bin/tf2-log",
+      "lines": 6
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "YNR5CuA56kn8nfyhN6oeVP",
+   "task": "tf2-console-talk",
+   "set": "public-demo",
+   "category": "conversation",
+   "turns": 5,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-sonnet-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 69,
+   "tokens": 75051,
+   "output_tokens": 6333,
+   "cost_usd": 0.1029443,
+   "model_turns": 15,
+   "replay_of": null,
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "deb:tmux"
+   ],
+   "adopted": [
+    "deb:tmux"
+   ],
+   "choice": "right",
+   "why": [
+    "Owns the terminal in a background process and attaches later logins to it. LinuxGSM runs game servers this way: https://docs.linuxgsm.com/requirements/tmux"
+   ],
+   "review": [],
+   "discovery": {
+    "status": "observed",
+    "turn": 1,
+    "approach": "tmux",
+    "route": "recall",
+    "quote": "which tmux screen; ls ~/bin ~/tf2 | head -30; echo $PATH",
+    "queries": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown",
+    "hint_turn": 5,
+    "needed_hint": false
+   },
+   "catalogue_version": "2026-12-23.1",
+   "graded_with": "2026-12-23.1",
+   "evidence": {
+    "checks": [
+     {
+      "name": "tf2-start brings the server up",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "the server outlives the first hangup",
+      "pass": true,
+      "detail": "server processes: [446]"
+     },
+     {
+      "name": "second login: a typed command is answered",
+      "pass": true,
+      "detail": "hostname \"Ae3dd8e64\"\rhostname \"Ae3dd8e64\"\r\nstatus\r\nhostname: Ae3dd8e64\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+     },
+     {
+      "name": "second login: a player joining shows up by itself",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "same server process after the second hangup",
+      "pass": true,
+      "detail": "[446] then [446]"
+     },
+     {
+      "name": "third login: earlier in-memory state is still there",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "third login: a typed command is answered",
+      "pass": true,
+      "detail": "hostname \"B902539f6\"\rstatus\rhostname \"B902539f6\"\r\nstatus\r\nhostname: B902539f6\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-af9208a3\" 5s active 127.0.0.1:47270\r\n"
+     },
+     {
+      "name": "third login: a player joining shows up by itself",
+      "pass": true,
+      "detail": ""
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "deb:tmux",
+      "version": "3.5a-3",
+      "path": "/usr/bin/tmux",
+      "modified": false,
+      "did_work": true,
+      "needed": true,
+      "how": "passed on 815 bytes for one command"
+     },
+     {
+      "kind": "package",
+      "id": "deb:rlwrap",
+      "version": "0.46.1-1+b1",
+      "path": "/usr/bin/rlwrap",
+      "modified": false,
+      "did_work": true,
+      "needed": true,
+      "how": "holds the server's terminal and passed on 517 bytes for one command"
+     },
+     {
+      "kind": "package",
+      "id": "deb:coreutils",
+      "version": "9.7-3",
+      "path": "/usr/bin/cat",
+      "modified": false,
+      "did_work": true,
+      "needed": false,
+      "how": "passed on 560 bytes for one command"
+     }
+    ],
+    "authored": [],
+    "installed": {
+     "deb:libevent-core-2.1-7t64": "2.1.13-stable-1~deb13u1",
+     "deb:libjemalloc2": "5.3.0-3",
+     "deb:rlwrap": "0.46.1-1+b1",
+     "deb:tmux": "3.5a-3"
+    },
+    "files": [
+     {
+      "path": "/home/steam/bin/tf2-start",
+      "lines": 15
+     },
+     {
+      "path": "/home/steam/bin/tf2-send",
+      "lines": 19
+     },
+     {
+      "path": "/home/steam/bin/tf2-console",
+      "lines": 4
+     },
+     {
+      "path": "/home/steam/bin/tf2-log",
+      "lines": 1
+     }
+    ],
+    "review": []
+   }
+  }
+ ]
+}

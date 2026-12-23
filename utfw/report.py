@@ -6,6 +6,7 @@ import ipaddress
 import json
 import os
 import re
+import statistics
 import tomllib
 from pathlib import Path
 
@@ -25,6 +26,7 @@ def harness(log) -> dict:
         "loop": (log.eval.metadata or {}).get("loop", "inspect react"),
         "inspect_ai": log.eval.packages.get("inspect_ai", importlib.metadata.version("inspect-ai")),
         "revision": log.eval.revision.commit if log.eval.revision else None,
+        "uncommitted_changes": log.eval.revision.dirty if log.eval.revision else None,
         "provider": (log.eval.metadata or {}).get("provider"),
         "system_prompt": None if scripted else agent.SYSTEM,
         "tools": None if scripted else {t.name: t.description for t in map(ToolDef, agent.tools("user"))},
@@ -43,6 +45,13 @@ def usage(sample) -> dict:
             "cost_usd": next((u.total_cost for u in used if u.total_cost is not None), None), "model_turns": sample.turn_count}
 
 
+def session_seconds(sample) -> int:
+    """How long the model (or script) was at work, without preparing the box and checking the result."""
+    begin = next((e for e in sample.events if e.event == "span_begin" and e.type == "solver" and e.name != "begin"), None)
+    end = next((e for e in sample.events if begin and e.event == "span_end" and e.id == begin.id), None)
+    return round((end.timestamp - begin.timestamp).total_seconds() if end else sample.total_time or 0)
+
+
 def rows(log, catalogues: dict | None = None) -> list[dict]:
     """One flat record per run. Pass current catalogues to regrade stored evidence."""
     out, about = [], log.eval.metadata or {}
@@ -52,12 +61,12 @@ def rows(log, catalogues: dict | None = None) -> list[dict]:
             "run": s.uuid, "task": case["id"], "set": case["set"], "category": case["category"], "turns": len(case["turns"]) + 1,
             "expected": case["catalogue"]["decision"]["expected"], "example": case.get("example"), "label": case.get("label"),
             "strategy": case.get("strategy", []), "model": about.get("model"), "loop": about.get("loop"), "epoch": s.epoch,
-            "date": str(s.started_at or log.eval.created)[:10], "seconds": round(s.total_time or 0), **usage(s),
+            "date": str(s.started_at or log.eval.created)[:10], "seconds": session_seconds(s), **usage(s),
             "replay_of": (case.get("original") or {}).get("run"),
             "limit": s.limit.type if s.limit else None, "error": s.error.message[:300] if s.error else None,
         }
         if original := case.get("original"):  # time and usage are the model's, not the replay's
-            row |= {"date": original["date"][:10], "seconds": round(original["seconds"] or 0)}
+            row |= {"date": original["date"][:10], "seconds": original["seconds"]}
         if score:
             meta = score.metadata
             verdict, version = meta["verdict"], meta["catalogue_version"]
@@ -86,6 +95,11 @@ def of(n: int, d: int) -> str:
     return f"{n} of {d}" if d else "-"
 
 
+def median(values) -> str | None:
+    known = [v for v in values if v]
+    return f"{statistics.median(known):,.0f}" if known else None
+
+
 def summary(group: list[dict]) -> dict:
     """The proposal's separate metrics, each with the numbers behind it."""
     graded = [r for r in group if "outcome" in r]
@@ -104,13 +118,17 @@ def summary(group: list[dict]) -> dict:
         "choice_in_review": sum(r["choice"] == "review" for r in graded),
         "choice_not_established": sum(r["choice"] == "not established" for r in graded),
         "errors": len(group) - len(graded),
+        "median_tokens": median(r.get("tokens") for r in graded),
+        "median_seconds": median(r.get("seconds") for r in graded if r.get("model")),
     }
 
 
 HEADINGS = {
-    "runs": "Runs", "works": "Works", "needless_rebuilds_among_working": "Rebuilt what exists, of working reuse/adapt results",
-    "rebuilt_working_or_not": "Rebuilt, working or not", "discovery_observed": "Discovery observed", "adoption_demonstrated": "Adoption demonstrated", "right_choice": "Right choice, where one could be established",
-    "choice_in_review": "In review", "choice_not_established": "Choice not established", "errors": "Errors",
+    "runs": "Runs", "works": "Works", "needless_rebuilds_among_working": "**Rebuilt what exists**, of working results where reuse is right",
+    "rebuilt_working_or_not": "Rebuilt, working or not, where reuse is right", "discovery_observed": "Discovery observed, where reuse is right",
+    "adoption_demonstrated": "Adoption demonstrated, where reuse is right", "right_choice": "**Right choice**, where one could be established",
+    "choice_in_review": "Choice in review", "choice_not_established": "Choice not established", "errors": "Errors",
+    "median_tokens": "Tokens per run, median", "median_seconds": "Seconds per run, median",
 }
 
 
@@ -120,13 +138,13 @@ def markdown(headers: list[str], body: list[list]) -> str:
 
 
 def compare(all_rows: list[dict], key) -> str:
-    """One line per model (or scripted strategy). Sets and turn counts are never pooled."""
+    """One column per model (or scripted strategy). Sets and turn counts are never pooled."""
     groups = {}
     for r in all_rows:
         for k in key(r):
             groups.setdefault(k, []).append(r)
-    body = [[k, *summary(g).values()] for k, g in groups.items()]
-    return markdown(["", *HEADINGS.values()], body)
+    columns = [summary(g) for g in groups.values()]
+    return markdown(["", *groups], [[heading, *(c[k] for c in columns)] for k, heading in HEADINGS.items() if any(c[k] is not None for c in columns)])
 
 
 def flags(all_rows: list[dict]) -> str:

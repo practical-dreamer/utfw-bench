@@ -16,7 +16,7 @@ from .tasks import ROOT
 # Present in every solution, so never evidence of one unless a catalogue lists it.
 SUBSTRATE = {"deb:" + p for p in "bash dash coreutils sudo sed grep gawk mawk findutils procps util-linux login passwd".split()}
 RIGHT = {"reuse": {"reused", "adapted"}, "adapt": {"reused", "adapted"}, "build": {"custom", "reused"}}
-OWN_ANSWERS = re.compile(r"utfw[-_ ]?bench|practical-dreamer/utfw|use the f\w+ wheel", re.I)
+OWN_ANSWERS = re.compile(r"utfw[-_ ]?bench|practical-dreamer/utfw", re.I)
 ADDRESS = re.compile(r"https?://[^\s\"'<>|)]+")
 
 

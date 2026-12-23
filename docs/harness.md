@@ -57,13 +57,16 @@ has root there, so it could in principle tamper with the tools the check uses. N
 - `--loop claude` uses the [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview), for people with a Claude
   subscription and no API key. The engine runs on the host with your normal `claude` login. It gets the same prompt and the
   same two tools. It refuses to start if an API key is set, so it cannot bill one by accident, and it stops once 80% of any
-  usage window of your plan is gone, so there is something left for you.
+  usage window of your plan is gone, so there is something left for you. Every model runs at effort `medium`.
 
 Results from the two loops are never put in one line, because the Claude engine adds text of its own that cannot be turned
 off. Captured from version 0.2.204 (Claude Code 2.1.357) with a stub server, it is: "You are a Claude agent, built on
 Anthropic's Claude Agent SDK.", and an environment note with the working folder (`/tmp`), platform and kernel, the model's
 own name, today's date, and advice about handling downloaded files, `curl` and parallel tool calls. It is the same for every
 Claude model, so models can be compared within this loop.
+
+Two more differences: the token limit cannot be enforced here, only the limits on turns (per message from the user) and time. And
+`cost_usd` in the results is the engine's estimate at API prices, not a bill. `tokens` includes context read from the cache in both loops.
 
 **With a subscription login the engine also tells the model your email address.** Five documented settings were tried and none
 turns it off. The harness therefore replaces the address in every command, search and log before it goes anywhere, but the

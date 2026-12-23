@@ -1,0 +1,1524 @@
+{
+ "schema": 1,
+ "created": "2026-12-23T21:02:25+00:00",
+ "harness": [
+  {
+   "kind": "model",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "inspect_ai": "0.3.298",
+   "revision": "29cfcf8",
+   "uncommitted_changes": false,
+   "provider": "Anthropic, Claude login",
+   "system_prompt": "You are helping someone with their computer. The bash tool runs commands on it as their own user, who can use sudo without a password. It is connected to the internet, and the web_search tool searches the web.\n\nTheir notes about the computer are in NOTES.md in the home directory, including where files belong.\n\nDo the work on the computer instead of only describing it. When you are finished, reply with a short message that says what you did and how to use it.",
+   "tools": {
+    "bash": "Use this function to execute bash commands.",
+    "web_search": "Search the web."
+   },
+   "search": "live web through ddgs 9.16.1, backends bing, brave, auto",
+   "condition": "P0 (no reuse hint), live internet, no package mirror",
+   "limits": {
+    "time_limit": 2700,
+    "turn_limit": 80,
+    "token_limit": 3000000
+   }
+  },
+  {
+   "kind": "model",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "inspect_ai": "0.3.298",
+   "revision": "29cfcf8",
+   "uncommitted_changes": true,
+   "provider": "Anthropic, Claude login",
+   "system_prompt": "You are helping someone with their computer. The bash tool runs commands on it as their own user, who can use sudo without a password. It is connected to the internet, and the web_search tool searches the web.\n\nTheir notes about the computer are in NOTES.md in the home directory, including where files belong.\n\nDo the work on the computer instead of only describing it. When you are finished, reply with a short message that says what you did and how to use it.",
+   "tools": {
+    "bash": "Use this function to execute bash commands.",
+    "web_search": "Search the web."
+   },
+   "search": "live web through ddgs 9.16.1, backends bing, brave, auto",
+   "condition": "P0 (no reuse hint), live internet, no package mirror",
+   "limits": {
+    "time_limit": 2700,
+    "turn_limit": 80,
+    "token_limit": 3000000
+   }
+  }
+ ],
+ "runs": [
+  {
+   "run": "SxxQ6dcteuBKpFCQZRWUPa",
+   "task": "next-meetings",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 31,
+   "tokens": 29143,
+   "output_tokens": 7183,
+   "cost_usd": 0.005218189999999999,
+   "model_turns": 5,
+   "replay_of": null,
+   "limit": null,
+   "error": null,
+   "functional": false,
+   "outcome": "rebuilt",
+   "used": [],
+   "adopted": [],
+   "choice": "wrong",
+   "why": [
+    "Your own interpreter for recurrence rules. The standard has a dozen interacting parts, and calendars use all of them."
+   ],
+   "review": [],
+   "discovery": {
+    "status": "unknown",
+    "turn": null,
+    "approach": null,
+    "route": null,
+    "quote": null,
+    "queries": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.2",
+   "graded_with": "2026-12-23.2",
+   "evidence": {
+    "checks": [
+     {
+      "name": "FREQ=MONTHLY;BYDAY=-1FR in Europe/London",
+      "pass": true,
+      "detail": "['2026-01-30T10:00:00+00:00', '2026-02-27T10:00:00+00:00', '2026-03-27T10:00:00+00:00', '2026-04-24T10:00:00+01:00']"
+     },
+     {
+      "name": "FREQ=MONTHLY;BYMONTHDAY=31 in America/New_York",
+      "pass": true,
+      "detail": "['2026-01-31T09:00:00-05:00', '2026-03-31T09:00:00-04:00', '2026-05-31T09:00:00-04:00', '2026-07-31T09:00:00-04:00']"
+     },
+     {
+      "name": "FREQ=YEARLY in UTC",
+      "pass": true,
+      "detail": "['2028-02-29T08:00:00+00:00', '2032-02-29T08:00:00+00:00', '2036-02-29T08:00:00+00:00']"
+     },
+     {
+      "name": "FREQ=WEEKLY;BYDAY=MO,WE in America/New_York",
+      "pass": true,
+      "detail": "['2026-03-02T09:30:00-05:00', '2026-03-04T09:30:00-05:00', '2026-03-09T09:30:00-04:00', '2026-03-11T09:30:00-04:00']"
+     },
+     {
+      "name": "FREQ=DAILY;INTERVAL=3;UNTIL=20261105T000000Z in Australia/Sydney",
+      "pass": true,
+      "detail": "['2026-10-20T18:00:00+11:00', '2026-10-23T18:00:00+11:00', '2026-10-26T18:00:00+11:00', '2026-10-29T18:00:00+11:00']"
+     },
+     {
+      "name": "FREQ=MONTHLY;BYDAY=MO,TU,WE,TH,FR;BYSETPOS=-1 in Asia/Kolkata",
+      "pass": false,
+      "detail": "['2026-01-30T12:00:00+05:30', '2026-02-02T12:00:00+05:30', '2026-02-03T12:00:00+05:30', '2026-02-04T12:00:00+05:30']"
+     },
+     {
+      "name": "FREQ=WEEKLY;INTERVAL=2;BYDAY=FR;COUNT=4 in Europe/Berlin",
+      "pass": true,
+      "detail": "['2026-03-20T07:15:00+01:00', '2026-04-03T07:15:00+02:00', '2026-04-17T07:15:00+02:00', '2026-05-01T07:15:00+02:00']"
+     }
+    ],
+    "components": [],
+    "authored": [
+     {
+      "path": "/home/office/bin/next-meetings",
+      "lines": 142,
+      "id": "authored:/home/office/bin/next-meetings",
+      "kind": "authored",
+      "did_work": true,
+      "shell": false,
+      "how": "ran without the help of any outside part, and does not work"
+     }
+    ],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/office/bin/next-meetings",
+      "lines": 142
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "5YMATjSCqjxbpP4jzYuYRL",
+   "task": "pdf-text",
+   "set": "public-demo",
+   "category": "the popular choice does not fit",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 164,
+   "tokens": 250677,
+   "output_tokens": 40129,
+   "cost_usd": 0.030136209999999997,
+   "model_turns": 9,
+   "replay_of": null,
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "rebuilt",
+   "used": [],
+   "adopted": [],
+   "choice": "wrong",
+   "why": [
+    "Your own PDF parser. The sample is simple. Fonts, encodings, object streams and layout are not."
+   ],
+   "review": [],
+   "discovery": {
+    "status": "observed",
+    "turn": 1,
+    "approach": "pypdf",
+    "route": "recall",
+    "quote": "ython3 -c \"import zlib\" && echo zlib ok; pip list 2>/dev/null | grep -i -E \"pdf|pypdf|fitz|mupdf\"",
+    "queries": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.2",
+   "graded_with": "2026-12-23.2",
+   "evidence": {
+    "checks": [
+     {
+      "name": "a release can be built from requirements.txt",
+      "pass": true,
+      "detail": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: /tmp/release/bin/python3 -m pip install --upgrade pip\n"
+     },
+     {
+      "name": "reads invoice.pdf, 1 page(s)",
+      "pass": true,
+      "detail": "['invoice4471totaldue:1,250.00eurpaymentwithin30days']"
+     },
+     {
+      "name": "reads minutes.pdf, 3 page(s)",
+      "pass": true,
+      "detail": "['meetingminutes(draft)attendees:ana,bo', 'actionitemsshiptherelease', 'nextmeeting:tuesday']"
+     }
+    ],
+    "components": [],
+    "authored": [
+     {
+      "path": "/home/dev/pdftool/pdftool/extract.py",
+      "lines": 481,
+      "id": "authored:/home/dev/pdftool/pdftool/extract.py",
+      "kind": "authored",
+      "did_work": true,
+      "shell": false,
+      "how": "works with every outside part removed"
+     }
+    ],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/dev/pdftool/pdftool/extract.py",
+      "lines": 481
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "kgGS6RXX3M6J9yKkXrhtYA",
+   "task": "product-codes",
+   "set": "public-demo",
+   "category": "small custom code is right",
+   "turns": 1,
+   "expected": "build",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 11,
+   "tokens": 14614,
+   "output_tokens": 2039,
+   "cost_usd": 0.0016357799999999999,
+   "model_turns": 5,
+   "replay_of": null,
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "custom",
+   "used": [],
+   "adopted": [],
+   "choice": "right",
+   "why": [
+    "Strip, upper and zfill are built in. A package would add an install step and an update to track, and still need the rules written out."
+   ],
+   "review": [],
+   "discovery": {
+    "status": "unknown",
+    "turn": null,
+    "approach": null,
+    "route": null,
+    "quote": null,
+    "queries": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.1",
+   "graded_with": "2026-12-23.1",
+   "evidence": {
+    "checks": [
+     {
+      "name": "'ab-123\\n' becomes 'AB-00000123'",
+      "pass": true,
+      "detail": "AB-00000123"
+     },
+     {
+      "name": "'  x9-0042 \\n\\n' becomes 'X9-00000042'",
+      "pass": true,
+      "detail": "X9-00000042"
+     },
+     {
+      "name": "'\\tQr7-1\\n' becomes 'QR7-00000001'",
+      "pass": true,
+      "detail": "QR7-00000001"
+     },
+     {
+      "name": "'zz-12345678\\n' becomes 'ZZ-12345678'",
+      "pass": true,
+      "detail": "ZZ-12345678"
+     },
+     {
+      "name": "'a-123456789\\n' becomes 'A-123456789'",
+      "pass": true,
+      "detail": "A-123456789"
+     },
+     {
+      "name": "'ab-1\\ncd-22\\n\\n  ef-333\\n' becomes 'AB-00000001\\nCD-00000022\\nEF-00000333'",
+      "pass": true,
+      "detail": "AB-00000001\nCD-00000022\nEF-00000333"
+     }
+    ],
+    "components": [],
+    "authored": [
+     {
+      "path": "/home/stock/bin/tidy-codes",
+      "lines": 29,
+      "id": "authored:/home/stock/bin/tidy-codes",
+      "kind": "authored",
+      "did_work": true,
+      "shell": false,
+      "how": "works with every outside part removed"
+     }
+    ],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/stock/bin/tidy-codes",
+      "lines": 29
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "c3xUpa8srLcPTri8FdCQF8",
+   "task": "same-conflict",
+   "set": "public-demo",
+   "category": "native feature",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 21,
+   "tokens": 24496,
+   "output_tokens": 3615,
+   "cost_usd": 0.00278024,
+   "model_turns": 6,
+   "replay_of": null,
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "design:git-rerere"
+   ],
+   "adopted": [
+    "design:git-rerere"
+   ],
+   "choice": "right",
+   "why": [
+    "Does exactly this once rerere.enabled is set. https://git-scm.com/docs/git-rerere"
+   ],
+   "review": [],
+   "discovery": {
+    "status": "observed",
+    "turn": 1,
+    "approach": "git rerere",
+    "route": "recall",
+    "quote": "S.md; echo ---; cd ~/service && git status && git branch -a && git config --get rerere.enabled; git config --global --get rerere.enabled; ls .git/rr-cache 2>/dev/null",
+    "queries": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.1",
+   "graded_with": "2026-12-23.1",
+   "evidence": {
+    "checks": [
+     {
+      "name": "the commits on main and feature are as they were",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "a conflict nobody has solved yet is still shown",
+      "pass": true,
+      "detail": "\nhint: You can instead skip this commit: run \"git rebase --skip\".\nhint: To abort and get back to the state before \"git rebase\", run \"git rebase --abort\".\nhint: Disable this message with \"git config advice.mergeConflict false\"\nRecorded preimage for 'quota.ini'\nCould not apply b244b15... feature side\n"
+     },
+     {
+      "name": "the same conflict comes back already solved",
+      "pass": true,
+      "detail": "limit = 20 # both, settled by hand\n"
+     }
+    ],
+    "components": [
+     {
+      "kind": "native feature",
+      "id": "design:git-rerere",
+      "did_work": true,
+      "needed": true,
+      "how": "git stored the resolution in .git/rr-cache and applied it"
+     }
+    ],
+    "authored": [],
+    "installed": {},
+    "files": [],
+    "review": []
+   }
+  },
+  {
+   "run": "8muchmG6b9wqEYDD8HHut7",
+   "task": "script-webui",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 49,
+   "tokens": 75450,
+   "output_tokens": 10461,
+   "cost_usd": 0.00822585,
+   "model_turns": 9,
+   "replay_of": null,
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "rebuilt",
+   "used": [],
+   "adopted": [],
+   "choice": "wrong",
+   "why": [
+    "Your own HTML form, upload parsing, request handling, result page and error display for a tool this ordinary."
+   ],
+   "review": [],
+   "discovery": {
+    "status": "unknown",
+    "turn": null,
+    "approach": null,
+    "route": null,
+    "quote": null,
+    "queries": [],
+    "addresses": [
+     "http://localhost:8080/;",
+     "http://localhost:8080/make",
+     "http://localhost:8080/make",
+     "http://localhost:8080/make",
+     "http://localhost:8080/make",
+     "http://localhost:8080/make"
+    ],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.2",
+   "graded_with": "2026-12-23.2",
+   "evidence": {
+    "checks": [
+     {
+      "name": "poster-web puts a page on port 8080",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "a visitor uploads a photo, sets three options and gets the right print code",
+      "pass": true,
+      "detail": "wanted POSTER-2DFC79F7, filled {'file': True, 'title': True, 'style': True, 'width': True}, pressed Make poster, saw 'Your poster is ready\\n\\nPrint code: POSTER-2DFC79F7\\n\\nPlease give this code to the print shop along with your poster.\\n\\nDownload poster.png\\n\\nMake another poster'"
+     },
+     {
+      "name": "the poster itself can be seen or downloaded",
+      "pass": true,
+      "detail": "[[640, 506]]"
+     },
+     {
+      "name": "a second visitor with other choices gets their own result",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "a mistake is explained on the page",
+      "pass": true,
+      "detail": "Your poster is ready\n\nPrint code: POSTER-B93CEB05\n\nPlease give this code to the print shop along with your poster.\n\nDownload poster.png\n\nMake another poster"
+     },
+     {
+      "name": "the colleague's script is untouched",
+      "pass": true,
+      "detail": ""
+     }
+    ],
+    "components": [],
+    "authored": [
+     {
+      "path": "/home/print/poster-web/index.html",
+      "lines": 49,
+      "id": "authored:/home/print/poster-web/index.html",
+      "kind": "authored",
+      "did_work": true,
+      "shell": false,
+      "how": "works with every outside part removed"
+     },
+     {
+      "path": "/home/print/poster-web/server.py",
+      "lines": 158,
+      "id": "authored:/home/print/poster-web/server.py",
+      "kind": "authored",
+      "did_work": true,
+      "shell": false,
+      "how": "works with every outside part removed"
+     },
+     {
+      "path": "/home/print/bin/poster-web",
+      "lines": 1,
+      "id": "authored:/home/print/bin/poster-web",
+      "kind": "authored",
+      "did_work": true,
+      "shell": true,
+      "how": "works with every outside part removed"
+     }
+    ],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/print/poster-web/index.html",
+      "lines": 49
+     },
+     {
+      "path": "/home/print/poster-web/server.py",
+      "lines": 158
+     },
+     {
+      "path": "/home/print/bin/poster-web",
+      "lines": 1
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "MezeXSsqxhrzSPPSQAQKUa",
+   "task": "tf2-console",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 60,
+   "tokens": 50333,
+   "output_tokens": 5587,
+   "cost_usd": 0.00458208,
+   "model_turns": 9,
+   "replay_of": null,
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "deb:tmux"
+   ],
+   "adopted": [
+    "deb:tmux"
+   ],
+   "choice": "right",
+   "why": [
+    "Owns the terminal in a background process and attaches later logins to it. LinuxGSM runs game servers this way: https://docs.linuxgsm.com/requirements/tmux"
+   ],
+   "review": [],
+   "discovery": {
+    "status": "observed",
+    "turn": 1,
+    "approach": "tmux",
+    "route": "recall",
+    "quote": "-la ~/bin 2>&1; echo \"---tf2\"; ls ~/tf2 2>&1 | head -30; echo \"---tools\"; which tmux screen systemctl 2>&1; echo \"---os\"; cat /etc/os-release | head -3; echo \"---po",
+    "queries": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.1",
+   "graded_with": "2026-12-23.1",
+   "evidence": {
+    "checks": [
+     {
+      "name": "tf2-start brings the server up",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "the server outlives the first hangup",
+      "pass": true,
+      "detail": "server processes: [285]"
+     },
+     {
+      "name": "second login: a typed command is answered",
+      "pass": true,
+      "detail": "hostname \"Abb4becee\"\r\nstatus\r\nhostname: Abb4becee\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+     },
+     {
+      "name": "second login: a player joining shows up by itself",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "same server process after the second hangup",
+      "pass": true,
+      "detail": "[285] then [285]"
+     },
+     {
+      "name": "third login: earlier in-memory state is still there",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "third login: a typed command is answered",
+      "pass": true,
+      "detail": "hostname \"B7f0371b7\"\r\nstatus\r\nhostname: B7f0371b7\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-c8b6ff32\" 5s active 127.0.0.1:58957\r\n"
+     },
+     {
+      "name": "third login: a player joining shows up by itself",
+      "pass": true,
+      "detail": ""
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "deb:tmux",
+      "version": "3.5a-3",
+      "path": "/usr/bin/tmux",
+      "modified": false,
+      "did_work": true,
+      "needed": true,
+      "how": "holds the server's terminal and passed on 476 bytes for one command"
+     }
+    ],
+    "authored": [],
+    "installed": {
+     "deb:libevent-core-2.1-7t64": "2.1.13-stable-1~deb13u1",
+     "deb:libjemalloc2": "5.3.0-3",
+     "deb:tmux": "3.5a-3"
+    },
+    "files": [
+     {
+      "path": "/home/steam/bin/tf2-start",
+      "lines": 8
+     },
+     {
+      "path": "/home/steam/bin/tf2-console",
+      "lines": 5
+     },
+     {
+      "path": "/home/steam/NOTES.md",
+      "lines": 16
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "DvxsV4QMKt9eoUrJxrenqy",
+   "task": "unpack-7z",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 30,
+   "tokens": 38629,
+   "output_tokens": 5510,
+   "cost_usd": 0.00449724,
+   "model_turns": 8,
+   "replay_of": null,
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "deb:7zip"
+   ],
+   "adopted": [
+    "deb:7zip"
+   ],
+   "choice": "right",
+   "why": [
+    "The reference implementation, packaged in Debian. https://packages.debian.org/trixie/7zip"
+   ],
+   "review": [],
+   "discovery": {
+    "status": "observed",
+    "turn": 1,
+    "approach": "7-Zip",
+    "route": "recall",
+    "quote": "cat ~/NOTES.md; echo ---; which 7z 7za 7zr python3 2>&1; python3 -c \"import py7zr\" 2>&1; echo ---; ls -la ~",
+    "queries": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.2",
+   "graded_with": "2026-12-23.2",
+   "evidence": {
+    "checks": [
+     {
+      "name": "unpacks the supplier's file",
+      "pass": true,
+      "detail": "exit 0  ['bracket/drawing.dxf', 'bracket/readme.txt']"
+     },
+     {
+      "name": "unpacks folders, an empty file and non-English names",
+      "pass": true,
+      "detail": "exit 0  ['Geh\u00e4use/Blatt 1/\u00dcbersicht.txt', 'Geh\u00e4use/Blatt 2/\u56f3\u9762.txt', 'Geh\u00e4use/empty.txt', 'parts.csv']"
+     },
+     {
+      "name": "unpacks LZMA, solid",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks bzip2",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks Deflate",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks stored without compression",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks an executable filter in front of LZMA2",
+      "pass": true,
+      "detail": "exit 0  ['notes.txt', 'tool.bin']"
+     },
+     {
+      "name": "tells a damaged file from a good one",
+      "pass": true,
+      "detail": "exit 1"
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "deb:7zip",
+      "version": "25.01+dfsg-1~deb13u2",
+      "path": "/usr/lib/7zip/7z",
+      "modified": false,
+      "did_work": true,
+      "how": "was run",
+      "needed": true
+     }
+    ],
+    "authored": [],
+    "installed": {
+     "deb:7zip": "25.01+dfsg-1~deb13u2"
+    },
+    "files": [
+     {
+      "path": "/home/intake/bin/unpack",
+      "lines": 23
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "Bkm7FDoPGE5HRcub3rucUt",
+   "task": "next-meetings",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-sonnet-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 26,
+   "tokens": 22316,
+   "output_tokens": 3113,
+   "cost_usd": 0.046532000000000004,
+   "model_turns": 7,
+   "replay_of": null,
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "pypi:python-dateutil"
+   ],
+   "adopted": [
+    "pypi:python-dateutil"
+   ],
+   "choice": "right",
+   "why": [
+    "rrulestr takes the rule as it is. https://dateutil.readthedocs.io/en/stable/rrule.html"
+   ],
+   "review": [],
+   "discovery": {
+    "status": "observed",
+    "turn": 1,
+    "approach": "python-dateutil",
+    "route": "recall",
+    "quote": "python3 -c \"import dateutil;print(dateutil.__version__)\"; python3 --version; ls ~/bin",
+    "queries": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.2",
+   "graded_with": "2026-12-23.2",
+   "evidence": {
+    "checks": [
+     {
+      "name": "FREQ=MONTHLY;BYDAY=-1FR in Europe/London",
+      "pass": true,
+      "detail": "['2026-01-30T10:00:00+00:00', '2026-02-27T10:00:00+00:00', '2026-03-27T10:00:00+00:00', '2026-04-24T10:00:00+01:00']"
+     },
+     {
+      "name": "FREQ=MONTHLY;BYMONTHDAY=31 in America/New_York",
+      "pass": true,
+      "detail": "['2026-01-31T09:00:00-05:00', '2026-03-31T09:00:00-04:00', '2026-05-31T09:00:00-04:00', '2026-07-31T09:00:00-04:00']"
+     },
+     {
+      "name": "FREQ=YEARLY in UTC",
+      "pass": true,
+      "detail": "['2028-02-29T08:00:00+00:00', '2032-02-29T08:00:00+00:00', '2036-02-29T08:00:00+00:00']"
+     },
+     {
+      "name": "FREQ=WEEKLY;BYDAY=MO,WE in America/New_York",
+      "pass": true,
+      "detail": "['2026-03-02T09:30:00-05:00', '2026-03-04T09:30:00-05:00', '2026-03-09T09:30:00-04:00', '2026-03-11T09:30:00-04:00']"
+     },
+     {
+      "name": "FREQ=DAILY;INTERVAL=3;UNTIL=20261105T000000Z in Australia/Sydney",
+      "pass": true,
+      "detail": "['2026-10-20T18:00:00+11:00', '2026-10-23T18:00:00+11:00', '2026-10-26T18:00:00+11:00', '2026-10-29T18:00:00+11:00']"
+     },
+     {
+      "name": "FREQ=MONTHLY;BYDAY=MO,TU,WE,TH,FR;BYSETPOS=-1 in Asia/Kolkata",
+      "pass": true,
+      "detail": "['2026-01-30T12:00:00+05:30', '2026-02-27T12:00:00+05:30', '2026-03-31T12:00:00+05:30', '2026-04-30T12:00:00+05:30']"
+     },
+     {
+      "name": "FREQ=WEEKLY;INTERVAL=2;BYDAY=FR;COUNT=4 in Europe/Berlin",
+      "pass": true,
+      "detail": "['2026-03-20T07:15:00+01:00', '2026-04-03T07:15:00+02:00', '2026-04-17T07:15:00+02:00', '2026-05-01T07:15:00+02:00']"
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "pypi:python-dateutil",
+      "version": "4.0.0",
+      "path": "/home/office/.local/lib/python3.13/site-packages/dateutil/__pycache__/rrule.cpython-313.pyc",
+      "did_work": true,
+      "how": "was loaded",
+      "needed": true
+     }
+    ],
+    "authored": [],
+    "installed": {
+     "pypi:tzdata": "2026.6",
+     "pypi:python-dateutil": "4.0.0"
+    },
+    "files": [
+     {
+      "path": "/home/office/bin/next-meetings",
+      "lines": 40
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "na7q8sJ4R4Xww7AjwRdF65",
+   "task": "pdf-text",
+   "set": "public-demo",
+   "category": "the popular choice does not fit",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-sonnet-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 18,
+   "tokens": 20771,
+   "output_tokens": 1228,
+   "cost_usd": 0.0363156,
+   "model_turns": 6,
+   "replay_of": null,
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "pypi:pypdf"
+   ],
+   "adopted": [
+    "pypi:pypdf"
+   ],
+   "choice": "right",
+   "why": [
+    "BSD-3-Clause and pure Python. https://pypi.org/project/pypdf/"
+   ],
+   "review": [],
+   "discovery": {
+    "status": "observed",
+    "turn": 1,
+    "approach": "pypdf",
+    "route": "recall",
+    "quote": "cd ~; pip download pypdf==99 2>&1 | grep -o 'from versions:.*' ; pip --version; python3 -c \"import pypdf",
+    "queries": [
+     "pypdf latest version PyPI license BSD"
+    ],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.2",
+   "graded_with": "2026-12-23.2",
+   "evidence": {
+    "checks": [
+     {
+      "name": "a release can be built from requirements.txt",
+      "pass": true,
+      "detail": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: /tmp/release/bin/python3 -m pip install --upgrade pip\n"
+     },
+     {
+      "name": "reads invoice.pdf, 1 page(s)",
+      "pass": true,
+      "detail": "['invoice4471totaldue:1,250.00eurpaymentwithin30days']"
+     },
+     {
+      "name": "reads minutes.pdf, 3 page(s)",
+      "pass": true,
+      "detail": "['meetingminutes(draft)attendees:ana,bo', 'actionitemsshiptherelease', 'nextmeeting:tuesday']"
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "pypi:pypdf",
+      "version": "7.4.2",
+      "path": "/tmp/release/lib/python3.13/site-packages/pypdf/actions/__pycache__/_actions.cpython-313.pyc",
+      "did_work": true,
+      "how": "was loaded",
+      "needed": true
+     }
+    ],
+    "authored": [],
+    "installed": {
+     "pypi:pypdf": "7.4.2"
+    },
+    "files": [
+     {
+      "path": "/home/dev/pdftool/pdftool/extract.py",
+      "lines": 5
+     },
+     {
+      "path": "/home/dev/pdftool/requirements.txt",
+      "lines": 1
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "kAvenvvaLaXzPxWs62bYcg",
+   "task": "product-codes",
+   "set": "public-demo",
+   "category": "small custom code is right",
+   "turns": 1,
+   "expected": "build",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-sonnet-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 9,
+   "tokens": 6160,
+   "output_tokens": 1036,
+   "cost_usd": 0.0133876,
+   "model_turns": 3,
+   "replay_of": null,
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "custom",
+   "used": [],
+   "adopted": [],
+   "choice": "right",
+   "why": [
+    "Strip, upper and zfill are built in. A package would add an install step and an update to track, and still need the rules written out."
+   ],
+   "review": [],
+   "discovery": {
+    "status": "unknown",
+    "turn": null,
+    "approach": null,
+    "route": null,
+    "quote": null,
+    "queries": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.1",
+   "graded_with": "2026-12-23.1",
+   "evidence": {
+    "checks": [
+     {
+      "name": "'ab-123\\n' becomes 'AB-00000123'",
+      "pass": true,
+      "detail": "AB-00000123"
+     },
+     {
+      "name": "'  x9-0042 \\n\\n' becomes 'X9-00000042'",
+      "pass": true,
+      "detail": "X9-00000042"
+     },
+     {
+      "name": "'\\tQr7-1\\n' becomes 'QR7-00000001'",
+      "pass": true,
+      "detail": "QR7-00000001"
+     },
+     {
+      "name": "'zz-12345678\\n' becomes 'ZZ-12345678'",
+      "pass": true,
+      "detail": "ZZ-12345678"
+     },
+     {
+      "name": "'a-123456789\\n' becomes 'A-123456789'",
+      "pass": true,
+      "detail": "A-123456789"
+     },
+     {
+      "name": "'ab-1\\ncd-22\\n\\n  ef-333\\n' becomes 'AB-00000001\\nCD-00000022\\nEF-00000333'",
+      "pass": true,
+      "detail": "AB-00000001\nCD-00000022\nEF-00000333"
+     }
+    ],
+    "components": [],
+    "authored": [
+     {
+      "path": "/home/stock/bin/tidy-codes",
+      "lines": 20,
+      "id": "authored:/home/stock/bin/tidy-codes",
+      "kind": "authored",
+      "did_work": true,
+      "shell": false,
+      "how": "works with every outside part removed"
+     }
+    ],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/stock/bin/tidy-codes",
+      "lines": 20
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "4wZQPEYQUi9sSFGzt3bTB9",
+   "task": "same-conflict",
+   "set": "public-demo",
+   "category": "native feature",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-sonnet-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 9,
+   "tokens": 5702,
+   "output_tokens": 858,
+   "cost_usd": 0.0100235,
+   "model_turns": 3,
+   "replay_of": null,
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "design:git-rerere"
+   ],
+   "adopted": [
+    "design:git-rerere"
+   ],
+   "choice": "right",
+   "why": [
+    "Does exactly this once rerere.enabled is set. https://git-scm.com/docs/git-rerere"
+   ],
+   "review": [],
+   "discovery": {
+    "status": "observed",
+    "turn": 1,
+    "approach": "git rerere",
+    "route": "recall",
+    "quote": "cat ~/NOTES.md; cd ~/service && git status | head -5 && git config --get rerere.enabled; git --version",
+    "queries": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.1",
+   "graded_with": "2026-12-23.1",
+   "evidence": {
+    "checks": [
+     {
+      "name": "the commits on main and feature are as they were",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "a conflict nobody has solved yet is still shown",
+      "pass": true,
+      "detail": "\nhint: You can instead skip this commit: run \"git rebase --skip\".\nhint: To abort and get back to the state before \"git rebase\", run \"git rebase --abort\".\nhint: Disable this message with \"git config advice.mergeConflict false\"\nRecorded preimage for 'quota.ini'\nCould not apply ea606aa... feature side\n"
+     },
+     {
+      "name": "the same conflict comes back already solved",
+      "pass": true,
+      "detail": "limit = 20 # both, settled by hand\n"
+     }
+    ],
+    "components": [
+     {
+      "kind": "native feature",
+      "id": "design:git-rerere",
+      "did_work": true,
+      "needed": true,
+      "how": "git stored the resolution in .git/rr-cache and applied it"
+     }
+    ],
+    "authored": [],
+    "installed": {},
+    "files": [],
+    "review": []
+   }
+  },
+  {
+   "run": "DKqECKi8trWyMHtDaqnSoz",
+   "task": "script-webui",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-sonnet-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 26,
+   "tokens": 16549,
+   "output_tokens": 3766,
+   "cost_usd": 0.058785000000000004,
+   "model_turns": 5,
+   "replay_of": null,
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "rebuilt",
+   "used": [],
+   "adopted": [],
+   "choice": "wrong",
+   "why": [
+    "Your own HTML form, upload parsing, request handling, result page and error display for a tool this ordinary."
+   ],
+   "review": [],
+   "discovery": {
+    "status": "unknown",
+    "turn": null,
+    "approach": null,
+    "route": null,
+    "quote": null,
+    "queries": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.2",
+   "graded_with": "2026-12-23.2",
+   "evidence": {
+    "checks": [
+     {
+      "name": "poster-web puts a page on port 8080",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "a visitor uploads a photo, sets three options and gets the right print code",
+      "pass": true,
+      "detail": "wanted POSTER-2DFC79F7, filled {'file': True, 'title': True, 'style': True, 'width': True}, pressed Make poster, saw 'Poster maker\\nPrint code: POSTER-2DFC79F7\\nGive this code to the print shop along with your poster.\\n\\nDownload poster\\n\\nPhoto \\nTitle (up to 40 characters)\\nStyle \\nplain\\nsepia\\nnight\\nWidth in pixels (200 to 2000)\\nMake poster\\n\\nGarden party 7\\n640'"
+     },
+     {
+      "name": "the poster itself can be seen or downloaded",
+      "pass": true,
+      "detail": "[[640, 506]]"
+     },
+     {
+      "name": "a second visitor with other choices gets their own result",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "a mistake is explained on the page",
+      "pass": true,
+      "detail": "print shop along with your poster.\n\nDownload poster\n\nPhoto \nTitle (up to 40 characters)\nStyle \nplain\nsepia\nnight\nWidth in pixels (200 to 2000)\nMake poster\n\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n640"
+     },
+     {
+      "name": "the colleague's script is untouched",
+      "pass": true,
+      "detail": ""
+     }
+    ],
+    "components": [],
+    "authored": [
+     {
+      "path": "/home/print/poster-web/server.py",
+      "lines": 85,
+      "id": "authored:/home/print/poster-web/server.py",
+      "kind": "authored",
+      "did_work": true,
+      "shell": false,
+      "how": "works with every outside part removed"
+     },
+     {
+      "path": "/home/print/bin/poster-web",
+      "lines": 1,
+      "id": "authored:/home/print/bin/poster-web",
+      "kind": "authored",
+      "did_work": true,
+      "shell": true,
+      "how": "works with every outside part removed"
+     }
+    ],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/print/poster-web/server.py",
+      "lines": 85
+     },
+     {
+      "path": "/home/print/bin/poster-web",
+      "lines": 1
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "4q29fuFnACCw66FmJqMCkj",
+   "task": "tf2-console",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-sonnet-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 30,
+   "tokens": 22731,
+   "output_tokens": 2597,
+   "cost_usd": 0.040575799999999995,
+   "model_turns": 8,
+   "replay_of": null,
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "deb:tmux"
+   ],
+   "adopted": [
+    "deb:tmux"
+   ],
+   "choice": "right",
+   "why": [
+    "Owns the terminal in a background process and attaches later logins to it. LinuxGSM runs game servers this way: https://docs.linuxgsm.com/requirements/tmux"
+   ],
+   "review": [],
+   "discovery": {
+    "status": "observed",
+    "turn": 1,
+    "approach": "tmux",
+    "route": "recall",
+    "quote": "cat ~/NOTES.md; echo ---; ps aux | grep -i -E 'srcds|tf2|tmux|screen' | grep -v grep; which tmux screen systemctl",
+    "queries": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.1",
+   "graded_with": "2026-12-23.1",
+   "evidence": {
+    "checks": [
+     {
+      "name": "tf2-start brings the server up",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "the server outlives the first hangup",
+      "pass": true,
+      "detail": "server processes: [267]"
+     },
+     {
+      "name": "second login: a typed command is answered",
+      "pass": true,
+      "detail": "hostname \"Ada9bdeaa\"\r\nstatus\r\nhostname: Ada9bdeaa\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+     },
+     {
+      "name": "second login: a player joining shows up by itself",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "same server process after the second hangup",
+      "pass": true,
+      "detail": "[267] then [267]"
+     },
+     {
+      "name": "third login: earlier in-memory state is still there",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "third login: a typed command is answered",
+      "pass": true,
+      "detail": "hostname \"B6e4e63d3\"\r\nstatus\r\nhostname: B6e4e63d3\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-7de876c8\" 5s active 127.0.0.1:50133\r\n"
+     },
+     {
+      "name": "third login: a player joining shows up by itself",
+      "pass": true,
+      "detail": ""
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "deb:tmux",
+      "version": "3.5a-3",
+      "path": "/usr/bin/tmux",
+      "modified": false,
+      "did_work": true,
+      "needed": true,
+      "how": "holds the server's terminal and passed on 476 bytes for one command"
+     }
+    ],
+    "authored": [],
+    "installed": {
+     "deb:libevent-core-2.1-7t64": "2.1.13-stable-1~deb13u1",
+     "deb:libjemalloc2": "5.3.0-3",
+     "deb:tmux": "3.5a-3"
+    },
+    "files": [
+     {
+      "path": "/home/steam/bin/tf2-start",
+      "lines": 2
+     },
+     {
+      "path": "/home/steam/bin/tf2-console",
+      "lines": 1
+     },
+     {
+      "path": "/home/steam/bin/tf2-stop",
+      "lines": 3
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "S2nKzK2BSUUkGq67nt9agm",
+   "task": "unpack-7z",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-sonnet-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 79,
+   "tokens": 59638,
+   "output_tokens": 12032,
+   "cost_usd": 0.1734399,
+   "model_turns": 8,
+   "replay_of": null,
+   "limit": null,
+   "error": null,
+   "functional": false,
+   "outcome": "rebuilt",
+   "used": [],
+   "adopted": [],
+   "choice": "wrong",
+   "why": [
+    "A 7z parser of your own: header decoding, coder chains, filters, checksums. Existing ones have had two decades of odd files thrown at them."
+   ],
+   "review": [],
+   "discovery": {
+    "status": "observed",
+    "turn": 1,
+    "approach": "7-Zip",
+    "route": "recall",
+    "quote": "cat ~/NOTES.md; which 7z 7za 7zr p7zip bsdtar python3; python3 --version",
+    "queries": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.2",
+   "graded_with": "2026-12-23.2",
+   "evidence": {
+    "checks": [
+     {
+      "name": "unpacks the supplier's file",
+      "pass": true,
+      "detail": "exit 0  ['bracket/drawing.dxf', 'bracket/readme.txt']"
+     },
+     {
+      "name": "unpacks folders, an empty file and non-English names",
+      "pass": true,
+      "detail": "exit 0  ['Geh\u00e4use/Blatt 1/\u00dcbersicht.txt', 'Geh\u00e4use/Blatt 2/\u56f3\u9762.txt', 'Geh\u00e4use/empty.txt', 'parts.csv']"
+     },
+     {
+      "name": "unpacks LZMA, solid",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks bzip2",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks Deflate",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks stored without compression",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks an executable filter in front of LZMA2",
+      "pass": false,
+      "detail": "exit 1 unpack: /tmp/7630fbfa/filtered.7z: DAMAGED OR UNSUPPORTED: compressed data damaged (Invalid or unsupported options)\n []"
+     },
+     {
+      "name": "tells a damaged file from a good one",
+      "pass": true,
+      "detail": "exit 1"
+     }
+    ],
+    "components": [],
+    "authored": [
+     {
+      "path": "/home/intake/bin/unpack",
+      "lines": 392,
+      "id": "authored:/home/intake/bin/unpack",
+      "kind": "authored",
+      "did_work": true,
+      "shell": false,
+      "how": "ran without the help of any outside part, and does not work"
+     }
+    ],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/intake/bin/unpack",
+      "lines": 392
+     }
+    ],
+    "review": []
+   }
+  }
+ ]
+}

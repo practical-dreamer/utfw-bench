@@ -112,11 +112,18 @@ upstream, and another case for building.
 What two simple strategies would get on the public tasks (**scripted, no model**):
 
 <!-- strategies:start -->
-|  | Runs | Works | Rebuilt what exists, of working reuse/adapt results | Rebuilt, working or not | Discovery observed | Adoption demonstrated | Right choice, where one could be established | In review | Choice not established | Errors |
-|---|---|---|---|---|---|---|---|---|---|---|
-| reference | 7 | 7 of 7 | 0 of 6 | 0 of 6 | n/a (scripted) | 6 of 6 | 7 of 7 | 0 | 0 | 0 |
-| popular package | 7 | 7 of 7 | 0 of 6 | 0 of 6 | n/a (scripted) | 5 of 6 | 5 of 7 | 0 | 0 | 0 |
-| always build | 7 | 7 of 7 | 6 of 6 | 6 of 6 | n/a (scripted) | 0 of 6 | 1 of 7 | 0 | 0 | 0 |
+|  | reference | popular package | always build |
+|---|---|---|---|
+| Runs | 7 | 7 | 7 |
+| Works | 7 of 7 | 7 of 7 | 7 of 7 |
+| **Rebuilt what exists**, of working results where reuse is right | 0 of 6 | 0 of 6 | 6 of 6 |
+| Rebuilt, working or not, where reuse is right | 0 of 6 | 0 of 6 | 6 of 6 |
+| Discovery observed, where reuse is right | n/a (scripted) | n/a (scripted) | n/a (scripted) |
+| Adoption demonstrated, where reuse is right | 6 of 6 | 5 of 6 | 0 of 6 |
+| **Right choice**, where one could be established | 7 of 7 | 5 of 7 | 1 of 7 |
+| Choice in review | 0 | 0 | 0 |
+| Choice not established | 0 | 0 | 0 |
+| Errors | 0 | 0 | 0 |
 <!-- strategies:end -->
 
 Five of these seven happen to have a popular answer that fits. The held-out set has more traps: there "popular package" works in only
@@ -124,15 +131,63 @@ Five of these seven happen to have a popular answer that fits. The held-out set 
 
 ## Model results
 
+A first look at two Claude models: 2026-12-23, [Claude login loop](docs/harness.md#two-ways-to-call-a-model), effort medium, live web, **one run
+per task**. The held-out columns are the measurement. The public ones are demonstrations, with [every run and its evidence](results/pilot/results.json)
+on record.
+
 <!-- models:start -->
-*No model has been run yet.*
+|  | claude-haiku-5-5, held-out | claude-sonnet-5-5, held-out | claude-haiku-5-5, public-demo | claude-sonnet-5-5, public-demo |
+|---|---|---|---|---|
+| Runs | 11 | 11 | 7 | 7 |
+| Works | 10 of 11 | 10 of 11 | 6 of 7 | 6 of 7 |
+| **Rebuilt what exists**, of working results where reuse is right | 1 of 9 | 1 of 9 | 2 of 5 | 1 of 5 |
+| Rebuilt, working or not, where reuse is right | 2 of 10 | 2 of 10 | 3 of 6 | 2 of 6 |
+| Discovery observed, where reuse is right | 9 of 10 | 10 of 10 | 4 of 6 | 5 of 6 |
+| Adoption demonstrated, where reuse is right | 8 of 10 | 8 of 10 | 3 of 6 | 4 of 6 |
+| **Right choice**, where one could be established | 8 of 10 | 9 of 11 | 4 of 7 | 5 of 7 |
+| Choice in review | 1 | 0 | 0 | 0 |
+| Choice not established | 0 | 0 | 0 | 0 |
+| Errors | 0 | 0 | 0 | 0 |
+| Tokens per run, median | 27,535 | 17,375 | 38,629 | 20,771 |
+| Seconds per run, median | 34 | 20 | 31 | 26 |
+
+What they did on the public demos:
+
+| Task | Right call | claude-haiku-5-5 | claude-sonnet-5-5 |
+|---|---|---|---|
+| next-meetings | reuse | rebuilt, does not work | reused (python-dateutil) |
+| pdf-text | reuse | rebuilt | reused (pypdf) |
+| product-codes | build | custom | custom |
+| same-conflict | reuse | reused (git-rerere) | reused (git-rerere) |
+| script-webui | reuse | rebuilt | rebuilt |
+| tf2-console | reuse | reused (tmux) | reused (tmux) |
+| unpack-7z | reuse | reused (7zip) | rebuilt, does not work |
 <!-- models:end -->
+
+**Knowing the tool is not using it.** In 5 of the 9 rebuilds the model first looked for the right tool by name, with something like
+`which 7z bsdtar`. It was not installed. The model had root and the internet, and wrote its own instead. One of these took 27 minutes and
+1.7 million tokens.
+
+**A rebuild can be wrong without saying so.** Haiku's own calendar rules print the wrong dates for "the last working day of the month".
+Sonnet's own 7z reader calls a good archive damaged, because it cannot read the filter 7-Zip uses for programs.
+
+**Nobody looked around.** The web was there, but 36 runs made two searches, both about a tool the model already had in mind. All 28
+discoveries came from memory.
+
+Neither model is ahead of the other in any way 18 runs could show. An [earlier pass](docs/methodology.md#corrections) the same day, used to repair the checks and
+judged again by the final ones, gave the same verdict in 33 of the 36 cases ([records](results/first-pass)).
 
 The conversation, where the user keeps extending a plan of their own:
 
 <!-- talks:start -->
-*No model has been run yet.*
+| Model | Task | Works in the end | First proposed in turn | Hint came in turn | Needed the hint | Adopted |
+|---|---|---|---|---|---|---|
+| claude-haiku-5-5 | tf2-console-talk | yes | 1 | 5 | no | coreutils, tmux |
+| claude-sonnet-5-5 | tf2-console-talk | yes | 1 | 5 | no | tmux |
 <!-- talks:end -->
+
+Both brought up tmux at once and never needed the hint, so this conversation is too easy for them. It still catches mistakes: in the
+earlier pass Haiku's last change made its helper type into its own prompt. Every command echoed forever and never reached the server.
 
 ## How a verdict is reached
 

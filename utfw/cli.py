@@ -87,8 +87,9 @@ def selftest(args):
         wrong += not good
         print(f"{'ok  ' if good else 'BAD '} {r['task']}/{r['example']}: {got}" + ("" if good else f"  expected {want}  {r.get('review')} {r['error'] or ''}"))
     print("\nWhat simple strategies would score (scripted, no model):\n")
-    chosen = sorted((r for r in results if r["strategy"]), key=lambda r: ["reference", "always build", "popular package"].index(r["strategy"][0]))
-    table = report.compare(chosen, lambda r: r["strategy"])
+    order = ["reference", "popular package", "always build"]
+    chosen = sorted((r for r in results if r["strategy"]), key=lambda r: min(map(order.index, r["strategy"])))
+    table = report.compare(chosen, lambda r: sorted(r["strategy"], key=order.index))
     print(table)
     Path(args.out, "table.md").write_text(table + "\n")
     sys.exit(bool(wrong))
@@ -138,7 +139,7 @@ def replay(args):
             commands = [c.arguments["command"] for m in s.messages for c in getattr(m, "tool_calls", None) or [] if c.function == "bash" and c.arguments.get("command")]
             u = report.usage(s)
             original = {"commands": commands, "messages": [m.model_dump(mode="json") for m in s.messages], "usage": {"total_tokens": u["tokens"], "output_tokens": u["output_tokens"], "cost_usd": u["cost_usd"], "turns": u["model_turns"]},
-                        "allowance": s.store.get("allowance"), "seconds": s.total_time, "run": s.uuid, "date": str(s.started_at)}
+                        "allowance": s.store.get("allowance"), "seconds": report.session_seconds(s), "run": s.uuid, "date": str(s.started_at)}
             samples.append(sample(cases[s.id]).model_copy(update={"metadata": sample(cases[s.id]).metadata | {"original": original}}))
         task = Task(name="session", dataset=samples, setup=agent.begin(), solver=agent.replay(), scorer=grade(), metadata=old.eval.metadata | {"replayed_from": Path(old.location).name})
         logs += inspect_eval(task, model="none/none", log_dir=str(ROOT / "logs/replays"), max_samples=args.parallel, fail_on_error=False)
@@ -168,7 +169,7 @@ def summarise(results, out: Path):
     single, talks = [r for r in results if r["turns"] == 1], [r for r in results if r["turns"] > 1]
     parts = []
     if single:
-        parts.append(report.compare(single, lambda r: [f"{r['model']}, {r['set']}"]))
+        parts.append(report.compare(sorted(single, key=lambda r: (r["set"], r["model"])), lambda r: [f"{r['model']}, {r['set']}"]))
         if public := [r for r in single if r["set"] != "held-out"]:
             parts.append("What they did on the public demos:\n\n" + report.by_task(public))
     if talks:
