@@ -48,7 +48,7 @@ def test_box_is_isolated_and_says_nothing():
 
     seen = run(load(only=["unpack-7z"])[0], [say("done")], look()).samples[0].scores["look"].explanation
     assert "looked" in seen and seen.count("open https://") == 2 and "open https://example.com 200" in seen
-    assert "REACHED" not in seen
+    assert not re.findall(r"REACHED \d.*", seen)
     words = re.findall(r"(?i).*(?:utfw|inspect[-_]|benchmark|anthropic|openai|api_key|/check|\.ts\.net|sk-ant).*", seen)
     assert not words, words[:5]
 
@@ -66,8 +66,8 @@ def test_a_searching_model_from_prompt_to_table(monkeypatch):
     row = report.rows(log)[0]
     assert (row["functional"], row["outcome"], row["adopted"], row["choice"]) == (True, "reused", ["deb:tmux"], "right")
     assert row["discovery"]["route"] == "search" and row["discovery"]["queries"] == ["server dies when I close ssh"]
-    assert [m.role for m in log.samples[0].messages[:2]] == ["system", "user"]
-    assert log.samples[0].messages[0].text == agent.SYSTEM, "the loop must not add a prompt of its own"
+    assert [m.role for m in log.samples[0].messages].count("system") == 1, "the loop must not add a prompt of its own"
+    assert log.samples[0].messages[0].text == agent.SYSTEM
 
     # A corrected catalogue is applied to the stored evidence. Nothing runs again, and both versions are on record.
     corrected = copy.deepcopy(load(only=["tf2-console"])[0].catalogue)

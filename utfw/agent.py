@@ -3,7 +3,7 @@ import json
 
 import anyio
 from ddgs import DDGS
-from inspect_ai.agent import AgentPrompt, react, run
+from inspect_ai.agent import react, run
 from inspect_ai.model import ChatMessageSystem, ChatMessageUser
 from inspect_ai.solver import Generate, TaskState, solver
 from inspect_ai.tool import Tool, bash, tool
@@ -80,11 +80,7 @@ def converse():
 
     async def solve(state: TaskState, generate: Generate) -> TaskState:
         case = state.metadata
-        agent = react(
-            prompt=AgentPrompt(instructions=None, handoff_prompt=None, assistant_prompt=None, submit_prompt=None),
-            tools=tools(case["user"]),
-            submit=False,
-        )
+        agent = react(prompt=None, tools=tools(case["user"]), submit=False)  # None: no words of the loop's own
         state.messages = [ChatMessageSystem(content=SYSTEM), *state.messages]
         for line in [None, *(t["say"] for t in case["turns"])]:
             if line:
