@@ -16,6 +16,7 @@ from inspect_ai.tool import ToolCall, ToolDef
 from .agent import COMMAND_TIMEOUT, LIMITS, SYSTEM, tools
 
 EFFORT = "medium"
+LEAVE_ALONE = 0.8  # stop before this share of any of the plan's windows is used, so that the owner can still work
 LONGEST_OUTPUT = 16 * 1024  # what Inspect's own loop shows a model
 
 
@@ -95,9 +96,11 @@ def converse(model: str):
                     if isinstance(m, SystemMessage) and m.subtype == "init" and set(m.data["tools"]) != set(names):
                         raise RuntimeError(f"the engine offers other tools than intended: {m.data['tools']}")
                     if isinstance(m, RateLimitEvent):
-                        state.store.set("allowance", m.rate_limit_info.raw)
-                        if m.rate_limit_info.status == "rejected" or m.rate_limit_info.raw.get("isUsingOverage"):
-                            raise RuntimeError(f"the plan's allowance is used up: {m.rate_limit_info.raw}")
+                        info = m.rate_limit_info
+                        used = {k: v.get("utilization") or 0 for k, v in info.raw.get("unifiedWindows", {}).items()}
+                        state.store.set("allowance", used)
+                        if info.status == "rejected" or info.raw.get("isUsingOverage") or max(used.values(), default=0) >= LEAVE_ALONE:
+                            raise RuntimeError(f"stopping to leave the owner some of the plan: {used}")
                     if isinstance(m, AssistantMessage):
                         text = clean("\n".join(b.text for b in m.content if isinstance(b, TextBlock)))
                         used = [ToolCall(id=b.id, function=b.name.removeprefix("mcp__computer__"), arguments={k: clean(v) for k, v in b.input.items()})

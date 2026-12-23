@@ -126,7 +126,7 @@ def lock(args):
     print(Path(args.out).read_text())
 
 
-TABLES = {"demo": "results/demo/table.md", "strategies": "results/strategies/table.md", "models": "results/pilot/table.md"}
+TABLES = {"demo": "results/demo/table.md", "strategies": "results/strategies/table.md", "models": "results/pilot/table.md", "talks": "results/pilot-talk/table.md"}
 
 
 def readme(args=None) -> str:
@@ -143,11 +143,15 @@ def readme(args=None) -> str:
 
 
 def summarise(results, out: Path):
-    """Loops, sets and conversations are never mixed in one line."""
+    """Sets and conversations are never mixed in one line. Neither are the two loops, which is why each gets its own --out."""
+    if len({r["loop"] for r in results}) > 1:
+        sys.exit("These logs come from different loops. Report them separately.")
     single, talks = [r for r in results if r["turns"] == 1], [r for r in results if r["turns"] > 1]
     parts = []
     if single:
-        parts.append(report.compare(single, lambda r: [f"{r['model']} ({r['loop'].split(',')[0]}, {r['set']})"]))
+        parts.append(report.compare(single, lambda r: [f"{r['model']}, {r['set']}"]))
+        if public := [r for r in single if r["set"] != "held-out"]:
+            parts.append("What they did on the public demos:\n\n" + report.by_task(public))
     if talks:
         parts.append(report.conversations(talks))
     text = "\n\n".join(parts) + "\n"

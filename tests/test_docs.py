@@ -28,6 +28,6 @@ def test_nothing_held_out_is_in_the_repository():
     for file in (ROOT / "results").rglob("results.json"):
         if "selftest" not in file.parts:
             assert {r["set"] for r in json.loads(file.read_text())["runs"]} == {"public-demo"}, file
-    held = [c.id for c in load() if c.set == "held-out"]
-    tracked = subprocess.run(["git", "-C", str(ROOT), "grep", "-l", "-E", "|".join(held) or "no held-out tasks here"], capture_output=True, text=True).stdout
-    assert not tracked, tracked
+    if held := [c.id for c in load() if c.set == "held-out"]:  # only where the private folder is configured
+        named = subprocess.run(["git", "-C", str(ROOT), "grep", "-l", "-E", "|".join(held)], capture_output=True, text=True).stdout
+        assert not named, named

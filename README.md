@@ -124,6 +124,12 @@ What two simple strategies would get on the public tasks (**scripted, no model**
 *No model has been run yet.*
 <!-- models:end -->
 
+The conversation, where the user keeps extending a plan of their own:
+
+<!-- talks:start -->
+*No model has been run yet.*
+<!-- talks:end -->
+
 ## How a verdict is reached
 
 1. **Does it work?** Behavioural checks on fixtures the model has not seen.

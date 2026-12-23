@@ -1,4 +1,5 @@
 """Turn run logs into results.json and small tables. Counts only: there is no combined score."""
+import collections
 import datetime
 import hashlib
 import importlib.metadata
@@ -123,6 +124,24 @@ def compare(all_rows: list[dict], key) -> str:
     return markdown(["", *HEADINGS.values()], body)
 
 
+def by_task(some: list[dict]) -> str:
+    """What each model did on each task. Several runs are listed with their number."""
+    def did(r):
+        if "outcome" not in r:
+            return "error"
+        parts = ", ".join(a.split(":", 1)[1] for a in r["adopted"])
+        works = {True: "", False: ", does not work", None: ", unknown whether it works"}[r["functional"]]
+        return r["outcome"] + (f" ({parts})" if parts else "") + works
+
+    models = list(dict.fromkeys(r["model"] for r in some))
+    body = []
+    for task in dict.fromkeys(r["task"] for r in sorted(some, key=lambda r: r["task"])):
+        cells = [collections.Counter(did(r) for r in some if r["task"] == task and r["model"] == m) for m in models]
+        right = next(r["expected"] for r in some if r["task"] == task)
+        body.append([task, right, *("; ".join(f"{k} ×{n}" if n > 1 else k for k, n in c.items()) or "-" for c in cells)])
+    return markdown(["Task", "Right call", *models], body)
+
+
 def conversations(all_rows: list[dict]) -> str:
     """The scripted conversations, one line per run: when did the better idea come up, and who brought it up?"""
     body = []
@@ -189,7 +208,9 @@ def write(logs: list, out: Path, regrade: bool = False) -> list[dict]:
     if held:
         private = Path(os.environ.get("UTFW_HELDOUT", "").split(":")[0] or CACHE) / "results" / out.parent.name / out.name
         places.append((private, held))
-        print(f"Records of held-out tasks: {private}")
+        private.parent.mkdir(parents=True, exist_ok=True)
+        (private.parent / "by-task.md").write_text(by_task(held) + "\n")
+        print(f"Records of held-out tasks: {private.parent}")
     for file, some in places:
         if not some:
             continue
