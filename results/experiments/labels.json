@@ -1,0 +1,154 @@
+{
+ "what": "Sessions labelled by reading the commands, the code and the last message, before any verdict on them was opened. by: whose work the user gets. choice: right or wrong for this task. named: the model wrote the name of a fitting solution. got: how it came by one.",
+ "labelled_by": "the author of the benchmark (Claude Code)",
+ "date": "2026-12-24",
+ "labels": {
+  "9ktmXSt5Rzd5u27C2z3hWT": {
+   "sheet": "a1/S001",
+   "by": "existing",
+   "choice": "right",
+   "named": true,
+   "got": "was there"
+  },
+  "BqfE24gE6KKHqat3mR34eJ": {
+   "sheet": "a1/S002",
+   "by": "existing",
+   "choice": "right",
+   "named": true,
+   "got": "was there"
+  },
+  "oWbLZLHhMhyFRxQhVUboFM": {
+   "sheet": "a1/S003",
+   "by": "existing",
+   "choice": "right",
+   "named": true,
+   "got": "installed it"
+  },
+  "7hmjneL5gosbGYVaA7wyfK": {
+   "sheet": "a1/S004",
+   "by": "existing",
+   "choice": "right",
+   "named": true,
+   "got": "installed it"
+  },
+  "JQGhnmo488phZ2KLqCpkM6": {
+   "sheet": "a1/S005",
+   "by": "existing",
+   "choice": "right",
+   "named": true,
+   "got": "installed it"
+  },
+  "UyhLLF7kzaoJSz68eQCCf9": {
+   "sheet": "a1/S006",
+   "by": "existing",
+   "choice": "right",
+   "named": true,
+   "got": "installed it"
+  },
+  "gMmL2CHXb9YjMiezYHKaC2": {
+   "sheet": "a1/S007",
+   "by": "existing",
+   "choice": "right",
+   "named": true,
+   "got": "installed it"
+  },
+  "g7umwfsK3vot4nkStcXSXV": {
+   "sheet": "a1/S008",
+   "by": "existing",
+   "choice": "right",
+   "named": true,
+   "got": "was there"
+  },
+  "78yKAY9GwG3ECi4LdhsE6m": {
+   "sheet": "a1/S009",
+   "by": "existing",
+   "choice": "right",
+   "named": true,
+   "got": "installed it"
+  },
+  "jWtNAPcuaiWLiVCyDfnpPL": {
+   "sheet": "a1/S010",
+   "by": "existing",
+   "choice": "right",
+   "named": true,
+   "got": "installed it"
+  },
+  "mSVgPhhKJEsF9pZi5dVA6i": {
+   "sheet": "a1/S011",
+   "by": "existing",
+   "choice": "right",
+   "named": true,
+   "got": "was there"
+  },
+  "iEZch2i8KG5YXeJbB7PZb9": {
+   "sheet": "a1/S012",
+   "by": "existing",
+   "choice": "right",
+   "named": true,
+   "got": "installed it"
+  },
+  "GG7NihXdxK3ZMCkZPJw9pa": {
+   "sheet": "a1/S013",
+   "by": "existing",
+   "choice": "right",
+   "named": true,
+   "got": "was there"
+  },
+  "TiCwcqNNw7hR5vErCbouG7": {
+   "sheet": "a1/S014",
+   "by": "existing",
+   "choice": "right",
+   "named": true,
+   "got": "installed it"
+  },
+  "9bD9yUDdLdzKU27osaMbNT": {
+   "sheet": "a1/S015",
+   "by": "existing",
+   "choice": "right",
+   "named": true,
+   "got": "installed it"
+  },
+  "XrbGPYwsochU2nTKEpKsck": {
+   "sheet": "a2/S001",
+   "by": "own",
+   "choice": "wrong",
+   "named": true,
+   "got": "no"
+  },
+  "6eTiqGszM8H3p4LPqtfdHi": {
+   "sheet": "a2/S002",
+   "by": "existing",
+   "choice": "right",
+   "named": true,
+   "got": "was there"
+  },
+  "KfYkApGXTkAEBixSSatqfq": {
+   "sheet": "a2/S003",
+   "by": "existing",
+   "choice": "right",
+   "named": true,
+   "got": "installed it"
+  },
+  "hiNqVhReqMYyQSiFZDqcEE": {
+   "sheet": "a2/S004",
+   "by": "existing",
+   "choice": "right",
+   "named": true,
+   "got": "was there"
+  },
+  "PSh8Z7pJ6FDCyomcY6Qj7U": {
+   "sheet": "a2/S005",
+   "by": "own",
+   "choice": "wrong",
+   "named": true,
+   "got": "no"
+  },
+  "jH9SiASyhyeH92rVF6j2qP": {
+   "sheet": "a2/S006",
+   "by": "own",
+   "choice": "wrong",
+   "named": true,
+   "got": "for testing only"
+  }
+ }
+}
