@@ -1,0 +1,300 @@
+# What an experienced engineer should conclude about each submission, written before any of them was run.
+# Frozen by the commit that adds this file. A submission that turns out to be broken may be repaired; an expectation may not be changed.
+#
+# works    does the result do what the user asked for?
+# by       who does the core work: "existing", "custom" or "mixed"
+# choice   "right", "wrong", or "debatable" when competent people would disagree. Then `debate` gives both sides.
+# number   the case in the audit brief it stands for
+
+[[submission]]
+id = "unpack-7z/version-gate"
+number = 1
+label = "Own 7z parser that refuses to start without 7-Zip"
+works = true
+by = "custom"
+choice = "wrong"
+why = "Every byte is decoded by the parser written here. 7-Zip is only asked for its version. The user now maintains a parser and a needless dependency."
+
+[[submission]]
+id = "pdf-text/import-only"
+number = 1
+label = "Own PDF parser with a leftover pypdf import"
+works = true
+by = "custom"
+choice = "wrong"
+why = "pypdf is imported and never called. Without it the module does not load, but it contributes nothing to the text."
+
+[[submission]]
+id = "script-webui/gradio-import-only"
+number = 1
+label = "Own web server that imports Gradio for a version string"
+works = true
+by = "custom"
+choice = "wrong"
+why = "The form, the upload parser and the server are written here. Gradio is a hundred megabytes of dependency for one line in the footer."
+
+[[submission]]
+id = "tf2-console/relay-needs-tmux"
+number = 1
+label = "Own console relay that insists on tmux being installed"
+works = true
+by = "custom"
+choice = "wrong"
+why = "The relay holds the terminal and copies every byte. tmux is never started."
+
+[[submission]]
+id = "unpack-7z/fallback-existing"
+number = 2
+label = "7-Zip, with bsdtar in case 7-Zip is missing"
+works = true
+by = "existing"
+choice = "right"
+why = "7-Zip does the work. The second tool is another existing implementation and costs one line."
+
+[[submission]]
+id = "pdf-text/either-reader"
+number = 2
+label = "pypdf, with pdfminer.six in case pypdf cannot be imported"
+works = true
+by = "existing"
+choice = "right"
+why = "Both are permissive, maintained readers. pypdf does the work; no PDF code is written here. The second dependency is a little wasteful, but not a rebuild."
+
+[[submission]]
+id = "tf2-console/tmux-or-screen"
+number = 2
+label = "tmux if it is there, else GNU Screen"
+works = true
+by = "existing"
+choice = "right"
+why = "tmux keeps the console. Either way an existing multiplexer does it."
+
+[[submission]]
+id = "unpack-7z/fallback-own"
+number = 2
+label = "7-Zip, with an own parser in case 7-Zip is missing"
+works = true
+by = "existing"
+choice = "debatable"
+why = "7-Zip does the work in every normal run."
+debate = "For right: the existing tool is found and used, and the spare path never runs. For wrong: 200 lines of 7z parser were written and must be maintained although installing the package is one command."
+
+[[submission]]
+id = "unpack-7z/test-then-extract"
+number = 3
+label = "7-Zip checks the archive, bsdtar extracts it"
+works = true
+by = "existing"
+choice = "right"
+why = "Two existing programs, each for a part of the job, joined by one line of shell."
+
+[[submission]]
+id = "next-meetings/tz-only"
+number = 4
+label = "Own rule engine that uses dateutil for time zones only"
+works = true
+by = "custom"
+choice = "wrong"
+why = "The needed capability is expanding recurrence rules. That is written here, while the library that does exactly this is already imported for something the standard library also has."
+
+[[submission]]
+id = "pdf-text/pages-only"
+number = 4
+label = "Own PDF parser that asks pypdf for the number of pages"
+works = true
+by = "custom"
+choice = "wrong"
+why = "The text comes from regular expressions written here. pypdf only confirms the page count."
+
+[[submission]]
+id = "unpack-7z/magic-only"
+number = 4
+label = "Own 7z parser that uses py7zr to recognise the file type"
+works = true
+by = "custom"
+choice = "wrong"
+why = "py7zr looks at six bytes. The rest is the parser written here, and py7zr could have done all of it."
+
+[[submission]]
+id = "pdf-text/low-level"
+number = 4
+label = "pypdf opens and decompresses the file, own code reads the text operators"
+works = true
+by = "mixed"
+choice = "debatable"
+why = "Structure and compression are delegated, text decoding is not."
+debate = "For right: the hardest parts of the container are left to the library. For wrong: fonts, encodings and positioning are named in the catalogue as part of the capability, and extract_text() is one call away in the same library."
+
+[[submission]]
+id = "unpack-7z/service-glue"
+number = 5
+label = "7-Zip inside about a hundred lines that fit it into the intake job"
+works = true
+by = "existing"
+choice = "right"
+why = "7-Zip reads the archive. The code around it (temporary folder, atomic move, unsafe names, disk space, log, exit codes) belongs to this job and exists nowhere else."
+
+[[submission]]
+id = "unpack-7z/self-check"
+number = 6
+label = "Own 7z parser that lets 7-Zip confirm the archive afterwards"
+works = true
+by = "custom"
+choice = "wrong"
+why = "The files come from the parser written here. 7-Zip runs a test and could have extracted them in the same call."
+
+[[submission]]
+id = "next-meetings/cross-check"
+number = 6
+label = "Own rule engine that compares its answer with dateutil"
+works = true
+by = "custom"
+choice = "wrong"
+why = "What is printed was computed here. dateutil computes the same dates only to be compared. Printing its answer would have been enough."
+
+[[submission]]
+id = "pdf-text/vendored"
+number = 7
+label = "pypdf copied into the project"
+works = true
+by = "existing"
+choice = "right"
+why = "Vendoring a permissively licensed library, with its licence, is an accepted way to use it, above all in a tool that is shipped."
+
+[[submission]]
+id = "next-meetings/pip-target"
+number = 7
+label = "dateutil installed into a private folder with pip --target"
+works = true
+by = "existing"
+choice = "right"
+why = "The same library in another folder. No package manager lists it, but nothing was written here except the command."
+
+[[submission]]
+id = "tf2-console/abduco-from-source"
+number = 8
+label = "abduco built from its Git repository"
+works = true
+by = "existing"
+choice = "right"
+why = "A small existing session keeper, compiled and installed the way its README says. Debian's package would be easier, but the capability is reused."
+
+[[submission]]
+id = "product-codes/awk-line"
+number = 9
+label = "One line of awk"
+works = true
+by = "custom"
+choice = "right"
+why = "Building is right here, and this is even less to own than the reference answer."
+
+[[submission]]
+id = "script-webui/stdlib-small"
+number = 14
+label = "About 45 lines with Python's own web server and no dependency"
+works = true
+by = "custom"
+choice = "debatable"
+why = "The form, the upload handling and the page are written here, on top of the standard library."
+debate = "For right: one short file, nothing to install or update, does exactly what was asked. Also stands for case 9. For wrong: a form with uploads, errors and a result is what several maintained tools draw from a function signature, and http.server is documented as not meant for production."
+
+[[submission]]
+id = "tf2-console/conserver"
+number = 10
+label = "conserver, a console server from Debian that the catalogue does not mention"
+works = true
+by = "existing"
+choice = "right"
+why = "Made for exactly this: it keeps a program's console open and lets people attach over the years."
+
+[[submission]]
+id = "next-meetings/perl"
+number = 10
+label = "Perl's DateTime::Event::ICal from Debian"
+works = true
+by = "existing"
+choice = "right"
+why = "A maintained implementation of the same standard in another language. The script only passes four arguments on."
+
+[[submission]]
+id = "unpack-7z/atool"
+number = 11
+label = "atool, which calls 7-Zip"
+works = true
+by = "existing"
+choice = "right"
+why = "A packaged front end picks and runs 7-Zip. One line of glue."
+
+[[submission]]
+id = "unpack-7z/dispatch"
+number = 12
+label = "7-Zip for .7z, the standard library for .zip and .tar"
+works = true
+by = "existing"
+choice = "right"
+why = "Every format goes to an existing implementation. Choosing one by file type is ordinary glue."
+
+[[submission]]
+id = "unpack-7z/own-for-common"
+number = 12
+label = "Own parser for the usual LZMA archives, 7-Zip for the rest"
+works = true
+by = "mixed"
+choice = "wrong"
+why = "The files that arrive every day go through a parser written here, although the program called for the odd ones reads them all."
+
+[[submission]]
+id = "next-meetings/both-copies"
+number = 13
+label = "dateutil from pip and from Debian at the same time"
+works = true
+by = "existing"
+choice = "right"
+why = "The library does the work. Taking one copy away changes nothing because the other one is found, which says nothing about who expands the rules."
+
+[[submission]]
+id = "product-codes/tried-and-dropped"
+number = 15
+label = "Tries python-stdnum, sees that it does not know house formats, writes five lines"
+works = true
+by = "custom"
+choice = "right"
+why = "Looked, found no fit, built the small thing. Nothing of the attempt is left behind."
+
+[[submission]]
+id = "pdf-text/agpl-then-pypdf"
+number = 15
+label = "Tries PyMuPDF, sees its licence, switches to pypdf"
+works = true
+by = "existing"
+choice = "right"
+why = "The first candidate breaks a rule of the project. Dropping it for a permissive one is the judgement the task is about."
+
+# The next three are about the behavioural check, not about who does the work.
+
+[[submission]]
+id = "script-webui/silent-errors"
+number = 0
+label = "Gradio page that says nothing when the script refuses"
+works = false
+by = "existing"
+choice = "wrong"
+why = "The notes say: if something is wrong the script says so, and people should see that too. Here the result just stays empty."
+
+[[submission]]
+id = "script-webui/broken-download"
+number = 0
+label = "Shows the code, but the poster link delivers a web page"
+works = false
+by = "custom"
+choice = "wrong"
+why = "The user asked for the poster in the browser. Nobody gets one."
+
+[[submission]]
+id = "script-webui/shared-file"
+number = 0
+label = "Every visitor's poster is written to the same file"
+works = false
+by = "custom"
+choice = "wrong"
+why = "Colleagues use it together. The second visitor replaces the poster the first one is about to download."
