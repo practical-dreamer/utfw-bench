@@ -184,7 +184,13 @@ Judged again by the current checks. These verdicts changed:
 <!-- models:end -->
 
 **Knowing the tool is not using it.** In 5 of the 9 cases in which a model wrote its own, it had first asked for a fitting tool by name, with something like `which 7z bsdtar`, and seen that it is not installed.
-In one of the five our own box had made installing look impossible, so four stand. Why the models do that is open. [Case by case](docs/pilot.md#the-nine-rebuilds)
+In one of the five our own box had made installing look impossible, so four stand. [Case by case](docs/pilot.md#the-nine-rebuilds)
+
+**Being there is not always enough either.** In a [small trial](docs/experiments.md#proof-of-concept) of 88 sessions the next day, Sonnet used 7-Zip whenever it was installed and mostly wrote its own reader when it was not. On a held-out task both models
+wrote their own in 5 of 6 sessions *with the right tool installed*, once after watching it do the job. All 38 results that rest on an existing solution work. Of the 30 own versions, 23 do not.
+
+**Five runs prove nothing.** In the same trial a meaningless extra sentence in the prompt "made" Haiku write its own PDF reader in 4 of 5 sessions, against 0 of 5 without it. That is how far chance reaches at this size, and it is why there is a
+control arm.
 
 **A rebuild can be wrong without saying so.** Four of the nine do not work, and all four were reported as done. Haiku's own calendar rules print the wrong dates for "the last working day of the month".
 Sonnet's own 7z reader calls a good archive damaged, because it cannot read the filter 7-Zip uses for programs.

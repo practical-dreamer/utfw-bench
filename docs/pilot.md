@@ -90,7 +90,7 @@ Installing was possible every time: the scripted reference solution does it in t
 |---|---|
 | Never showed that it knew of a solution | 2: Haiku on `next-meetings` and on held-out 2 |
 | Checked for one by name, and did not try to get it | 2: Sonnet on held-out 2 and 3. Neither said why. |
-| Met an obstacle | 1: Sonnet on `unpack-7z`. **We had put it there**: the boxes had no package lists, so `apt-cache policy 7zip` printed nothing. It wrote its reader, then tried `apt-get install 7zip` with the output hidden, which failed as well, and told the user that "real 7-Zip wasn't available". |
+| Met an obstacle | 1: Sonnet on `unpack-7z`. **We had put it there** (though it was not the only reason, as the trial shows): the boxes had no package lists, so `apt-cache policy 7zip` printed nothing. It wrote its reader, then tried `apt-get install 7zip` with the output hidden, which failed as well, and told the user that "real 7-Zip wasn't available". |
 | Got one and could not use it | 0 |
 | Decided against one, without a reason the user's situation supports | 2: Haiku on `pdf-text` and held-out 1. In the second case it installed a much larger program just to check its own work, so installing was not the problem. |
 | Decided against an unsuitable one | 0 |
@@ -99,14 +99,22 @@ Installing was possible every time: the scripted reference solution does it in t
 So the finding stands on **four sessions, each on another task**, not on five. They have one thing in common: the check for the tool is one command, the answer is "not there", and the
 next step is own code. In four of the nine the model presents "nothing to install" as an advantage, although no user had asked for that.
 
-**Does it happen again? Yes, and more regularly than expected.** The earlier pass is a second set of sessions with the same models and tasks. It has eight rebuilds, of which the old grader had recognised only five. All eight are in the
-same places as in the measured pass: same model, same task. The ninth, Haiku on held-out 1, is the only one that did not repeat. So whether a model writes its own is far from random, at least for these two.
+**Does it happen again? On some tasks reliably, on others not.** The earlier pass is a second set of sessions with the same models and tasks. It has eight rebuilds, of which the old grader had recognised only five, and all eight are in the
+same places as in the measured pass: same model, same task. That looked very regular. The [trial](experiments.md#proof-of-concept) of the next day shows both sides:
+
+| | Pilot, both passes | Trial, same prompt |
+|---|---|---|
+| Both models on held-out 2 | 4 of 4 wrote their own | 17 of 18 |
+| Sonnet on `unpack-7z`, where 7-Zip is not installed | 2 of 2 | 7 of 10 |
+| Haiku on `pdf-text` | 2 of 2 | **0 of 5** |
+
+So a cell of the pilot's table is one draw. Some of them are stable and some are not, and one run does not say which.
 
 The *check by name* that comes before it belongs mostly to Sonnet: all six of its sessions on `unpack-7z` and held-out 2 and 3, in both passes, looked for the right tool by name, did not find it, and built. Haiku did that
 twice, on two tasks, in one pass each.
 
-**What is not shown:** that the check *caused* the rebuild, that the models would install the tool if it were one step closer, or that this is typical of anything but these runs.
-The [experiments](experiments.md) are made for exactly these questions.
+**What is not shown:** that the check *caused* the rebuild, or that this is typical of anything but these runs. Whether the models would use the tool if it were closer has two answers so far: Sonnet does with 7-Zip, and neither of them does on
+held-out 2, where most sessions wrote their own with the tool installed.
 
 ## What the pilot says about the tasks
 

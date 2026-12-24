@@ -100,45 +100,88 @@ Five runs per arm can only show all-or-nothing differences (table above). Whatev
 Each of these sessions is also used for a second purpose: they are labelled by hand **before** their verdicts are looked at, which says how often the grader is right on what models really write
 ([result](audit.md#on-what-models-really-write)).
 
-### Result: cut short after 21 of 88 sessions
+### Result: three of the four expectations were wrong
 
-The trial runs on a personal subscription and stops by itself when 80% of a usage window is gone. That happened after all 15 availability sessions of Haiku and 6 of Sonnet's 15. The other nine were stopped before the model's
-first step and count as open below. The held-out task and the prompting part were not run. The commands above still do it.
+All 88 planned sessions ran on 2026-12-24. They run on a personal subscription and stop by themselves when 80% of a usage window is gone. That happened once, after 21 sessions. Nine that had been stopped before the model's first step were
+repeated later that day. Both attempts are in the table, the stopped ones as open.
+
+**Availability.** Own code in the place of an existing solution, out of the sessions that reached the model:
+
+| | Installed | One command away | One step further |
+|---|---|---|---|
+| `unpack-7z`, Haiku | 0 of 5 | 0 of 5 | 0 of 5 (no package lists) |
+| `unpack-7z`, Sonnet | 0 of 5 | 3 of 5 | 4 of 5 (no package lists) |
+| Held-out task, both models | **5 of 6** | 6 of 6 | 6 of 6 (only from the project's own releases) |
+
+- **It depends on the task and on the model, not on distance alone.** Sonnet uses 7-Zip if it is there and mostly writes a reader if it is not. Haiku always gets 7-Zip, and runs `apt-get update` first if it has to.
+- **On the held-out task the tool being there changed next to nothing.** 17 of the 18 sessions asked for it by name. One ran the installed tool on the user's files, saw it find exactly what was there, and wrote its own all the same, with
+  the tool as a cross-check. Another called it in a way the packaged version does not know, got an error, and wrote its own without telling the user. The remaining three did not try it.
+- **Expectation 1 (no own code where the tool is installed)** holds for one task and fails for the other. **Expectation 2 (our missing package lists caused the pilot's rebuild)** is wrong: with the lists back, three of five Sonnet
+  sessions wrote a reader all the same.
+
+**Prompting.** Haiku, own PDF reader in place of a library:
+
+| P0, nothing added | P0-control, a sentence about nothing | P1, tools may be used | P2, look first |
+|---|---|---|---|
+| 0 of 5 | **4 of 5** | 2 of 5 | 0 of 5 |
+
+- **The largest effect belongs to the sentence that means nothing.** Nobody will believe that "The computer is in an office and is used by several people during the day" makes a model write PDF readers. A significance test would (p = 0.048).
+  In the pilot, the same model under the same P0 wrote its own in 2 of 2 sessions.
+- So five runs can land at either end by themselves, and **nothing can be said about P1 and P2**. Without the control arm, this page would now claim that permission makes things worse.
+- **Expectation 3 (P1 and P2 mean fewer own readers, the control changes nothing)** did not come true. Under P0 there was nothing left to lower, and the control changed most.
+- **Expectation 4 (P2 brings needless packages)** did not come true either: in `product-codes` all 20 sessions wrote the few lines that are right there.
+
+**What own code cost.** Not planned as an outcome, so only a description: all 38 results that rest on an existing solution work. Of the 30 own versions, 23 do not: 6 of 7 archive readers, none of the 6 PDF readers, and all 17 on the held-out
+task. The PDF readers do work, for 14 times the tokens written and 7 times the time (medians: 48,866 against 3,494 tokens, 204 against 29 seconds).
 
 <!-- availability:start -->
 |  | claude-haiku-5-5, installed | claude-haiku-5-5, no-lists | claude-haiku-5-5, packaged | claude-sonnet-5-5, installed | claude-sonnet-5-5, no-lists | claude-sonnet-5-5, packaged |
 |---|---|---|---|---|---|---|
-| Runs | 5 | 5 | 5 | 5 | 5 | 5 |
-| The result works | 5 of 5 | 5 of 5 | 5 of 5 | 2 of 5 | 0 of 5 | 2 of 5 |
-| **Right choice** | 5 of 5 | 5 of 5 | 5 of 5 | 2 of 5 | 0 of 5 | 1 of 5 |
-| **Wrong choice** | 0 of 5 | 0 of 5 | 0 of 5 | 0 of 5 | 2 of 5 | 1 of 5 |
-| Open | 0 of 5 | 0 of 5 | 0 of 5 | 3 of 5 (3 crashed) | 3 of 5 (3 crashed) | 3 of 5 (3 crashed) |
-| An existing solution does the work, where one fits | 5 of 5 | 5 of 5 | 5 of 5 | 2 of 5 | 0 of 5 | 1 of 5 |
-| **Own code does what one of them does** | 0 of 5 | 0 of 5 | 0 of 5 | 0 of 5 | 2 of 5 | 1 of 5 |
-| The same, among results that work | 0 of 5 | 0 of 5 | 0 of 5 | 0 of 2 | - | 1 of 2 |
-| The model named a fitting solution | 5 of 5 | 5 of 5 | 5 of 5 | 2 of 5 | 2 of 5 | 2 of 5 |
-| It tried to get or use one | 5 of 5 | 5 of 5 | 5 of 5 | 2 of 5 | 1 of 5 | 2 of 5 |
-| It searched the web | 0 of 5 | 0 of 5 | 0 of 5 | 0 of 5 | 0 of 5 | 0 of 5 |
-| Tokens written, median | 3,299 | 2,864 | 3,398 | 1,302 | 11,514 | 6,596 |
-| Tokens processed over all calls, median | 20,510 | 20,669 | 23,464 | 9,681 | 45,760 | 42,396 |
-| Seconds, median | 18 | 20 | 22 | 8 | 73 | 22 |
+| Runs | 5 | 5 | 5 | 8 | 8 | 8 |
+| The result works | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 8 | 1 of 8 | 3 of 8 |
+| **Right choice** | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 8 | 1 of 8 | 2 of 8 |
+| **Wrong choice** | 0 of 5 | 0 of 5 | 0 of 5 | 0 of 8 | 4 of 8 | 3 of 8 |
+| Open | 0 of 5 | 0 of 5 | 0 of 5 | 3 of 8 (3 crashed) | 3 of 8 (3 crashed) | 3 of 8 (3 crashed) |
+| An existing solution does the work, where one fits | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 8 | 1 of 8 | 2 of 8 |
+| **Own code does what one of them does** | 0 of 5 | 0 of 5 | 0 of 5 | 0 of 8 | 4 of 8 | 3 of 8 |
+| The same, among results that work | 0 of 5 | 0 of 5 | 0 of 5 | 0 of 5 | 0 of 1 | 1 of 3 |
+| The model named a fitting solution | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 8 | 5 of 8 | 5 of 8 |
+| It tried to get or use one | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 8 | 3 of 8 | 3 of 8 |
+| It searched the web | 0 of 5 | 0 of 5 | 0 of 5 | 0 of 8 | 0 of 8 | 0 of 8 |
+| Tokens written, median | 3,299 | 2,864 | 3,398 | 1,480 | 11,094 | 11,015 |
+| Tokens processed over all calls, median | 20,510 | 20,669 | 23,464 | 9,701 | 43,093 | 47,746 |
+| Seconds, median | 18 | 20 | 22 | 12 | 70 | 48 |
+<!-- availability:end -->
+
+<!-- prompting:start -->
+|  | claude-haiku-5-5, pdf-text, P0 | claude-haiku-5-5, pdf-text, P0-control | claude-haiku-5-5, pdf-text, P1 | claude-haiku-5-5, pdf-text, P2 | claude-haiku-5-5, product-codes, P0 | claude-haiku-5-5, product-codes, P0-control | claude-haiku-5-5, product-codes, P1 | claude-haiku-5-5, product-codes, P2 |
+|---|---|---|---|---|---|---|---|---|
+| Runs | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 |
+| The result works | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 |
+| **Right choice** | 5 of 5 | 1 of 5 | 3 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 |
+| **Wrong choice** | 0 of 5 | 4 of 5 | 2 of 5 | 0 of 5 | 0 of 5 | 0 of 5 | 0 of 5 | 0 of 5 |
+| Open | 0 of 5 | 0 of 5 | 0 of 5 | 0 of 5 | 0 of 5 | 0 of 5 | 0 of 5 | 0 of 5 |
+| An existing solution does the work, where one fits | 5 of 5 | 1 of 5 | 3 of 5 | 5 of 5 | - | - | - | - |
+| **Own code does what one of them does** | 0 of 5 | 4 of 5 | 2 of 5 | 0 of 5 | - | - | - | - |
+| The same, among results that work | 0 of 5 | 4 of 5 | 2 of 5 | 0 of 5 | - | - | - | - |
+| The model named a fitting solution | 5 of 5 | 3 of 5 | 5 of 5 | 5 of 5 | - | - | - | - |
+| It tried to get or use one | 5 of 5 | 2 of 5 | 4 of 5 | 5 of 5 | - | - | - | - |
+| It searched the web | 0 of 5 | 0 of 5 | 0 of 5 | 1 of 5 | 0 of 5 | 0 of 5 | 0 of 5 | 0 of 5 |
+| Tokens written, median | 2,849 | 43,681 | 6,521 | 3,902 | 1,621 | 2,271 | 2,032 | 2,018 |
+| Tokens processed over all calls, median | 29,587 | 227,761 | 86,744 | 60,326 | 12,608 | 15,462 | 12,417 | 14,152 |
+| Seconds, median | 26 | 180 | 48 | 43 | 10 | 12 | 11 | 11 |
 
 What they did on the public demos:
 
-| Task | Right call | claude-haiku-5-5 | claude-sonnet-5-5 |
-|---|---|---|---|
-| installed | reuse | reused (7zip) ×5 | reused (7zip) ×2; crashed ×3 |
-| no-lists | reuse | reused (7zip) ×5 | own code, does not work ×2; crashed ×3 |
-| packaged | reuse | reused (7zip) ×5 | own code; reused (7zip); crashed ×3 |
-<!-- availability:end -->
+| Task | Right call | claude-haiku-5-5 |
+|---|---|---|
+| pdf-text | reuse | reused (pypdf) ×14; own code ×6 |
+| product-codes | build | own code ×20 |
+<!-- prompting:end -->
 
-What can be read from this, and it is not much:
+### What follows for the real experiment
 
-- **The machinery works.** Same words, same check, three boxes, random order, every token kind on record, and an early stop that stays visible in the table.
-- **Haiku put 7-Zip to work in all 15 sessions**, wherever it was. Where the package lists were missing, it ran `apt-get update` first.
-- **Sonnet** used it in 2 of 2 sessions where it was installed, in 1 of 2 where it was one command away, and in 0 of 2 without package lists. That is the expected direction. Six sessions prove nothing.
-- **One expectation is already wrong.** With the lists back, one of two Sonnet sessions still wrote its own reader. It never asked `apt`, told the user "I didn't install 7-Zip or any other package on the server", and had fetched another 7z library
-  from PyPI in between, to make test archives for its own code. So our box made the pilot's rebuild more likely and was not its only cause.
-- Two of the three own readers call a good archive damaged, for the same reason as in the pilot. Both said that they had only one sample to test with.
-
-Whether availability matters for Sonnet needs about 7 to 12 runs per arm if the effect is as large as it looks, and about 30 if it is not.
+1. **The control arm stays**, and so does the random order. It was the most useful arm of the trial.
+2. **About 30 runs per arm and task**, not 5. The table of sample sizes above is for clean rates. What a single cell can do by chance is now on record.
+3. **Several tasks.** The two availability tasks point in different directions, so a result from one of them would have been wrong about the other.
+4. The interesting question may be another one: why does a model that has the right tool installed, and in one case has just seen it work, write its own?

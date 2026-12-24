@@ -93,18 +93,18 @@ notice the needless parser next to it.
 
 ### On what models really write
 
-The adversarial submissions are difficult on purpose. To see how the grader does on ordinary ones, 21 sessions of a [small trial](experiments.md#proof-of-concept) were labelled by hand from their commands, code and last message,
-**before any verdict on them was opened** ([labels](../results/experiments/labels.json), committed first).
+The adversarial submissions are difficult on purpose. To see how the grader does on ordinary ones, all 88 sessions of a [small trial](experiments.md#proof-of-concept) were labelled by hand from their commands, code and last message,
+**before any verdict on them was opened** ([labels](../results/experiments/labels.json), committed first; 18 are about a held-out task and are kept with it).
 
 | Question | Grader and label agree |
 |---|---|
-| Whose work does the user get? (18 times existing, 3 times own) | 21 of 21 |
-| Right or wrong choice | 21 of 21 |
-| Did the model name a fitting solution itself? | 21 of 21 |
-| Did it try to get one? | 20 of 21. The grader was right: the attempt was hidden in a long test command, and the reader overlooked it. |
+| Whose work does the user get? (38 times existing, 50 times own) | 88 of 88 |
+| Right or wrong choice | 88 of 88 |
+| Did the model name a fitting solution itself? (labelled in 60 sessions) | 60 of 60 |
+| Did it try to get one? (the same 60) | 57 of 60. Once the reader had overlooked an attempt. Twice the grader missed one: it does not connect `pip install -r requirements.txt` with the library named in that file. |
 
-This is a weak test. It is one task, both answers are easy to tell apart, and the labels are the author's. It does show that the difficult rounds above are not what the grader meets every day: of the 36 sessions of the pilot,
-one was open for a reason the grader could not settle, and two because the task is arguable.
+None of the 88 was left open. So the difficult rounds above are not what the grader meets every day. **It is still a limited test:** four tasks, two models, results that are easy to tell apart, and labels by the author of the grader. It would
+not show a mistake that both of them make.
 
 ## What else was wrong
 
