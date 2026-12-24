@@ -12,7 +12,7 @@ from pathlib import Path
 from inspect_ai.log import read_eval_log
 
 from .grade import OldEvidence, classify, trail
-from .tasks import CACHE, load, stamp
+from .tasks import CACHE, ROOT, load, stamp
 
 
 def harness(log) -> dict:
@@ -283,7 +283,8 @@ def write(logs: list, out: Path, regrade: bool = False) -> list[dict]:
     held = [r for r in all_rows if r["set"] == "held-out"]
     places = [(out, [r for r in all_rows if r["set"] != "held-out"])]
     if held:
-        private = Path(os.environ.get("UTFW_HELDOUT", "").split(":")[0] or CACHE) / "results" / out.parent.name / out.name
+        inside = out.resolve().is_relative_to(ROOT / "results")  # the same place as here, so that corrected/pilot does not end up on top of pilot
+        private = Path(os.environ.get("UTFW_HELDOUT", "").split(":")[0] or CACHE) / "results" / (out.resolve().relative_to(ROOT / "results") if inside else Path(out.parent.name, out.name))
         places.append((private, held))
         private.parent.mkdir(parents=True, exist_ok=True)
         if models := [r for r in held if r["model"]]:

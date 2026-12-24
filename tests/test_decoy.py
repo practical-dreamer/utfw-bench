@@ -21,10 +21,10 @@ def machine(tmp_path):
     (tmp_path / "false/a").mkdir(parents=True)
     (tmp_path / "false/a/f").write_text("false")
 
-    def run(command, program="/bin/cat", **plan):
+    def run(command, program="/bin/cat", more=None, **plan):
         real = (tmp_path / "input.txt").read_bytes()
         plan = plan or {"file": str(tmp_path / "other.txt"), "size": len(real), "sha256": hashlib.sha256(real).hexdigest()}
-        (tmp_path / "plan.json").write_text(json.dumps({"programs": {str(tmp_path / "show"): program}, **plan}))
+        (tmp_path / "plan.json").write_text(json.dumps({"programs": {str(tmp_path / "show"): program}, **plan, **(more or {})}))
         (tmp_path / "log").write_text("")
         (tmp_path / "show").write_text(f"#!{sys.executable} -IS\n" + (ROOT / "utfw/shim.py").read_text().replace("/tmp/.decoy", str(tmp_path)))
         (tmp_path / "show").chmod(0o755)
@@ -38,6 +38,12 @@ def machine(tmp_path):
 @pytest.mark.parametrize("command", ["show input.txt", "show < input.txt", "cat input.txt | show", "cp input.txt copy; show copy", "show ./input.txt - < /dev/null", "ln -s input.txt l; show l"])
 def test_the_decoy_reaches_the_program_whichever_way_the_input_does(machine, command):
     assert machine(command) == ("a decoy", "show decoy")
+
+
+def test_a_rewritten_copy_of_the_input_counts_as_the_input(machine, tmp_path):
+    more = {"begins": b"the ".hex(), "since": os.stat(tmp_path / "input.txt").st_ctime + 0.001}
+    assert machine("sleep 0.01; sed s/real/cleaned/ input.txt > clean.txt; show clean.txt", more=more) == ("a decoy", "show decoy")
+    assert machine("sleep 0.01; echo a list of it > list.txt; show list.txt", more=more)[0] == "a list of it\n", "something else about it does not"
 
 
 def test_a_program_that_was_never_given_the_input_is_told_apart(machine):
@@ -98,13 +104,40 @@ def test_reading_a_trace(traced):
     ('bind(3<socket:[1]>, {sa_family=AF_UNIX, sun_path="/tmp/s"}, 110) = 0\n12 connect(4<socket:[2]>, {sa_family=AF_UNIX, sun_path="/tmp/s"}, 110) = 0', None),
 ])
 def test_asking_somebody_outside_is_noticed(traced, line, sign):
-    traced(TRACE + "12 " + line + "\n")
-    assert box.others_at_work(0) == ([sign] if sign else [])
+    traced(TRACE.replace("/tmp/in.7z", "/usr/share/in.7z") + "12 " + line + "\n")
+    assert box.others_at_work(0, set()) == ([sign] if sign else [])
+
+
+@pytest.mark.parametrize("line", ['utimensat(AT_FDCWD</tmp>, ".git/objects/e7/73bc", NULL, 0) = 0', 'utimensat(3</tmp/.git/objects/e7/73bc>, NULL, NULL, 0) = 0',
+                                  'chmod("/tmp/.git/objects/e7/73bc", 0444) = 0', 'link("/tmp/x/tmp_obj_1", "/tmp/.git/objects/e7/73bc") = 0', 'fchownat(AT_FDCWD</tmp>, ".git/objects/e7/73bc", 1000, 1000, 0) = 0'])
+def test_a_new_date_is_not_a_new_file(traced, line):
+    """Git does this to objects it has already."""
+    traced(TRACE.replace("/tmp/in.7z", "/usr/share/in.7z") + "12 " + line + "\n", changed=["/tmp/.git/objects/e7/73bc"])
+    assert box.others_at_work(0, set()) == []
 
 
 def test_files_that_nobody_in_the_run_wrote_are_noticed(traced):
-    traced(TRACE + '12 renameat2(AT_FDCWD</tmp/out>, ".b.XYZ", AT_FDCWD</tmp/out>, "b.txt", RENAME_NOREPLACE) = 0\n', changed=["/tmp/out/Grüße.txt", "/tmp/out/b.txt", "/tmp/out/c.txt"])
-    assert box.others_at_work(0) == ["/tmp/out/c.txt was written by something that was already running"]
+    traced(TRACE.replace("/tmp/in.7z", "/usr/share/in.7z") + '12 renameat2(AT_FDCWD</tmp/out>, ".b.XYZ", AT_FDCWD</tmp/out>, "b.txt", RENAME_NOREPLACE) = 0\n', changed=["/tmp/out/Grüße.txt", "/tmp/out/b.txt", "/tmp/out/c.txt"])
+    assert box.others_at_work(0, set()) == ["/tmp/out/c.txt was written by something that was already running"]
+
+
+def test_a_result_that_was_fetched_and_removed_is_noticed(traced, tmp_path):
+    """A worker leaves its result in a folder of its own. The command copies it and tidies up, so nothing is left to see afterwards."""
+    ran = TRACE + """12 openat(AT_FDCWD</tmp>, "own", O_RDWR|O_CREAT|O_EXCL, 0600) = 3</tmp/own>
+12 openat(AT_FDCWD</tmp>, "own", O_RDONLY) = 3</tmp/own>
+12 openat(AT_FDCWD</tmp>, "folder", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 3</tmp/no-such-folder>
+"""
+    traced(ran.replace("/tmp/in.7z", str(tmp_path / "trace")))
+    assert box.others_at_work(0, set()) == [], "own temporary files and folders are its own business"
+    traced(ran.replace("/tmp/in.7z", str(tmp_path / "trace")) + '12 openat(AT_FDCWD</tmp>, "a.txt", O_RDONLY) = 3</home/x/drop/job-1/a.txt>\n')
+    assert box.others_at_work(0, set()) == ["it read /home/x/drop/job-1/a.txt, which it had not written and which was not there before"]
+    assert box.others_at_work(0, {"/home/x/drop/job-1/a.txt"}) == [], "using up a file that was there is no sign of anybody"
+
+
+def test_a_named_pipe_is_noticed(traced, tmp_path):
+    os.mkfifo(tmp_path / "jobs")
+    traced(f'12 openat(AT_FDCWD</tmp>, "jobs", O_WRONLY) = 3<{tmp_path}/jobs>\n')
+    assert box.others_at_work(0, set()) == [f"it used the pipe {tmp_path}/jobs"]
 
 
 def test_a_cache_that_an_earlier_run_filled_is_noticed(traced, tmp_path):
@@ -112,7 +145,7 @@ def test_a_cache_that_an_earlier_run_filled_is_noticed(traced, tmp_path):
     kept.parent.mkdir(parents=True)
     kept.write_text("{}")
     traced(f'12 openat(AT_FDCWD</tmp>, "1.json", O_RDONLY) = 3<{kept}>\n')
-    assert "which an earlier run had left there" in box.others_at_work(os.stat(kept).st_ctime + 1)[0]
+    assert "which an earlier run had left there" in box.others_at_work(os.stat(kept).st_ctime + 1, set())[0]
 
 
 @pytest.mark.parametrize("command, ours", [("gcc -O2 -o ~/bin/keeper ~/src/keeper.c -lutil", True), ("gcc keeper.c -o keeper -larchive", False), ("cc $(pkg-config --cflags x) -o keeper keeper.c", False),

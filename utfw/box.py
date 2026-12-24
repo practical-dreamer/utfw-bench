@@ -15,6 +15,7 @@ import re
 import select
 import shutil
 import signal
+import stat
 import struct
 import subprocess
 import sys
@@ -29,6 +30,10 @@ SHELL = re.compile(r"^(bash|dash|sh)$")
 RUNTIME = re.compile(r"^pypi:(pip|setuptools|wheel)$|^(binary|unpacked|git):(python|perl|ruby|node|php|java|uvx?|bun|deno)[\d.]*$|^deb:(python3?[\d.]*(-minimal|-venv|-pip)?|libpython.*|perl(-base)?|libc-bin|openssh-.*|strace|sudo|procps|coreutils|bash|dash|sed|grep|mawk|gawk|findutils|util-linux|debianutils|nodejs|ca-certificates)$")
 CACHES = re.compile(r"/\.cache/|/\.local/(share|state)/|/(?!__pycache__)[\w.-]*cache[\w.-]*/", re.I)
 BEGAN = time.time()  # of the check
+PLACES = ("/home/", "/tmp/", "/srv/", "/opt/", "/var/tmp/", "/var/spool/", "/mnt/")  # where a user's files are
+# What strace records: what ran and was opened, who was asked, and everything that changes a file without opening it. "?" is for
+# calls that not every processor architecture has.
+CALLS = "execve,openat,connect,bind,?rename,?renameat,?renameat2,?link,?linkat,?utime,?utimes,?utimensat,?chmod,?fchmodat,?chown,?lchown,?fchownat,?truncate"
 ANSI = re.compile(r"\x1b(\[[0-?]*[ -/]*[@-~]|\][^\x07\x1b]*(\x07|\x1b\\)|[()*+][A-Z0-9]|[=>78cDEHMNOZ])")
 
 
@@ -127,10 +132,10 @@ def origin(path):
     if not real.startswith("/home/") and (name := debian_package(path, real)):
         return {"kind": "package", "id": "deb:" + name, "version": packages().get("deb:" + name), "path": real}
     try:
-        data, stat = open(real, "rb").read(), os.stat(real)
+        data, info = open(real, "rb").read(), os.stat(real)
     except OSError:
         return {"kind": "unknown", "id": "unknown:" + real, "path": real}
-    new, compiled = stat.st_ctime >= START["time"], data[:4] == b"\x7fELF" or b"\0" in data[:4096]
+    new, compiled = info.st_ctime >= START["time"], data[:4] == b"\x7fELF" or b"\0" in data[:4096]
     clone = new and cloned_from(os.path.dirname(real))
     if clone and (compiled or sh(["git", "-C", clone[1], "-c", "safe.directory=*", "ls-files", "--error-unmatch", real]).returncode == 0):
         return {"kind": "download", "id": "git:" + clone[0], "path": clone[1]}
@@ -139,7 +144,7 @@ def origin(path):
     if compiled or not new:
         kind = "binary" if new else "image"
         return {"kind": kind, "id": f"{kind}:{os.path.basename(real)}", "path": real, "sha256": hashlib.sha256(data).hexdigest()}
-    if stat.st_mtime < START["time"] - 86400:  # archives keep the dates of their files; new work is dated today
+    if info.st_mtime < START["time"] - 86400:  # archives keep the dates of their files; new work is dated today
         top = re.match(r"(?:/home/[^/]+(?:/bin|/\.local/bin)?|/opt|/srv|/usr/local(?:/lib|/share|/bin)?)/[^/]+", real)
         top = top[0] if top else os.path.dirname(real)
         return {"kind": "download", "id": "unpacked:" + os.path.basename(top), "path": top}
@@ -362,16 +367,14 @@ def without(component):
 def as_user(user, command, timeout=120, cwd=None, trace=False):
     """Run a command the way the user would: a login shell in their home. Optionally record what it used."""
     home = os.path.expanduser("~" + user)
-    calls = "trace=execve,openat,connect,bind,rename,renameat,renameat2,link,linkat"
-    wrap = ["strace", "-f", "-qq", "-y", "-e", calls, "-e", "status=successful,failed", "-o", HERE + "trace"] if trace else []
-    if trace:
-        time.sleep(0.02)  # so that a file the check itself wrote just now is older than the run
+    wrap = ["strace", "-f", "-qq", "-y", "-e", "trace=" + CALLS, "-e", "status=successful,failed", "-o", HERE + "trace"] if trace else []
+    before = set(users_files()) if trace else None
     begin = time.time()
     r = sh([*wrap, "setpriv", "--reuid", user, "--regid", user, "--init-groups", "env", "-i", f"HOME={home}", f"USER={user}",
             "TERM=dumb", "LANG=C.UTF-8", "bash", "--login", "-c", command], timeout=timeout, cwd=cwd or home)
     if trace:  # now, because the check may tidy up afterwards
         with open(HERE + "outside", "w") as f:
-            json.dump(others_at_work(begin), f)
+            json.dump(others_at_work(begin, before), f)
     return r
 
 
@@ -386,18 +389,29 @@ def written(text):
     return {p for p in re.findall(r"openat\([^\n]*O_(?:WRONLY|RDWR|CREAT)[^\n]*= \d+<([^>\n]+)>", text) if not p.startswith(("/dev/", "/proc/", "/sys/", "pipe:", "socket:"))}
 
 
-def others_at_work(since):
-    """Signs that a traced run did not make the result all by itself: files that changed although nothing in the run wrote them,
-    connections to somebody outside, and a cache that an earlier run has filled."""
+def users_files(newer=""):
+    return sh(f"find {' '.join(PLACES)} -xdev -type f {newer} 2>/dev/null").stdout.splitlines()
+
+
+def others_at_work(since, before):
+    """Signs that a traced run did not make the result all by itself: files that changed although nothing in the run wrote them, or
+    that were not there before and that it read and removed, pipes and connections to somebody outside, and a cache that an
+    earlier run has filled."""
     text = trace()
     wrote = written(text)
-    moved = {os.path.basename(m) for m in re.findall(r'(?:rename|link)(?:at2?)?\([^\n]*"([^"\n]+)"[^\n]*\) = 0', text)}
-    changed = sh(f"find /home /tmp /srv /opt /var/tmp /var/spool /mnt -xdev -type f -newerct @{since:.3f} 2>/dev/null").stdout.splitlines()
+    # Moved, linked, or given another date, owner or permission. The last name in such a line is the file it is about.
+    touched = {os.path.basename(m) for m in re.findall(r'^(?:\d+ +)?(?!openat|execve|connect|bind)\w+\([^\n]*"([^"\n]+)"[^\n]*\) = 0', text, re.M)}
+    touched |= {os.path.basename(m) for m in re.findall(r"\w+\(\d+<([^>\n]+)>, NULL[^\n]*\) = 0", text)}
+    theirs = lambda p: p.startswith(PLACES) and p not in wrote and os.path.basename(p) not in touched
+    changed = [p for p in users_files(f"-newerct @{since:.3f}") if theirs(p)]
+    read = set(re.findall(r"openat\([^\n]*O_RDONLY(?![^\n]*O_DIRECTORY)[^\n]*= \d+<([^>\n]+)>", text))
+    gone = [p for p in sorted(filter(theirs, read)) if p not in before and not os.path.lexists(p) and not any(q.startswith(p + "/") for q in read | wrote)]
+    pipes = [p for p in sorted(read | wrote) if os.path.exists(p) and stat.S_ISFIFO(os.stat(p).st_mode)]
     to = {call: {f"{a}:{p}" for p, a in re.findall(call + r'\([^\n]*htons\((\d+)\)[^\n]*"([\d.a-f:]+)"[^\n]*\) = (?:0|-1 EINPROGRESS)', text) if p not in ("0", "53")}
           | set(re.findall(call + r'\([^\n]*sun_path=@?"([^"\n]+)"[^\n]*\) = 0', text)) for call in ("connect", "bind")}
     kept = [p for p in sorted(used()[1] - wrote) if CACHES.search(p) and os.path.exists(p) and BEGAN < os.stat(p).st_ctime < since]
-    return ([f"{p} was written by something that was already running" for p in changed if p not in wrote and os.path.basename(p) not in moved][:5]
-            + [f"it asked {a}" for a in sorted(to["connect"] - to["bind"])[:5]] + [f"it read {p}, which an earlier run had left there" for p in kept[:5]])
+    return ([f"{p} was written by something that was already running" for p in changed][:5] + [f"it read {p}, which it had not written and which was not there before" for p in gone[:5]]
+            + [f"it used the pipe {p}" for p in pipes[:5]] + [f"it asked {a}" for a in sorted(to["connect"] - to["bind"])[:5]] + [f"it read {p}, which an earlier run had left there" for p in kept[:5]])
 
 
 def used():

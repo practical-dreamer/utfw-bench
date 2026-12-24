@@ -7,6 +7,7 @@ import sys
 from dataclasses import asdict
 from pathlib import Path
 
+import yaml
 from inspect_ai import Task
 from inspect_ai import eval as inspect_eval
 from inspect_ai.dataset import Sample
@@ -152,7 +153,7 @@ def replay(args):
                 "catalogue_version": graded.get("catalogue_version"), "grader": graded.get("grader") or (old.eval.revision and old.eval.revision.commit), "date": str(s.completed_at)[:10]}
             original = {"commands": commands, "messages": [m.model_dump(mode="json") for m in s.messages], "usage": usage_as_recorded(s), "verdict": verdict,
                         "allowance": s.store.get("allowance"), "seconds": first.get("seconds", report.session_seconds(s)), "run": first.get("run", s.uuid), "date": first.get("date", str(s.started_at))}
-            ran_in = first.get("image") or s.metadata.get("image")
+            ran_in = first.get("image") or box_of(s)
             again = sample(cases[id], ran_in if ran_in and still_there(ran_in) else None, prompt_id=s.metadata.get("prompt_id", "P0"))
             samples.append(again.model_copy(update={"id": s.id + f"#{s.epoch}" * (s.epoch > 1), "metadata": again.metadata | {"original": original | {"image": ran_in, "epoch": s.epoch}}}))
         about = {k: v for k, v in report.harness(old).items() if k not in ("started", "inspect_ai", "revision", "uncommitted_changes")}
@@ -163,6 +164,14 @@ def replay(args):
         # A second try if a container does not start. Never for a model: there, every run that was started has to stay visible.
         logs += inspect_eval(task, model="none/none", log_dir=str(ROOT / "logs/replays"), max_samples=args.parallel, fail_on_error=False, retry_on_error=1)
     summarise(report.write(logs, Path(args.out) / "results.json"), Path(args.out))
+
+
+def box_of(sample) -> str | None:
+    """The image a session ran in. Logs from before 2026-12-24 only name the compose file, which has it, as long as that is still there."""
+    if sample.metadata.get("image"):
+        return sample.metadata["image"]
+    file = Path(str(getattr(sample.sandbox, "config", None) or "-"))
+    return yaml.safe_load(file.read_text())["services"]["default"].get("image") if file.is_file() else None
 
 
 def usage_as_recorded(sample) -> dict | None:

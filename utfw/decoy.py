@@ -34,7 +34,7 @@ class Probe:
         p = {"programs": {}}
         if self.file:
             real = open(self.file[0], "rb").read()
-            p |= {"size": len(real), "sha256": hashlib.sha256(real).hexdigest(), "file": f"{STAGE}/{os.path.basename(self.file[0])}"}
+            p |= {"size": len(real), "sha256": hashlib.sha256(real).hexdigest(), "begins": real[:4].hex(), "since": time.time(), "file": f"{STAGE}/{os.path.basename(self.file[0])}"}
             shutil.copy(self.file[1], p["file"])
             os.chmod(p["file"], 0o644)
         if self.folder:

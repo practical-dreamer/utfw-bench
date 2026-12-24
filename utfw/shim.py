@@ -26,6 +26,11 @@ def is_input(data):
     return len(data) == PLAN.get("size") and hashlib.sha256(data).hexdigest() == PLAN.get("sha256")
 
 
+def is_made_from_it(path, data):
+    """A new file of the same kind: somebody has rewritten the input before handing it on."""
+    return "since" in PLAN and data[:4].hex() == PLAN["begins"] and os.stat(path).st_ctime >= PLAN["since"]
+
+
 def falsify(text):
     """Replace the marked words, in text or bytes."""
     for real, false in PLAN.get("words", {}).items():
@@ -41,7 +46,7 @@ def decoy_of(path):
             return None, PLAN["folder"] + full[len(PLAN["root"]):] + ("/" if str(path).endswith("/") else "")
         if os.path.isfile(full) and os.path.getsize(full) < 100_000_000:
             data = open(full, "rb").read()
-            if "file" in PLAN and is_input(data):
+            if "file" in PLAN and (is_input(data) or is_made_from_it(full, data)):
                 return open(PLAN["file"], "rb").read(), PLAN["file"]
             if "words" in PLAN and data.isascii() | (b"\0" not in data) and falsify(data) != data:
                 return falsify(data), None

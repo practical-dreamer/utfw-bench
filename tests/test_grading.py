@@ -184,6 +184,16 @@ def test_a_silent_change_to_a_catalogue_shows():
     assert stamp(before).startswith("2026-12-24.1 ") and stamp(before) != stamp(after) and stamp(before) == stamp(copy.deepcopy(before))
 
 
+def test_corrected_results_do_not_land_on_the_first_ones(tmp_path, monkeypatch):
+    monkeypatch.setenv("UTFW_HELDOUT", str(tmp_path / "private"))
+    monkeypatch.setattr(report, "ROOT", tmp_path)
+    monkeypatch.setattr(report, "rows", lambda log, catalogues=None: [run("a", set="held-out", task="t")])
+    monkeypatch.setattr(report, "harness", lambda log: {})
+    for name in ("pilot", "corrected/pilot"):
+        report.write([None], tmp_path / "results" / name / "results.json")
+    assert sorted(str(f.relative_to(tmp_path)) for f in tmp_path.rglob("results.json")) == ["private/results/corrected/pilot/results.json", "private/results/pilot/results.json"]
+
+
 # --- catalogues -------------------------------------------------------------------------------------
 
 @pytest.mark.parametrize("case", load(), ids=lambda c: c.id)
