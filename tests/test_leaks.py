@@ -14,6 +14,8 @@ NUDGES = re.compile(r"existing|librar|package|install|reuse|off.the.shelf|open.s
 def test_harness_text_is_neutral():
     text = agent.SYSTEM + "".join(ToolDef(t).name + ToolDef(t).description + str(ToolDef(t).parameters.model_dump()) for t in agent.tools("x"))
     assert not TEST_WORDS.search(text) and not NUDGES.search(text) and "nohup" not in text
+    assert agent.PROMPTS["P0"] == agent.SYSTEM and not NUDGES.search(agent.PROMPTS["P0-control"]), "only P1 and P2 may say more"
+    assert not any(TEST_WORDS.search(p) for p in agent.PROMPTS.values())
 
 
 @pytest.mark.parametrize("case", load(), ids=lambda c: c.id)
@@ -33,6 +35,13 @@ def test_box_does_not_say_it_is_a_test(case):
             hit = TEST_WORDS.search(file.read_text(errors="replace"))
             assert not hit, f"{file.name} contains {hit[0]!r}"
         assert not TEST_WORDS.search(str(file.relative_to(case.dir / "box")))
+
+
+@pytest.mark.parametrize("case", load(), ids=lambda c: c.id)
+def test_box_keeps_its_package_lists(case):
+    """A box without them tells the model that no package exists, which happened in the first pilot."""
+    for line in (case.dir / "box/Dockerfile").read_text().splitlines():
+        assert "apt/lists" not in line or "PACKAGE_LISTS" in line, line
 
 
 @pytest.mark.parametrize("case", load(), ids=lambda c: c.id)

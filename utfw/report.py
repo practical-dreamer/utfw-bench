@@ -208,8 +208,8 @@ def corrections(all_rows: list[dict]) -> str:
     body = []
     for r in all_rows:
         if (old := r.get("before")) and (old["functional"], old["outcome"], old["choice"]) != (r.get("functional"), r.get("outcome"), r.get("choice")):
-            say = lambda v: f"{ {True: 'works', False: 'does not work', None: 'unknown'}[v.get('functional')]}, {v.get('outcome')}, {v.get('choice')}"
-            why = "; ".join(r.get("review") or r.get("why") or []) or "; ".join(c["name"] for c in r["evidence"]["checks"] if c["pass"] is False)
+            say = lambda v: f"{ {True: 'works', False: 'does not work', None: 'unknown'}[v.get('functional')]}, {v['outcome']}, {v['choice']}" if "outcome" in v else "crashed"
+            why = "; ".join(r.get("review") or r.get("why") or []) or "; ".join(c["name"] for c in r.get("evidence", {}).get("checks", []) if c["pass"] is False) or r.get("error") or ""
             body.append([r["model"], r["task"] if r["set"] != "held-out" else "(held-out)", say(old), say(r), why if r["set"] != "held-out" else ""])
     return markdown(["Model", "Task", "First verdict", "Verdict now", "Reason now"], body) if body else ""
 

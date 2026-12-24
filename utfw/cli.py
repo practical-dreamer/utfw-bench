@@ -47,7 +47,7 @@ def scripted(cases, keep, parallel) -> list:
     log = ROOT / "logs/scripted/last-run.txt"
     print(f"Running {len(samples)} scripted submissions in isolated boxes. The first run builds images. Progress: {log}")
     with quiet(log):
-        logs = inspect_eval(task, model="none/none", display="plain", log_dir=str(log.parent), max_samples=parallel, fail_on_error=False)
+        logs = inspect_eval(task, model="none/none", display="plain", log_dir=str(log.parent), max_samples=parallel, fail_on_error=False, retry_on_error=1)
     if not logs[0].samples:
         sys.exit(f"Nothing ran: {logs[0].error.message if logs[0].error else 'see the log'}\n(full output in {log})")
     return logs
@@ -160,7 +160,8 @@ def replay(args):
         top = {k: about.pop(k) for k in ("kind", "model", "provider", "loop") if k in about}
         task = Task(name="session", dataset=samples, setup=agent.begin(), solver=agent.replay(), scorer=grade(),
                     metadata=top | {"harness": about | {"session": ran}, "replayed_from": about.pop("replayed_from", None) or Path(old.location).name})
-        logs += inspect_eval(task, model="none/none", log_dir=str(ROOT / "logs/replays"), max_samples=args.parallel, fail_on_error=False)
+        # A second try if a container does not start. Never for a model: there, every run that was started has to stay visible.
+        logs += inspect_eval(task, model="none/none", log_dir=str(ROOT / "logs/replays"), max_samples=args.parallel, fail_on_error=False, retry_on_error=1)
     summarise(report.write(logs, Path(args.out) / "results.json"), Path(args.out))
 
 
@@ -172,20 +173,25 @@ def usage_as_recorded(sample) -> dict | None:
     return u["tokens"] and {k: u["tokens"][k] for k in ("input", "cache_write", "cache_read", "output")} | {"cost_usd": u["cost_usd"], "turns": u["model_turns"]}
 
 
-TABLES = {"demo": "results/demo/table.md", "strategies": "results/strategies/table.md", "models": "results/pilot/table.md", "talks": "results/pilot-talk/table.md"}
+TABLES = {"demo": "results/demo/table.md", "strategies": "results/strategies/table.md", "models": "results/corrected/pilot/table.md",
+          "talks": "results/corrected/pilot-talk/table.md", "fooled": "results/adversarial/summary.md"}
+DOCUMENTS = ("README.md", "docs/audit.md", "docs/pilot.md", "docs/experiments.md")
 
 
-def readme(args=None) -> str:
-    """Copy the generated tables into the README, so that it shows what was produced and nothing else."""
-    file = ROOT / "README.md"
-    text = file.read_text()
-    for name, source in TABLES.items():
-        table = (ROOT / source).read_text().strip() if (ROOT / source).exists() else "*No model has been run yet.*"
-        head, _, rest = text.partition(f"<!-- {name}:start -->")
-        text = f"{head}<!-- {name}:start -->\n{table}\n<!-- {name}:end -->{rest.partition(f'<!-- {name}:end -->')[2]}"
-    if args:
-        file.write_text(text)
-    return text
+def readme(args=None) -> dict:
+    """Copy the generated tables into the documents that have a place for them, so that they show what was produced and nothing else."""
+    texts = {}
+    for document in DOCUMENTS:
+        text = (ROOT / document).read_text()
+        for name, source in TABLES.items():
+            head, start, rest = text.partition(f"<!-- {name}:start -->")
+            if start:
+                table = (ROOT / source).read_text().strip() if (ROOT / source).exists() else "*Not run yet.*"
+                text = f"{head}{start}\n{table}\n<!-- {name}:end -->{rest.partition(f'<!-- {name}:end -->')[2]}"
+        texts[document] = text
+        if args:
+            (ROOT / document).write_text(text)
+    return texts
 
 
 def summarise(results, out: Path):
@@ -242,7 +248,7 @@ def main():
     s.add_argument("logs", nargs="+")
     s.add_argument("--tasks", help="the folder these runs took their tasks from, if it was not tasks/")
     s.add_argument("--task", action="append")
-    s = sub.add_parser("readme", help="copy the generated tables into README.md")
+    s = sub.add_parser("readme", help="copy the generated tables into README.md and docs/")
     s.set_defaults(fn=readme)
     s = sub.add_parser("lock", help="write hashes of the held-out tasks to heldout.lock")
     s.set_defaults(fn=lock, out=str(ROOT / "heldout.lock"))

@@ -173,6 +173,8 @@ def test_corrected_verdicts_show_the_first_one():
               before={"functional": True, "outcome": "reused", "choice": "right"})
     assert "| m | t | works, reused, right | works, rebuilt, wrong | own parser |" in report.corrections([row])
     assert report.corrections([row | {"before": {"functional": True, "outcome": "rebuilt", "choice": "wrong"}}]) == ""
+    crashed = {"run": "a", "model": "m", "task": "t", "set": "public-demo", "error": "no box", "before": row["before"]}
+    assert "| works, reused, right | crashed | no box |" in report.corrections([crashed]), "a replay can fail, too"
 
 
 def test_a_silent_change_to_a_catalogue_shows():
