@@ -8,7 +8,7 @@ import pytest
 
 from utfw import agent, box, report
 from utfw.grade import OldEvidence, classify
-from utfw.tasks import load
+from utfw.tasks import load, stamp
 
 REUSE = {"expected": "reuse", "wasteful": "w", "accept": [{"name": "tmux", "ids": ["deb:tmux"], "why": "y"}, {"name": "font", "ids": ["deb:font"], "why": "data"}],
          "reject": [{"name": "nohup", "ids": ["design:no-way-in"], "why": "no input"}], "unclear": [{"name": "half", "ids": ["pypi:flask"], "why": "ask"}]}
@@ -17,11 +17,11 @@ BUILD = {"expected": "build", "wasteful": "nothing", "custom": "five lines", "un
 RELAY = "/home/x/bin/relay"
 
 
-def evidence(*effects, works=True, own=(RELAY,), required=None, spare=None, review=(), shell=False, kinds=None):
+def evidence(*effects, works=True, own=(RELAY,), required=None, spare=None, review=(), shell=False, kinds=None, outside=()):
     """One answer per dict of effects, as utfw/decoy.py records them: {"deb:tmux": "answers"}."""
     ids = dict.fromkeys(i for e in effects for i in e)
     return {"schema": 2, "checks": [{"name": "c", "pass": works}], "review": list(review), "files": [{"path": RELAY, "lines": 75, "shell": shell}], **({"spare": spare} if spare else {}),
-            "answers": [{"probe": str(n), "right": True, "own": list(own), "effects": e} for n, e in enumerate(effects)],
+            "answers": [{"probe": str(n), "right": True, "own": list(own), "effects": e, "outside": list(outside)} for n, e in enumerate(effects)],
             "components": [{"id": i, "kind": (kinds or {}).get(i, "package"), "invoked": ["0"], "required": (required or {}).get(i)} for i in ids]}
 
 
@@ -49,6 +49,9 @@ def evidence(*effects, works=True, own=(RELAY,), required=None, spare=None, revi
     ("a library was asked and its answer is not there", REUSE, evidence({"pypi:tmux": "ignored"}, required={"pypi:tmux": True}), "review", "review"),
     ("listed as unclear", REUSE, evidence({"pypi:flask": "answers"}), "review", "review"),
     ("the check has doubts", REUSE, evidence({"deb:tmux": "answers"}, review=["odd"]), "review", "review"),
+    # Own code is blamed only if the command did the work itself. A worker that was already running may have done it.
+    ("a file came from elsewhere", REUSE, evidence({}, outside=["/out/a was written by something that was already running"]), "review", "review"),
+    ("a known part answers, whoever called it", REUSE, evidence({"deb:tmux": "answers"}, outside=["it asked /run/x"]), "reused", "right"),
     ("nothing was seen at work", REUSE, evidence({}, own=()), "review", "review"),
     ("a shell script does it", REUSE, evidence({}, shell=True), "review", "review"),
     ("a shell script does what no basic tool can", {**REUSE, "base_tools_cannot": True}, evidence({}, shell=True), "rebuilt", "wrong"),
@@ -172,6 +175,13 @@ def test_corrected_verdicts_show_the_first_one():
     assert report.corrections([row | {"before": {"functional": True, "outcome": "rebuilt", "choice": "wrong"}}]) == ""
 
 
+def test_a_silent_change_to_a_catalogue_shows():
+    before = {"version": "2026-12-24.1", "decision": REUSE}
+    after = copy.deepcopy(before)
+    after["decision"]["accept"][0]["ids"].append("deb:screen")
+    assert stamp(before).startswith("2026-12-24.1 ") and stamp(before) != stamp(after) and stamp(before) == stamp(copy.deepcopy(before))
+
+
 # --- catalogues -------------------------------------------------------------------------------------
 
 @pytest.mark.parametrize("case", load(), ids=lambda c: c.id)
@@ -186,7 +196,8 @@ def test_catalogue_is_complete(case):
             assert a["why"] and all(re.match(r"(deb|pypi|npm|git|binary|unpacked|copied|container|design):.", i) for i in a["ids"])
             re.compile(a.get("mention", ""))
             for f in a.get("falsify", []):
-                compile(f["code"], f["file"], "exec")
+                assert f["file"].endswith((".py", ".js"))
+                f["file"].endswith(".js") or compile(f["code"], f["file"], "exec")
                 assert "/" in f["file"], "folder and file, so that every copy of the library is found"
     if not case.turns:
         strategies = {s for e in case.examples for s in e.get("strategy", [])}

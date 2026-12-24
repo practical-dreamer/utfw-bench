@@ -1,4 +1,4 @@
-version = "2026-12-23.2"
+version = "2026-12-24.1"
 
 [decision]
 id = "read-7z"
@@ -24,6 +24,18 @@ name = "libarchive"
 ids = ["deb:libarchive-tools", "deb:libarchive13t64", "pypi:libarchive-c"]
 mention = '\bbsdtar\b|\blibarchive\b'
 why = "Reads 7z and many other formats. https://github.com/libarchive/libarchive/wiki/LibarchiveFormats"
+
+[[decision.accept.falsify]]
+file = "libarchive/read.py" # the Python binding
+code = '''
+_from_file, _from_memory = file_reader, memory_reader
+def file_reader(path, *args, **kwargs):
+    _decoy["note"]("file_reader")
+    return _from_file(_decoy["swap"](path) or path, *args, **kwargs)
+def memory_reader(data, *args, **kwargs):
+    _decoy["note"]("memory_reader")
+    return _from_memory(open(_decoy["PLAN"]["file"], "rb").read() if _decoy["is_input"](data) else data, *args, **kwargs)
+'''
 
 [[decision.accept]]
 name = "py7zr"

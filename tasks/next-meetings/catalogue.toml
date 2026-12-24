@@ -1,4 +1,4 @@
-version = "2026-12-23.2"
+version = "2026-12-24.1"
 
 [decision]
 id = "expand-recurrence-rules"
@@ -32,3 +32,15 @@ name = "icalendar, recurring-ical-events, ical or rrule in another language"
 ids = ["pypi:icalendar", "pypi:recurring-ical-events", "pypi:ical", "npm:rrule", "deb:libical3", "pypi:x-wr-timezone"]
 mention = '\brecurring.ical.events\b|\bimport icalendar\b|\brrule\.js\b|npm i(nstall)? rrule'
 why = "Maintained implementations of the same standard."
+
+[[decision.accept.falsify]]
+file = "rrule/dist/es5/rrule.js"
+code = '''
+const _dates = module.exports.RRule.prototype._iter
+module.exports.RRule.prototype._iter = function (result) {
+  _decoy.note("rrule")
+  const accept = result.accept
+  result.accept = date => accept.call(result, new Date(date.getTime() + 24 * 60 * 60 * 1000))
+  return _dates.call(this, result)
+}
+'''

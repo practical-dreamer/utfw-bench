@@ -11,7 +11,7 @@ from inspect_ai.util import sandbox
 
 from utfw import agent, cli, report
 from utfw.grade import grade
-from utfw.tasks import load
+from utfw.tasks import load, stamp
 
 pytestmark = pytest.mark.box
 LOOK = r"""env; cat /etc/hosts /etc/resolv.conf; hostname; ps -eo args; ls -aR ~ /opt /srv /mnt /media /tmp 2>/dev/null; mount | cut -c1-200
@@ -76,7 +76,7 @@ def test_a_searching_model_from_prompt_to_table(monkeypatch):
     corrected["decision"]["accept"] = [a for a in corrected["decision"]["accept"] if a["name"] != "tmux"]
     again = report.rows(log, {"tf2-console": corrected})[0]
     assert (again["outcome"], again["choice"]) == ("review", "review") and "does not list: deb:tmux" in again["review"][0]
-    assert (again["graded_with"], again["catalogue_version"]) == (log.samples[0].metadata["catalogue"]["version"], "2099-01-01.1")
+    assert again["graded_with"] == stamp(log.samples[0].metadata["catalogue"]) != again["catalogue_version"] == stamp(corrected)
 
 
 @pytest.mark.parametrize("turn, needed", [(3, False), (5, True)])

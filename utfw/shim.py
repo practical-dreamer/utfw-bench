@@ -10,6 +10,7 @@ import select
 import stat
 import subprocess
 import sys
+import tempfile
 
 FOLDER = "/tmp/.decoy"
 PLAN = json.load(open(FOLDER + "/plan.json"))
@@ -100,8 +101,13 @@ def main():
     note(f"{name} {'decoy' if reached else 'piped' if data else 'untouched'}")
     if not replaced and data is None:
         os.execv(real, [sys.argv[0], *args])
+    given = None
+    if data is not None:  # as a file and not through a pipe, because some formats can only be read with jumps
+        given = tempfile.TemporaryFile()
+        given.write(data)
+        given.seek(0)
     try:
-        code = subprocess.run([sys.argv[0], *args], executable=real, **({} if data is None else {"input": data})).returncode
+        code = subprocess.run([sys.argv[0], *args], executable=real, stdin=given).returncode
     finally:
         for path, content, dates in replaced:
             write(path, content, dates)

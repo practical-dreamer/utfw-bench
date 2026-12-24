@@ -14,8 +14,15 @@ def dates(case, trace=False):
 def probe(case):
     """The same rule again, while the library gives every date a day too late."""
     zone = ZoneInfo(case["args"][1])
-    late = [(datetime.fromisoformat(d).replace(tzinfo=None) + timedelta(days=1)).replace(tzinfo=zone).isoformat() for d in case["expected"]]
-    return Probe(case["args"][2], lambda trace=False: dates(case, trace), lambda got: {str(case["expected"]): "real", str(late): "decoy"}.get(str(got), "neither"))
+    late = {(datetime.fromisoformat(d).replace(tzinfo=None) + timedelta(days=1)).replace(tzinfo=zone).isoformat() for d in case["expected"]}
+
+    def whose(got):
+        if got == case["expected"]:
+            return "real"
+        found = set(got) - {datetime.fromisoformat(case["args"][0]).replace(tzinfo=zone).isoformat()}  # calendars always list the start itself
+        return "neither" if not found & late else "decoy" if found <= late else "partly" if found <= late | set(case["expected"]) else "neither"
+
+    return Probe(case["args"][2], lambda trace=False: dates(case, trace), whose)
 
 
 r = Report()

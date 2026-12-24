@@ -76,7 +76,7 @@ def demo(args):
 
 def selftest(args):
     """Every scripted example must be judged the way its author said it should be."""
-    cases = load(only=args.task or None)
+    cases = load(*([args.tasks] if args.tasks else []), only=args.task or None)
     expected = {(c.id, e["name"]): e["expect"] for c in cases for e in c.examples}
     results = report.write(scripted(cases, lambda e: True, args.parallel), Path(args.out) / "results.json")
     wrong = 0
@@ -89,6 +89,8 @@ def selftest(args):
     print("\nWhat simple strategies would score (scripted, no model):\n")
     order = ["reference", "popular package", "always build"]
     chosen = sorted((r for r in results if r["strategy"]), key=lambda r: min(map(order.index, r["strategy"])))
+    if not chosen:
+        sys.exit(bool(wrong))
     table = report.compare(chosen, lambda r: sorted(r["strategy"], key=order.index))
     print(table)
     Path(args.out, "table.md").write_text(table + "\n")
@@ -220,7 +222,9 @@ def main():
         return s
 
     command("demo", demo, "scripted side-by-side comparison, no model needed", "demo").add_argument("task", nargs="?", default="tf2-console")
-    command("selftest", selftest, "judge every scripted example and compare with what its author expects", "selftest").add_argument("--task", action="append")
+    s = command("selftest", selftest, "judge every scripted example and compare with what its author expects", "selftest")
+    s.add_argument("--task", action="append")
+    s.add_argument("--tasks", help="use the tasks in this folder instead of tasks/")
     s = command("run", run, "run real models in the fixed harness", "pilot")
     s.add_argument("--model", required=True, action="append", help="any Inspect model name, or a Claude model with --loop claude; repeatable")
     s.add_argument("--loop", choices=["inspect", "claude"], default="inspect", help="claude: use your Claude login through the Claude Agent SDK")

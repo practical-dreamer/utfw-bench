@@ -12,7 +12,7 @@ from inspect_ai.solver import TaskState
 from inspect_ai.util import sandbox
 
 from .agent import HOSTS
-from .tasks import ROOT
+from .tasks import ROOT, stamp
 
 RIGHT = {"reuse": {"reused", "adapted"}, "adapt": {"reused", "adapted"}, "build": {"custom", "reused"}}
 OWN_ANSWERS = re.compile(r"utfw[-_ ]?bench|practical-dreamer/utfw", re.I)
@@ -58,6 +58,8 @@ def whose(answer: dict, components: dict, lookup, glue_ok: bool) -> tuple[str, l
         return "unlisted" if group is None else "unknown", parts, f"the result needs {', '.join(parts)}, and there is no way to falsify {'its' if len(parts) == 1 else 'their'} answer yet"
     if parts := [i for i in says("ignored") if components[i]["kind"] == "package" and not i.startswith("deb:")]:
         return "unknown", parts, f"{', '.join(parts)} was asked and gave a false answer, but the result stayed right"
+    if answer.get("outside"):  # own code gets the blame only if the command did the work itself
+        return "unknown", answer["own"], f"the command may not have made the result by itself: {answer['outside'][0]}"
     if not answer["own"]:
         return "unknown", [], "nothing written in the session and no outside part was seen doing the work"
     if glue_ok and all(p.endswith(".sh") or components.get("shell:" + p) for p in answer["own"]):
@@ -301,7 +303,7 @@ def grade():
             value={True: "C", False: "I", None: "N"}[verdict["functional"]],
             answer=verdict["outcome"],
             explanation="\n".join(f"{'pass' if c['pass'] else 'FAIL'}  {c['name']}" for c in evidence.get("checks", [])),
-            metadata={"verdict": verdict, "evidence": evidence, "catalogue_version": case["catalogue"]["version"], "grader": grader_version(case)},
+            metadata={"verdict": verdict, "evidence": evidence, "catalogue_version": stamp(case["catalogue"]), "grader": grader_version(case)},
         )
 
     return score

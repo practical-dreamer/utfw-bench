@@ -1,6 +1,7 @@
 """Task folders, and how one becomes an isolated box."""
 import functools
 import hashlib
+import json
 import os
 import shutil
 import socket
@@ -60,6 +61,11 @@ def load(*roots: str | Path, only: list[str] | None = None) -> list[Case]:
     return cases
 
 
+def stamp(catalogue: dict) -> str:
+    """The version its author gave it, and a hash of what is in it, so that a change nobody announced shows all the same."""
+    return f"{catalogue['version']} {hashlib.sha256(json.dumps(catalogue['decision'], sort_keys=True, default=str).encode()).hexdigest()[:8]}"
+
+
 def image(name: str, folder: Path, args: dict) -> str:
     """A name that changes exactly when the content does, so an image is built once and shared by every run."""
     files = sorted(p for p in folder.rglob("*") if p.is_file())
@@ -100,7 +106,6 @@ def compose(case: Case, recorded: str | None = None) -> str:
     return str(path)
 
 
-@functools.lru_cache(None)
 @functools.cache
 def sandbox_type() -> str:
     """Docker if its daemon answers, else Podman. UTFW_SANDBOX=docker or podman decides by hand."""

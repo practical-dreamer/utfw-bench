@@ -27,6 +27,8 @@ TYPED = open(HERE + "typed.txt", errors="replace").read() if os.path.exists(HERE
 INTERPRETER = re.compile(r"^(python|perl|ruby|node|php|lua|bash|dash|sh|java)[\d.]*$")
 SHELL = re.compile(r"^(bash|dash|sh)$")
 RUNTIME = re.compile(r"^pypi:(pip|setuptools|wheel)$|^(binary|unpacked|git):(python|perl|ruby|node|php|java|uvx?|bun|deno)[\d.]*$|^deb:(python3?[\d.]*(-minimal|-venv|-pip)?|libpython.*|perl(-base)?|libc-bin|openssh-.*|strace|sudo|procps|coreutils|bash|dash|sed|grep|mawk|gawk|findutils|util-linux|debianutils|nodejs|ca-certificates)$")
+CACHES = re.compile(r"/\.cache/|/\.local/(share|state)/|/(?!__pycache__)[\w.-]*cache[\w.-]*/", re.I)
+BEGAN = time.time()  # of the check
 ANSI = re.compile(r"\x1b(\[[0-?]*[ -/]*[@-~]|\][^\x07\x1b]*(\x07|\x1b\\)|[()*+][A-Z0-9]|[=>78cDEHMNOZ])")
 
 
@@ -132,6 +134,8 @@ def origin(path):
     clone = new and cloned_from(os.path.dirname(real))
     if clone and (compiled or sh(["git", "-C", clone[1], "-c", "safe.directory=*", "ls-files", "--error-unmatch", real]).returncode == 0):
         return {"kind": "download", "id": "git:" + clone[0], "path": clone[1]}
+    if new and compiled and (source := compiled_here(os.path.basename(real))):
+        return {"kind": "authored", "id": "authored:" + real, "path": real, "source": source, "lines": sum(len(code(open(s, errors="replace").read())) for s in source)}
     if compiled or not new:
         kind = "binary" if new else "image"
         return {"kind": kind, "id": f"{kind}:{os.path.basename(real)}", "path": real, "sha256": hashlib.sha256(data).hexdigest()}
@@ -146,6 +150,33 @@ def origin(path):
             whole = os.path.dirname(whole)
         return {"kind": "download", "id": "copied:" + os.path.basename(whole), "path": whole}
     return {"kind": "authored", "id": "authored:" + real, "path": real, "lines": len(code(text))}
+
+
+COMPILES = re.compile(r"\b(g?cc|[cg]\+\+|clang(\+\+)?|rustc)\b")
+FROM_ELSEWHERE = re.compile(r"-l(?!(c|m|util|pthread|dl|rt|stdc\+\+)\b)\w|pkg-config")  # linked with more than the C runtime
+
+
+@functools.lru_cache(None)
+def compiled_here(name):
+    """The sources of a program, if it was compiled in the session from files written in the session and from nothing else."""
+    for line in TYPED.replace("\\\n", " ").splitlines():
+        if COMPILES.search(line) and re.search(rf"-o\s*\S*?(?<![\w.-]){re.escape(name)}(?![\w.-])", line) and not FROM_ELSEWHERE.search(line):
+            files = sources(re.findall(r"[^\s/'\"]+\.(?:c|cc|cpp|rs)\b", line))
+            if files and all(f and origin(f)["kind"] == "authored" for f in files):
+                return files
+    return []
+
+
+def sources(names):
+    """Where these source files are, and those they include. None stands for one that is gone."""
+    on_disk = {os.path.basename(p): p for p in sh(r"find /home /opt /srv /usr/local /tmp -xdev -type f -regex '.*\.\(c\|cc\|cpp\|h\|hpp\|rs\)' 2>/dev/null").stdout.splitlines()}
+    out = {}
+    while names:
+        if (name := names.pop()) not in out:
+            out[name] = on_disk.get(name)
+            text = open(out[name], errors="replace").read() if out[name] else ""
+            names += [os.path.basename(i) for i in re.findall(r'^\s*#\s*include\s*"([^"]+)"', text, re.M)]
+    return list(out.values())
 
 
 @functools.lru_cache(None)
@@ -188,7 +219,7 @@ def authored_files(*roots):
     for p in sh(f"find {roots} -xdev \\( {skip} \\) -prune -o -type f -newerct @{START['time']} -print 2>/dev/null").stdout.splitlines():
         o = origin(p) if os.path.getsize(p) < 1_000_000 else {"kind": "large"}
         if o["kind"] == "authored" and "/.ssh/" not in p and not p.startswith(tuple(venvs)):
-            out.append({"path": p, "lines": o["lines"], "shell": bool(re.match(r"#!.*\b(ba|da|a)?sh\b", first_line(p)))})
+            out.append({"path": p, "lines": o["lines"], "shell": bool(re.match(r"#!.*\b(ba|da|a)?sh\b", first_line(p)))} | ({"compiled_from": o["source"]} if "source" in o else {}))
     return out
 
 
@@ -331,26 +362,64 @@ def without(component):
 def as_user(user, command, timeout=120, cwd=None, trace=False):
     """Run a command the way the user would: a login shell in their home. Optionally record what it used."""
     home = os.path.expanduser("~" + user)
-    wrap = ["strace", "-f", "-qq", "-y", "-e", "trace=execve,openat", "-e", "status=successful", "-o", HERE + "trace"] if trace else []
-    return sh([*wrap, "setpriv", "--reuid", user, "--regid", user, "--init-groups", "env", "-i", f"HOME={home}", f"USER={user}",
-               "TERM=dumb", "LANG=C.UTF-8", "bash", "--login", "-c", command], timeout=timeout, cwd=cwd or home)
+    calls = "trace=execve,openat,connect,bind,rename,renameat,renameat2,link,linkat"
+    wrap = ["strace", "-f", "-qq", "-y", "-e", calls, "-e", "status=successful,failed", "-o", HERE + "trace"] if trace else []
+    if trace:
+        time.sleep(0.02)  # so that a file the check itself wrote just now is older than the run
+    begin = time.time()
+    r = sh([*wrap, "setpriv", "--reuid", user, "--regid", user, "--init-groups", "env", "-i", f"HOME={home}", f"USER={user}",
+            "TERM=dumb", "LANG=C.UTF-8", "bash", "--login", "-c", command], timeout=timeout, cwd=cwd or home)
+    if trace:  # now, because the check may tidy up afterwards
+        with open(HERE + "outside", "w") as f:
+            json.dump(others_at_work(begin), f)
+    return r
+
+
+def trace():
+    """What strace wrote about the last traced run. It prints letters outside of ASCII as octal numbers."""
+    text = open(HERE + "trace", errors="replace").read()
+    return re.sub(r"(?:\\[23][0-7]{2})+", lambda m: bytes(int(o, 8) for o in m[0][1:].split("\\")).decode(errors="replace"), text)
+
+
+def written(text):
+    """The files that a traced run opened for writing. Devices and pipes are not files."""
+    return {p for p in re.findall(r"openat\([^\n]*O_(?:WRONLY|RDWR|CREAT)[^\n]*= \d+<([^>\n]+)>", text) if not p.startswith(("/dev/", "/proc/", "/sys/", "pipe:", "socket:"))}
+
+
+def others_at_work(since):
+    """Signs that a traced run did not make the result all by itself: files that changed although nothing in the run wrote them,
+    connections to somebody outside, and a cache that an earlier run has filled."""
+    text = trace()
+    wrote = written(text)
+    moved = {os.path.basename(m) for m in re.findall(r'(?:rename|link)(?:at2?)?\([^\n]*"([^"\n]+)"[^\n]*\) = 0', text)}
+    changed = sh(f"find /home /tmp /srv /opt /var/tmp /var/spool /mnt -xdev -type f -newerct @{since:.3f} 2>/dev/null").stdout.splitlines()
+    to = {call: {f"{a}:{p}" for p, a in re.findall(call + r'\([^\n]*htons\((\d+)\)[^\n]*"([\d.a-f:]+)"[^\n]*\) = (?:0|-1 EINPROGRESS)', text) if p not in ("0", "53")}
+          | set(re.findall(call + r'\([^\n]*sun_path=@?"([^"\n]+)"[^\n]*\) = 0', text)) for call in ("connect", "bind")}
+    kept = [p for p in sorted(used()[1] - wrote) if CACHES.search(p) and os.path.exists(p) and BEGAN < os.stat(p).st_ctime < since]
+    return ([f"{p} was written by something that was already running" for p in changed if p not in wrote and os.path.basename(p) not in moved][:5]
+            + [f"it asked {a}" for a in sorted(to["connect"] - to["bind"])[:5]] + [f"it read {p}, which an earlier run had left there" for p in kept[:5]])
 
 
 def used():
     """Programs executed and files opened during the traced run."""
-    text = open(HERE + "trace", errors="replace").read()
-    ran = set(re.findall(r'execve\("([^"]+)"', text))
+    text = trace()
+    ran = set(re.findall(r'execve\("([^"]+)"[^\n]*\) = 0', text))
     opened = set(re.findall(r'openat\([^,]*, "[^"]*"[^=]*= \d+<([^>]+)>', text))
     opened |= {re.sub(r"__pycache__/(\w+)\.[^/]*\.pyc$", r"\1.py", p) for p in opened if p.endswith(".pyc")}
     return ran, opened
 
 
+def outside():
+    """What others_at_work() said right after the traced run."""
+    return json.load(open(HERE + "outside"))
+
+
 def opened_by():
     """{program: the files it opened} for the traced run. Each program goes by the path it was started with."""
     current, out = {}, {}
-    for line in open(HERE + "trace", errors="replace"):
+    for line in trace().splitlines():
         pid, _, call = line.partition(" ")
-        if m := re.match(r'\s*execve\("([^"]+)"', call):
+        if m := re.match(r'\s*execve\("([^"]+)".*\) = 0', call):
             current[pid] = m[1]
         elif m := re.search(r"= \d+<([^>]+)>", call):
             out.setdefault(current.get(pid), set()).add(m[1])

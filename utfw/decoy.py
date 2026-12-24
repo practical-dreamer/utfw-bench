@@ -13,6 +13,10 @@ from box import *
 
 STAGE = "/tmp/.decoy"
 RECIPES = START.get("recipes", [])  # from the catalogue: which function of a library to falsify, and how
+PRELUDE = {  # what a recipe finds in its own language: note() leaves a trace that the function was called
+    ".py": f"_decoy = {{'__name__': 'decoy'}}\nexec(open('{STAGE}/shim.py').read(), _decoy)\n",
+    ".js": f"const _decoy = {{ note: what => require('fs').appendFileSync('{STAGE}/log', what + '\\n') }}\n",
+}
 
 
 class Probe:
@@ -89,6 +93,20 @@ def parts_of_run(ignore=()):
     return parts
 
 
+def bystanders(seen):
+    """Solutions from the catalogue that are on this machine but were not seen in the run. Whoever else had a hand in it may have used one."""
+    listed, parts = set(START.get("catalogued", ())), {}
+    for id in listed & packages().keys() - seen.keys():
+        if id.startswith("deb:"):
+            ran = [f for f in sh(["dpkg", "-L", id[4:]]).stdout.splitlines() if re.match(r"/(usr/)?(local/)?s?bin/", f) and os.path.isfile(f)]
+            parts[id] = {**origin(ran[0]), "ran": ran, "loaded": []} if ran else None
+    for path in {p for r in RECIPES for p in site_dirs(r["file"])}:
+        o = origin(path)
+        if o["id"] not in seen:
+            parts.setdefault(o["id"], {**o, "ran": [], "loaded": []})["loaded"].append(path)
+    return {id: {**p, "how": "was called by something that was already running"} for id, p in parts.items() if p}
+
+
 # --- falsify one part ------------------------------------------------------------------------------
 
 def set_aside(path):
@@ -130,7 +148,7 @@ def falsified(part, probe, some=False):
                 f.write(f"#!{os.path.realpath(sys.executable)} -IS\n" + open(HERE + "shim.py").read())
             os.chmod(path, 0o755)
         for path, recipe in patches:
-            patch = f"\n\n_decoy = {{'__name__': 'decoy'}}\nexec(open('{STAGE}/shim.py').read(), _decoy)\n{recipe['code']}\n"
+            patch = f"\n\n{PRELUDE[os.path.splitext(path)[1]]}{recipe['code']}\n"
             shutil.copy2(path, path + ".decoy")
             with open(path, "a") as f:
                 f.write(patch)
@@ -148,14 +166,20 @@ def falsified(part, probe, some=False):
                 os.replace(path + ".decoy", path)
 
 
-def effect(part, probe, input_seen_by):
+def handled_data(probe):
+    """The programs of the traced run that read the input, or read or wrote a file made during the run. They did more than say their version."""
+    made = written(trace())
+    return {program for program, files in opened_by().items() if files & made or any(looked_at(f, probe) for f in files)}
+
+
+def effect(part, probe, handled):
     """What happens to the user's result if this part is falsified?
 
     answers   the false answer comes out: this part produced the result
     partly    some of the result is false: it produced some of it
     helps     only a lower function of the library shows: it did a part of the work
     ignored   it worked on the decoy, and the result is right all the same: nobody used its answer
-    idle      it was never given the input: a version check, or an import that nothing calls
+    idle      it was never given anything to work on: a version check, or an import that nothing calls
     breaks    the result is neither right nor false: something depends on it, but not visibly its answer
     untested  there is no way to falsify it here
     """
@@ -179,7 +203,7 @@ def effect(part, probe, input_seen_by):
         return "idle" if complete else "untested"
     if any(line.endswith(" decoy") for line in log):
         return "ignored"
-    if any(line.endswith(" piped") for line in log) or set(part["ran"]) & input_seen_by:
+    if any(line.endswith(" piped") for line in log) or set(part["ran"]) & handled:
         return "untested"  # it was fed something, and the decoy did not get through
     return "idle"
 
@@ -192,15 +216,18 @@ def attribute(r, probes, ignore=()):
     for probe in probes:
         right = probe.sees(probe.run(trace=True)) == "real"
         ran, opened = used()
-        here = parts_of_run(ignore)
-        readers = {program for program, files in opened_by().items() if any(looked_at(f, probe) for f in files)}
-        answer = {"probe": probe.name, "right": right, "own": sorted((ran | opened) & own_files.keys() - set(ignore)), "effects": {}}
+        here, hints = parts_of_run(ignore), outside()
+        handled = handled_data(probe)
+        answer = {"probe": probe.name, "right": right, "own": sorted((ran | opened) & own_files.keys() - set(ignore)), "effects": {}, "outside": hints}
         r.data["answers"].append(answer)
+        if right:
+            answer["effects"] = {id: effect(part, probe, handled) for id, part in here.items()}
+            if hints and "answers" not in answer["effects"].values():
+                others = {id: (part, e) for id, part in bystanders(here).items() if (e := effect(part, probe, handled)) not in ("idle", "untested")}
+                here |= {id: part for id, (part, _) in others.items()}
+                answer["effects"] |= {id: e for id, (_, e) in others.items()}
         for id, part in here.items():
-            known = parts.setdefault(id, {**{k: v for k, v in part.items() if k not in ("ran", "loaded")}, "invoked": [], "required": None})
-            known["invoked"].append(probe.name)
-            if right:
-                answer["effects"][id] = effect(part, probe, readers)
+            parts.setdefault(id, {**{k: v for k, v in part.items() if k not in ("ran", "loaded")}, "invoked": [], "required": None})["invoked"].append(probe.name)
         if right and first is None:
             first = (probe, here, answer)
     if first:

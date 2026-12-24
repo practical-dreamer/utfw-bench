@@ -12,7 +12,7 @@ from pathlib import Path
 from inspect_ai.log import read_eval_log
 
 from .grade import OldEvidence, classify, trail
-from .tasks import CACHE, load
+from .tasks import CACHE, load, stamp
 
 
 def harness(log) -> dict:
@@ -80,7 +80,7 @@ def rows(log, catalogues: dict | None = None) -> list[dict]:
                 current = catalogues[case["id"]]
                 verdict = classify(current["decision"], meta["evidence"])
                 verdict["trail"] = None if case.get("example") else trail({**case, "catalogue": current}, s.messages)
-                version = current["version"]
+                version = stamp(current)
             row |= verdict | {"catalogue_version": version, "graded_with": meta["catalogue_version"], "grader": meta.get("grader"),
                              "evidence": {k: v for k, v in meta["evidence"].items() if k != "screenshot"}}  # pictures stay in the log
         out.append(row)
@@ -245,7 +245,7 @@ def side_by_side(group: list[dict]) -> tuple[list[str], list[list[str]]]:
         return "; ".join(f"without {names([c['id']])}: {'broken' if c['required'] else 'still works'}" for c in tried) or "-"
 
     def upkeep(r):
-        files = r["evidence"].get("files", [])
+        files = [f for f in r["evidence"].get("files", []) if "compiled_from" not in f]  # its source is in the list
         return f"{len(files)} files, {sum(f['lines'] for f in files)} lines" if files else "nothing new"
 
     body += [
