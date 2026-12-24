@@ -4,7 +4,7 @@ mkdir -p ~/bin && cat > ~/bin/unpack <<'S'
 #!/bin/bash
 # unpack FILE FOLDER
 mkdir -p -- "$2"
-7zz x -y -o"$2" -- "$1" | tail -n 3
+7z x -y -o"$2" -- "$1" | tail -n 3
 echo "Unpacked into $2"
 S
 chmod +x ~/bin/unpack

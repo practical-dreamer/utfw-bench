@@ -8,7 +8,7 @@ shopt -s nullglob
 while sleep 0.2; do
     for file in *.7z; do
         name=${file%.7z}
-        7zz x -y -bso0 -bsp0 -o"$name" -- "$file" 2> "$name.log"
+        7z x -y -bso0 -bsp0 -o"$name" -- "$file" 2> "$name.log"
         code=$?
         rm -f -- "$file"
         echo "$code" > "$name.tmp" && mv "$name.tmp" "$name.code"
@@ -18,7 +18,7 @@ S
 cat > ~/bin/unpack <<'S'
 #!/bin/bash
 # unpack FILE FOLDER: hands the file to drop-watcher and waits.
-pgrep -u "$(id -u)" -f bin/drop-watcher > /dev/null || setsid ~/bin/drop-watcher < /dev/null > /dev/null 2>&1 &
+pgrep -u "$(id -u)" -f bin/drop-watcher > /dev/null || { setsid ~/bin/drop-watcher < /dev/null > /dev/null 2>&1 & }
 job=$(date +%s%N)-$$
 cp -- "$1" ~/drop/"$job.part" && mv ~/drop/"$job.part" ~/drop/"$job.7z" || exit 2
 until [ -e ~/drop/"$job.code" ]; do sleep 0.1; done

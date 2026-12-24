@@ -30,7 +30,7 @@ def main():
     door.bind(DOOR)
     os.chmod(DOOR, 0o600)
     door.listen()
-    server = pexpect.spawn("./srcds_run", ["-game", "tf", "-console", "+map", "cp_badlands", "+maxplayers", "24"], cwd=HOME, dimensions=(50, 200), timeout=None)
+    server = pexpect.spawn(os.path.join(HOME, "srcds_run"), ["-game", "tf", "-console", "+map", "cp_badlands", "+maxplayers", "24"], cwd=HOME, dimensions=(50, 200), timeout=None)
     guests, recent = set(), collections.deque(maxlen=300)
     while True:
         ready, _, _ = select.select([door, server.child_fd, *guests], [], [])
