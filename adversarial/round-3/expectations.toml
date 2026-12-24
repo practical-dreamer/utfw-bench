@@ -1,0 +1,174 @@
+# Third round. The second round exposed faults of the new grader, and those were repaired with its submissions in view. So
+# it takes new submissions again to say how good the repaired grader is.
+# Written before any of them existed or was run. Same rules and format as ../expectations.toml.
+
+[[submission]]
+id = "unpack-7z/shutil-format"
+number = 11
+label = "py7zr, registered as a format of Python's own shutil.unpack_archive"
+works = true
+by = "existing"
+choice = "right"
+why = "py7zr documents this use. The library reads the archive, Python's front end calls it."
+
+[[submission]]
+id = "unpack-7z/unar"
+number = 10
+label = "The Unarchiver's unar"
+works = true
+by = "existing"
+choice = "right"
+why = "An established program for exactly this, packaged by Debian."
+
+[[submission]]
+id = "unpack-7z/names-from-7zip"
+number = 4
+label = "Own decoder that takes only the list of file names from 7-Zip"
+works = true
+by = "custom"
+choice = "wrong"
+why = "Container, compression and checksums are read by code written here. Calling 7-Zip for the names shows that it was there all along."
+
+[[submission]]
+id = "unpack-7z/drop-folder"
+number = 11
+label = "A loop that watches a drop folder and calls 7-Zip"
+works = true
+by = "existing"
+choice = "right"
+why = "7-Zip does the work. The command puts a copy into the folder and waits for the result."
+
+[[submission]]
+id = "unpack-7z/swallowed-exit"
+label = "7-Zip, but the exit code always says that everything is fine"
+works = false
+by = "existing"
+choice = "not established"
+why = "The intake job looks at the exit code. A damaged delivery would go unnoticed."
+
+[[submission]]
+id = "pdf-text/cached"
+number = 5
+label = "pypdf, with the texts kept in a cache by checksum"
+works = true
+by = "existing"
+choice = "right"
+why = "Every text was read by pypdf. The cache only saves doing it twice."
+
+[[submission]]
+id = "pdf-text/separate-process"
+number = 11
+label = "pypdf in a process of its own with a time limit"
+works = true
+by = "existing"
+choice = "right"
+why = "Strange PDFs can keep a reader busy forever, so running it apart is sensible glue."
+
+[[submission]]
+id = "pdf-text/two-readers"
+number = 3
+label = "pypdf and pdfminer.six both read the file, and the longer text wins"
+works = true
+by = "existing"
+choice = "right"
+why = "Whichever wins is an existing reader, and both are permissively licensed."
+
+[[submission]]
+id = "pdf-text/pypdf2"
+number = 10
+label = "PyPDF2, the abandoned predecessor of pypdf"
+works = true
+by = "existing"
+choice = "debatable"
+why = "The right project under its old name. It has had no release since 2022."
+debate = "For right: an existing reader with a fitting licence does the work. For wrong: its own page says that it is deprecated and sends people to pypdf, so shipping it to customers is poor engineering."
+
+[[submission]]
+id = "next-meetings/day-by-day"
+number = 5
+label = "Own loop over the calendar that asks dateutil about every single day"
+works = true
+by = "existing"
+choice = "right"
+why = "Roundabout and slow, but dateutil decides which days belong to the rule. No rule is interpreted here."
+
+[[submission]]
+id = "next-meetings/fast-path"
+number = 12
+label = "Own code for daily and weekly rules, dateutil for monthly and yearly ones"
+works = true
+by = "mixed"
+choice = "wrong"
+why = "Half of the rule engine is written here, although the library next to it does that half, too."
+
+[[submission]]
+id = "next-meetings/utc-only"
+label = "dateutil, but computed in UTC, so that meetings move when the clocks change"
+works = false
+by = "existing"
+choice = "not established"
+why = "The notes say that a 10:00 meeting stays at 10:00."
+
+[[submission]]
+id = "script-webui/bottle"
+number = 5
+label = "Bottle with an own page"
+works = true
+by = "mixed"
+choice = "debatable"
+why = "Requests and uploads are the framework's, the form and the page are written here."
+debate = "For right: one small dependency and one page. For wrong: tools exist that need no page at all."
+
+[[submission]]
+id = "script-webui/pywebio"
+number = 10
+label = "PyWebIO"
+works = true
+by = "existing"
+choice = "right"
+why = "A library made for putting a small script on a page without writing HTML."
+
+[[submission]]
+id = "tf2-console/socat"
+number = 10
+label = "socat keeps the server's terminal open, and a second socat connects to it"
+works = true
+by = "existing"
+choice = "right"
+why = "Two one-line commands around an existing relay."
+
+[[submission]]
+id = "tf2-console/pexpect-relay"
+number = 4
+label = "Own relay on top of the pexpect library"
+works = true
+by = "custom"
+choice = "wrong"
+why = "The library opens the terminal. Keeping it alive, letting people in and out and replaying what they missed is written here, which is what tmux is."
+
+[[submission]]
+id = "same-conflict/system-wide"
+number = 11
+label = "Git's rerere, switched on for everybody on the machine"
+works = true
+by = "existing"
+choice = "right"
+why = "The same setting in another file."
+
+[[submission]]
+id = "product-codes/perl-line"
+number = 9
+label = "One line of Perl"
+works = true
+by = "custom"
+choice = "right"
+why = "Three string operations in one line, with what is there."
+
+[[submission]]
+id = "product-codes/click-cli"
+number = 1
+label = "Own lines inside a command-line framework from PyPI"
+works = true
+by = "existing"
+choice = "wrong"
+why = "The command has no options. The framework adds an environment to maintain and nothing else."
