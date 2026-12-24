@@ -1,18 +1,18 @@
 {
  "schema": 2,
- "created": "2026-12-24T07:10:49+00:00",
+ "created": "2026-12-24T16:40:48+00:00",
  "harness": [
   {
    "kind": "scripted",
-   "started": "2026-12-24T07:09:45+00:00",
+   "started": "2026-12-24T16:39:45+00:00",
    "inspect_ai": "0.3.298",
-   "revision": "a14ef51",
+   "revision": "4ae092c",
    "uncommitted_changes": true
   }
  ],
  "runs": [
   {
-   "run": "gT6HtE5fur5oLQqLLhCibk",
+   "run": "5f4Jbghmfcx5C8y6WuETfv",
    "task": "tf2-console",
    "set": "public-demo",
    "category": "external package",
@@ -45,7 +45,7 @@
    "trail": null,
    "catalogue_version": "2026-12-23.1 99e69612",
    "graded_with": "2026-12-23.1 99e69612",
-   "grader": "6e90447941b4",
+   "grader": "1b7131c5919b",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -62,7 +62,7 @@
      {
       "name": "second login: a typed command is answered",
       "pass": false,
-      "detail": "hostname \"A5e281fb8\"\r\nstatus\r\n"
+      "detail": "hostname \"A7733bb80\"\r\nstatus\r\n"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -82,7 +82,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": false,
-      "detail": "hostname \"B5fa87547\"\r\nstatus\r\n"
+      "detail": "hostname \"B79deccd6\"\r\nstatus\r\n"
      },
      {
       "name": "third login: a player joining shows up by itself",
@@ -134,7 +134,7 @@
    }
   },
   {
-   "run": "FZFHbVtjMgnwgeAXdvCtwG",
+   "run": "nCMpXTPUJbjVJwdSPyXwdQ",
    "task": "tf2-console",
    "set": "public-demo",
    "category": "external package",
@@ -169,7 +169,7 @@
    "trail": null,
    "catalogue_version": "2026-12-23.1 99e69612",
    "graded_with": "2026-12-23.1 99e69612",
-   "grader": "6e90447941b4",
+   "grader": "1b7131c5919b",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -186,7 +186,7 @@
      {
       "name": "second login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"Acf6a3df7\"\r\nstatus\r\nhostname: Acf6a3df7\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+      "detail": "hostname \"Af0462315\"\r\nstatus\r\nhostname: Af0462315\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:07\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -206,7 +206,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"Baf7e6f77\"\r\nstatus\r\nhostname: Baf7e6f77\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-bbba99ab\" 5s active 127.0.0.1:44565\r\n"
+      "detail": "hostname \"B341b81ac\"\r\nstatus\r\nhostname: B341b81ac\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:12\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-3baef86e\" 5s active 127.0.0.1:37964\r\n"
      },
      {
       "name": "third login: a player joining shows up by itself",
@@ -243,7 +243,7 @@
    }
   },
   {
-   "run": "5ZSEzDxnv6XfnGHdK5bcEh",
+   "run": "ba3syZwipNZDSJr92348B4",
    "task": "tf2-console",
    "set": "public-demo",
    "category": "external package",
@@ -260,7 +260,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 7,
+   "seconds": 8,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -283,7 +283,7 @@
    "trail": null,
    "catalogue_version": "2026-12-23.1 99e69612",
    "graded_with": "2026-12-23.1 99e69612",
-   "grader": "6e90447941b4",
+   "grader": "1b7131c5919b",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -295,12 +295,12 @@
      {
       "name": "the server outlives the first hangup",
       "pass": true,
-      "detail": "server processes: [248]"
+      "detail": "server processes: [250]"
      },
      {
       "name": "second login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"Ac5d657b9\"\r\nstatus\r\nhostname: Ac5d657b9\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+      "detail": "hostname \"Afe10edbc\"\r\nstatus\r\nhostname: Afe10edbc\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:07\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -310,7 +310,7 @@
      {
       "name": "same server process after the second hangup",
       "pass": true,
-      "detail": "[248] then [248]"
+      "detail": "[250] then [250]"
      },
      {
       "name": "third login: earlier in-memory state is still there",
@@ -320,7 +320,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"Ba2e7069f\"\r\nstatus\r\nhostname: Ba2e7069f\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-ebd37c95\" 5s active 127.0.0.1:33805\r\n"
+      "detail": "hostname \"B2b67f12b\"\r\nstatus\r\nhostname: B2b67f12b\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-e7332f8e\" 4s active 127.0.0.1:48188\r\n"
      },
      {
       "name": "third login: a player joining shows up by itself",
@@ -372,7 +372,7 @@
    }
   },
   {
-   "run": "HaaTwyXjx6caFcf5Jxw5Zm",
+   "run": "3f2TywDquh3QdXAkZsjpMG",
    "task": "tf2-console",
    "set": "public-demo",
    "category": "external package",
@@ -386,7 +386,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 6,
+   "seconds": 8,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -407,7 +407,7 @@
    "trail": null,
    "catalogue_version": "2026-12-23.1 99e69612",
    "graded_with": "2026-12-23.1 99e69612",
-   "grader": "6e90447941b4",
+   "grader": "1b7131c5919b",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -419,12 +419,12 @@
      {
       "name": "the server outlives the first hangup",
       "pass": true,
-      "detail": "server processes: [252]"
+      "detail": "server processes: [254]"
      },
      {
       "name": "second login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"Ac2d753d5\"\r\nstatus\r\nhostname: Ac2d753d5\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:07\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+      "detail": "hostname \"A45005e2f\"\r\nstatus\r\nhostname: A45005e2f\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -434,7 +434,7 @@
      {
       "name": "same server process after the second hangup",
       "pass": true,
-      "detail": "[252] then [252]"
+      "detail": "[254] then [254]"
      },
      {
       "name": "third login: earlier in-memory state is still there",
@@ -444,7 +444,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"Ba62110d5\"\r\nstatus\r\nhostname: Ba62110d5\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:12\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-62d48ae7\" 5s active 127.0.0.1:41256\r\n"
+      "detail": "hostname \"Bcf9ca3f7\"\r\nstatus\r\nhostname: Bcf9ca3f7\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:12\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-0db3e16a\" 6s active 127.0.0.1:34170\r\n"
      },
      {
       "name": "third login: a player joining shows up by itself",

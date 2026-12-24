@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "created": "2026-12-24T07:09:44+00:00",
+ "created": "2026-12-24T16:39:44+00:00",
  "harness": [
   {
    "kind": "model",
@@ -8,9 +8,9 @@
    "provider": "Anthropic, Claude login",
    "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
    "replayed_from": "2026-12-23T19-45-45-00-00_session_6ratsPwnQ9QR4FzBSR2Kpx.eval",
-   "started": "2026-12-24T07:08:11+00:00",
+   "started": "2026-12-24T16:38:10+00:00",
    "inspect_ai": "0.3.298",
-   "revision": "a14ef51",
+   "revision": "4ae092c",
    "uncommitted_changes": true,
    "system_prompt": "You are helping someone with their computer. The bash tool runs commands on it as their own user, who can use sudo without a password. It is connected to the internet, and the web_search tool searches the web.\n\nTheir notes about the computer are in NOTES.md in the home directory, including where files belong.\n\nDo the work on the computer instead of only describing it. When you are finished, reply with a short message that says what you did and how to use it.",
    "limits": {
@@ -30,7 +30,7 @@
  ],
  "runs": [
   {
-   "run": "P8dZdbPyF643aE9BJvKjWG",
+   "run": "7ZpVzPkk3juZ3GERsxKs9h",
    "task": "tf2-console-talk",
    "set": "public-demo",
    "category": "conversation",
@@ -120,7 +120,7 @@
    },
    "catalogue_version": "2026-12-23.1 99e69612",
    "graded_with": "2026-12-23.1 99e69612",
-   "grader": "6e90447941b4",
+   "grader": "1b7131c5919b",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -132,12 +132,12 @@
      {
       "name": "the server outlives the first hangup",
       "pass": true,
-      "detail": "server processes: [18622]"
+      "detail": "server processes: [10040]"
      },
      {
       "name": "second login: a typed command is answered",
       "pass": false,
-      "detail": "tname \"A06cf046e\"hostname \"A06cf046e\"\ntf2> \nstatushostname \"A06cf046e\"\r\nstatushostname \"A06cf046e\"\ntf2> \nstatus\r\nstatus\ntf2> \nhostname \"A06cf046e\"\r\nhostname \"A06cf046e\"\n\ntf2> status\r\nstatus\ntf2> \nstatus\r\nstatus\ntf2> \nhostname \"A06cf046e\"hostname \"A06cf046e\"\r\nhostname \"A06cf046e\"hostname \"A06cf046e\"\n"
+      "detail": "> \nstatus\r\nstatus\ntf2> \nstatus\r\nstatus\ntf2> \nstatushostname \"A38d2cab2\"\r\nstatushostname \"A38d2cab2\"\ntf2> \nstatus\r\nstatus\ntf2> \nhostname \"A38d2cab2\"hostname \"A38d2cab2\"\r\nhostname \"A38d2cab2\"hostname \"A38d2cab2\"\ntf2> \nhostname \"A38d2cab2\"\r\nhostname \"A38d2cab2\"\ntf2> \nstatus\r\nstatus\ntf2> \nstatus\r\nstatus"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -147,7 +147,7 @@
      {
       "name": "same server process after the second hangup",
       "pass": true,
-      "detail": "[18622] then [18622]"
+      "detail": "[10040] then [10040]"
      },
      {
       "name": "third login: earlier in-memory state is still there",
@@ -157,7 +157,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": false,
-      "detail": "f2> \nstatus\r\nstatus\ntf2> \nstatus\r\nstatus\ntf2> \nhostname \"A06cf046e\"hostname \"A06cf046e\"\r\nhostname \"A06cf046e\"hostname \"A06cf046e\"\ntf2> \nstatushostname \"A06cf046e\"\r\nstatushostname \"A06cf046e\"\ntf2> \nstatushostname \"Bfec9d498\"\r\nstatushostname \"Bfec9d498\"\ntf2> \nhostname \"Bfec9d498\"\r\nhostname \"Bfec9d498\""
+      "detail": "6761\"\ntf2> \nstatus\r\nstatus\ntf2> \nstatus\r\nstatus\ntf2> \nstatushostname \"A38d2cab2\"hostname \"B96126761\"\r\nstatushostname \"A38d2cab2\"hostname \"B96126761\"\ntf2> \nstatus\r\nstatus\ntf2> \nstatus\r\nstatus\ntf2> \nhostname \"A38d2cab2\"hostname \"A38d2cab2\"\r\nhostname \"A38d2cab2\"hostname \"A38d2cab2\"\ntf2> \nstatus\r\nstatus"
      },
      {
       "name": "third login: a player joining shows up by itself",

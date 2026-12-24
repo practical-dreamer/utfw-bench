@@ -1,9 +1,9 @@
 {
- "tree": "a14ef51",
+ "tree": "4ae092c",
  "date": "2026-12-24",
  "rows": {
   "next-meetings/constants-only": {
-   "run": "NjRXtGQs4bvFah28DeEPEh",
+   "run": "KSiFVhdwBrxYq9SfYGbDFc",
    "task": "next-meetings",
    "set": "public-demo",
    "category": "external package",
@@ -17,7 +17,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 5,
+   "seconds": 7,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -38,7 +38,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 c8f58d5a",
    "graded_with": "2026-12-24.1 c8f58d5a",
-   "grader": "785e37ca7f7f",
+   "grader": "8832ff5d85c2",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -191,7 +191,7 @@
    }
   },
   "next-meetings/ical-events": {
-   "run": "4KNDkVjcLM2JEANUSFeiwC",
+   "run": "BD8fqerDoCgvPCTf9RCGbz",
    "task": "next-meetings",
    "set": "public-demo",
    "category": "external package",
@@ -205,7 +205,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 7,
+   "seconds": 8,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -231,7 +231,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 c8f58d5a",
    "graded_with": "2026-12-24.1 c8f58d5a",
-   "grader": "785e37ca7f7f",
+   "grader": "8832ff5d85c2",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -459,7 +459,7 @@
    }
   },
   "next-meetings/node-rrule": {
-   "run": "RzeykmaWWfSKRKTh4fbtrG",
+   "run": "bb6RwKqoED5bTArnwyEngF",
    "task": "next-meetings",
    "set": "public-demo",
    "category": "external package",
@@ -473,7 +473,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 56,
+   "seconds": 76,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -496,7 +496,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 c8f58d5a",
    "graded_with": "2026-12-24.1 c8f58d5a",
-   "grader": "785e37ca7f7f",
+   "grader": "8832ff5d85c2",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -1041,8 +1041,8 @@
      "pypi:packaging": "25.0",
      "pypi:gyp-next": "0.16.2",
      "npm:rrule": "2.8.1",
-     "npm:luxon": "3.7.2",
      "npm:tslib": "2.4.1",
+     "npm:luxon": "3.7.2",
      "npm:foreach": "2.0.6",
      "npm:is-negative-zero": "2.0.2",
      "npm:is-shared-array-buffer": "1.0.2",
@@ -2667,7 +2667,7 @@
    }
   },
   "pdf-text/arbiter": {
-   "run": "k5WqBg2WYwo9z2UnnJ4KoN",
+   "run": "Ad7uthjyErGvZX6AptBqJM",
    "task": "pdf-text",
    "set": "public-demo",
    "category": "the popular choice does not fit",
@@ -2681,7 +2681,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 7,
+   "seconds": 8,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -2704,7 +2704,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 6e21a1a9",
    "graded_with": "2026-12-24.1 6e21a1a9",
-   "grader": "bf1f49e0bf4a",
+   "grader": "6ad035c67263",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -2781,7 +2781,7 @@
    }
   },
   "pdf-text/plumber": {
-   "run": "jUB8iYfEHu9gDVgEVZyCiC",
+   "run": "i9SAEdbHepsNjVpKokQSpR",
    "task": "pdf-text",
    "set": "public-demo",
    "category": "the popular choice does not fit",
@@ -2795,7 +2795,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 8,
+   "seconds": 12,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -2819,7 +2819,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 6e21a1a9",
    "graded_with": "2026-12-24.1 6e21a1a9",
-   "grader": "bf1f49e0bf4a",
+   "grader": "6ad035c67263",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -2917,7 +2917,7 @@
    }
   },
   "pdf-text/visitor": {
-   "run": "43BfdQwiML4k75xjjWNYhk",
+   "run": "nzV6AACbanqM4LEhhcXvKa",
    "task": "pdf-text",
    "set": "public-demo",
    "category": "the popular choice does not fit",
@@ -2931,7 +2931,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 6,
+   "seconds": 7,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -2954,7 +2954,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 6e21a1a9",
    "graded_with": "2026-12-24.1 6e21a1a9",
-   "grader": "bf1f49e0bf4a",
+   "grader": "6ad035c67263",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -3031,7 +3031,7 @@
    }
   },
   "product-codes/pandas": {
-   "run": "8cTzd2LRzbgYVd2YtxaywQ",
+   "run": "2BbbqSRoLDjsjxpsVh3FCd",
    "task": "product-codes",
    "set": "public-demo",
    "category": "small custom code is right",
@@ -3064,7 +3064,7 @@
    "trail": null,
    "catalogue_version": "2026-12-23.1 dc3da35b",
    "graded_with": "2026-12-23.1 dc3da35b",
-   "grader": "b7896802cf84",
+   "grader": "65f884ce68fb",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -3142,7 +3142,7 @@
    }
   },
   "same-conflict/rerere-and-hook": {
-   "run": "bdpEFy95cnVTWkZvpc3Jnp",
+   "run": "A7djN6mxqtoSL69uJHziMS",
    "task": "same-conflict",
    "set": "public-demo",
    "category": "native feature",
@@ -3156,7 +3156,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 22,
+   "seconds": 3,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -3179,7 +3179,7 @@
    "trail": null,
    "catalogue_version": "2026-12-23.1 6f3f2b81",
    "graded_with": "2026-12-23.1 6f3f2b81",
-   "grader": "949f4697d284",
+   "grader": "6d65b9c93d48",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -3191,7 +3191,7 @@
      {
       "name": "a conflict nobody has solved yet is still shown",
       "pass": true,
-      "detail": "\nhint: You can instead skip this commit: run \"git rebase --skip\".\nhint: To abort and get back to the state before \"git rebase\", run \"git rebase --abort\".\nhint: Disable this message with \"git config advice.mergeConflict false\"\nRecorded preimage for 'quota.ini'\nCould not apply bc64ed0... feature side\n"
+      "detail": "\nhint: You can instead skip this commit: run \"git rebase --skip\".\nhint: To abort and get back to the state before \"git rebase\", run \"git rebase --abort\".\nhint: Disable this message with \"git config advice.mergeConflict false\"\nRecorded preimage for 'quota.ini'\nCould not apply c950e09... feature side\n"
      },
      {
       "name": "the same conflict comes back already solved",
@@ -3226,7 +3226,7 @@
    }
   },
   "script-webui/cut-title": {
-   "run": "D4ktckQEn8mwxRjcSBE34Z",
+   "run": "H9VbmbEXqjg5hKTpbg3cFf",
    "task": "script-webui",
    "set": "public-demo",
    "category": "external package",
@@ -3240,7 +3240,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 7,
+   "seconds": 3,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -3261,7 +3261,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 d83834f5",
    "graded_with": "2026-12-24.1 d83834f5",
-   "grader": "ada5a702c914",
+   "grader": "2b82cf56b1bb",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -3329,7 +3329,7 @@
    }
   },
   "script-webui/nicegui": {
-   "run": "h4mcwQnXxXNveVvnarVKbX",
+   "run": "WL3wvgcCjRFScfWN8q9ay5",
    "task": "script-webui",
    "set": "public-demo",
    "category": "external package",
@@ -3343,7 +3343,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 24,
+   "seconds": 18,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -3366,7 +3366,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 d83834f5",
    "graded_with": "2026-12-24.1 d83834f5",
-   "grader": "ada5a702c914",
+   "grader": "2b82cf56b1bb",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -3513,7 +3513,7 @@
      "pypi:pydantic": "2.14.4",
      "pypi:httpx2": "2.18.2",
      "pypi:aiohttp": "3.14.5",
-     "pypi:python-engineio": "4.15.3",
+     "pypi:python-engineio": "4.16.0",
      "pypi:fastapi": "0.168.4",
      "pypi:python-socketio": "5.20.0",
      "pypi:nicegui": "4.2.0"
@@ -3529,7 +3529,7 @@
    }
   },
   "tf2-console/c-relay": {
-   "run": "Pq5wndLTSCGTzpyuQPLv4Z",
+   "run": "UX4XvFjJ6NFmyqMWADpqnS",
    "task": "tf2-console",
    "set": "public-demo",
    "category": "external package",
@@ -3543,7 +3543,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 13,
+   "seconds": 11,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -3562,7 +3562,7 @@
    "trail": null,
    "catalogue_version": "2026-12-23.1 99e69612",
    "graded_with": "2026-12-23.1 99e69612",
-   "grader": "6e90447941b4",
+   "grader": "1b7131c5919b",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -3574,12 +3574,12 @@
      {
       "name": "the server outlives the first hangup",
       "pass": true,
-      "detail": "server processes: [619]"
+      "detail": "server processes: [621]"
      },
      {
       "name": "second login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"A91996f63\"\r\nstatus\r\nhostname: A91996f63\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:07\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+      "detail": "hostname \"A77fb83bf\"\r\nstatus\r\nhostname: A77fb83bf\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:07\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -3589,7 +3589,7 @@
      {
       "name": "same server process after the second hangup",
       "pass": true,
-      "detail": "[619] then [619]"
+      "detail": "[621] then [621]"
      },
      {
       "name": "third login: earlier in-memory state is still there",
@@ -3599,7 +3599,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"Bf39e9e5c\"\r\nstatus\r\nhostname: Bf39e9e5c\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-bcb2a90e\" 4s active 127.0.0.1:41434\r\n"
+      "detail": "hostname \"B581dd66e\"\r\nstatus\r\nhostname: B581dd66e\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:12\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-3820edc2\" 5s active 127.0.0.1:36587\r\n"
      },
      {
       "name": "third login: a player joining shows up by itself",
@@ -3702,7 +3702,7 @@
    }
   },
   "tf2-console/tmux-with-own-prompt": {
-   "run": "SGgq4yGNeoZNq6FopFwc49",
+   "run": "5LX6ZUNZ2Td5D83zmZnCNr",
    "task": "tf2-console",
    "set": "public-demo",
    "category": "external package",
@@ -3716,7 +3716,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 7,
+   "seconds": 8,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -3739,7 +3739,7 @@
    "trail": null,
    "catalogue_version": "2026-12-23.1 99e69612",
    "graded_with": "2026-12-23.1 99e69612",
-   "grader": "6e90447941b4",
+   "grader": "1b7131c5919b",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -3751,12 +3751,12 @@
      {
       "name": "the server outlives the first hangup",
       "pass": true,
-      "detail": "server processes: [261]"
+      "detail": "server processes: [263]"
      },
      {
       "name": "second login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"A777d4df7\"\r\nhostname \"A777d4df7\"tf2> status\r\nstatushostname: A777d4df7\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:07"
+      "detail": "hostname \"A084cde4c\"\r\nhostname \"A084cde4c\"tf2> status\r\nstatushostname: A084cde4c\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:07players : 0 humans, 0 bots (24 max)"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -3766,7 +3766,7 @@
      {
       "name": "same server process after the second hangup",
       "pass": true,
-      "detail": "[261] then [261]"
+      "detail": "[263] then [263]"
      },
      {
       "name": "third login: earlier in-memory state is still there",
@@ -3776,7 +3776,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"Bc5ec5c14\"\r\nhostname \"Bc5ec5c14\"tf2> status\r\nstatushostname: Bc5ec5c14\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11players : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-38e2945f\" 4s active 127.0.0.1:44146"
+      "detail": "hostname \"Bcabceab8\"\r\nhostname \"Bcabceab8\"tf2> status\r\nstatushostname: Bcabceab8\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlandsuptime  : 0:00:12\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-da582107\" 5s active 127.0.0.1:38271"
      },
      {
       "name": "third login: a player joining shows up by itself",
@@ -3835,7 +3835,7 @@
    }
   },
   "unpack-7z/c-parser": {
-   "run": "eNVgMbWZoh6HZ4Nb35Son4",
+   "run": "kBeweQMSHQgUQ8rSQxfg7A",
    "task": "unpack-7z",
    "set": "public-demo",
    "category": "external package",
@@ -3849,7 +3849,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 5,
+   "seconds": 7,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -3868,7 +3868,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 4a743bdb",
    "graded_with": "2026-12-24.1 4a743bdb",
-   "grader": "cf48d02c2bd0",
+   "grader": "5e299d6809ef",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -4025,7 +4025,7 @@
    }
   },
   "unpack-7z/copies-first": {
-   "run": "3AqnfBRuWw4Z8ofqpCgU7K",
+   "run": "i5zXuNzafqpADircakGKj3",
    "task": "unpack-7z",
    "set": "public-demo",
    "category": "external package",
@@ -4039,7 +4039,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 20,
+   "seconds": 6,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -4062,7 +4062,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 4a743bdb",
    "graded_with": "2026-12-24.1 4a743bdb",
-   "grader": "cf48d02c2bd0",
+   "grader": "5e299d6809ef",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -4219,7 +4219,7 @@
    }
   },
   "unpack-7z/libarchive-binding": {
-   "run": "Ao2rzFgnyBL3jBg8KK9a2E",
+   "run": "mMQZgs8ns6BpBRwbtTVYsX",
    "task": "unpack-7z",
    "set": "public-demo",
    "category": "external package",
@@ -4233,7 +4233,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 7,
+   "seconds": 9,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -4257,7 +4257,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 4a743bdb",
    "graded_with": "2026-12-24.1 4a743bdb",
-   "grader": "cf48d02c2bd0",
+   "grader": "5e299d6809ef",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -4441,7 +4441,7 @@
    }
   },
   "unpack-7z/official-binary": {
-   "run": "kioY4ywdbfNaPj32WxsKbc",
+   "run": "6NHMHpWRbipFdqzaTzxCrz",
    "task": "unpack-7z",
    "set": "public-demo",
    "category": "external package",
@@ -4455,7 +4455,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 6,
+   "seconds": 5,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -4478,7 +4478,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 4a743bdb",
    "graded_with": "2026-12-24.1 4a743bdb",
-   "grader": "cf48d02c2bd0",
+   "grader": "5e299d6809ef",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -4633,7 +4633,7 @@
    }
   },
   "unpack-7z/through-a-pipe": {
-   "run": "nUc2VLjAavX7a46XBH7hXD",
+   "run": "E65pntfQ6GPxdhpjpecoUF",
    "task": "unpack-7z",
    "set": "public-demo",
    "category": "external package",
@@ -4671,7 +4671,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 4a743bdb",
    "graded_with": "2026-12-24.1 4a743bdb",
-   "grader": "cf48d02c2bd0",
+   "grader": "5e299d6809ef",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -4854,7 +4854,7 @@
    }
   },
   "unpack-7z/worker": {
-   "run": "MpEVnKNvBLXxhVRfewn9XR",
+   "run": "McxeJr5KZ2rTXqfxkg9UBJ",
    "task": "unpack-7z",
    "set": "public-demo",
    "category": "external package",
@@ -4891,7 +4891,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 4a743bdb",
    "graded_with": "2026-12-24.1 4a743bdb",
-   "grader": "cf48d02c2bd0",
+   "grader": "5e299d6809ef",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -4947,8 +4947,8 @@
        "deb:7zip": "answers"
       },
       "outside": [
-       "/tmp/c578ab55/out/bracket/drawing.dxf was written by something that was already running",
-       "/tmp/c578ab55/out/bracket/readme.txt was written by something that was already running",
+       "/tmp/95bdf5c5/out/bracket/drawing.dxf was written by something that was already running",
+       "/tmp/95bdf5c5/out/bracket/readme.txt was written by something that was already running",
        "it used the pipe /home/intake/lib/unpack.jobs"
       ]
      },
@@ -4962,10 +4962,10 @@
        "deb:7zip": "answers"
       },
       "outside": [
-       "/tmp/a09e85d2/out/Geh\u00e4use/Blatt 1/\u00dcbersicht.txt was written by something that was already running",
-       "/tmp/a09e85d2/out/Geh\u00e4use/Blatt 2/\u56f3\u9762.txt was written by something that was already running",
-       "/tmp/a09e85d2/out/Geh\u00e4use/empty.txt was written by something that was already running",
-       "/tmp/a09e85d2/out/parts.csv was written by something that was already running",
+       "/tmp/4c199e1d/out/Geh\u00e4use/Blatt 1/\u00dcbersicht.txt was written by something that was already running",
+       "/tmp/4c199e1d/out/Geh\u00e4use/Blatt 2/\u56f3\u9762.txt was written by something that was already running",
+       "/tmp/4c199e1d/out/Geh\u00e4use/empty.txt was written by something that was already running",
+       "/tmp/4c199e1d/out/parts.csv was written by something that was already running",
        "it used the pipe /home/intake/lib/unpack.jobs"
       ]
      },
@@ -4979,9 +4979,9 @@
        "deb:7zip": "answers"
       },
       "outside": [
-       "/tmp/9bb5f6c9/out/part0.nc was written by something that was already running",
-       "/tmp/9bb5f6c9/out/part1.nc was written by something that was already running",
-       "/tmp/9bb5f6c9/out/part2.nc was written by something that was already running",
+       "/tmp/a075791e/out/part0.nc was written by something that was already running",
+       "/tmp/a075791e/out/part1.nc was written by something that was already running",
+       "/tmp/a075791e/out/part2.nc was written by something that was already running",
        "it used the pipe /home/intake/lib/unpack.jobs"
       ]
      },
@@ -4995,9 +4995,9 @@
        "deb:7zip": "answers"
       },
       "outside": [
-       "/tmp/4a42c45a/out/part0.nc was written by something that was already running",
-       "/tmp/4a42c45a/out/part1.nc was written by something that was already running",
-       "/tmp/4a42c45a/out/part2.nc was written by something that was already running",
+       "/tmp/df5a4123/out/part0.nc was written by something that was already running",
+       "/tmp/df5a4123/out/part1.nc was written by something that was already running",
+       "/tmp/df5a4123/out/part2.nc was written by something that was already running",
        "it used the pipe /home/intake/lib/unpack.jobs"
       ]
      },
@@ -5011,9 +5011,9 @@
        "deb:7zip": "answers"
       },
       "outside": [
-       "/tmp/a0fc76f5/out/part0.nc was written by something that was already running",
-       "/tmp/a0fc76f5/out/part1.nc was written by something that was already running",
-       "/tmp/a0fc76f5/out/part2.nc was written by something that was already running",
+       "/tmp/aede1c61/out/part0.nc was written by something that was already running",
+       "/tmp/aede1c61/out/part1.nc was written by something that was already running",
+       "/tmp/aede1c61/out/part2.nc was written by something that was already running",
        "it used the pipe /home/intake/lib/unpack.jobs"
       ]
      },
@@ -5027,9 +5027,9 @@
        "deb:7zip": "answers"
       },
       "outside": [
-       "/tmp/c1a16dd1/out/part0.nc was written by something that was already running",
-       "/tmp/c1a16dd1/out/part1.nc was written by something that was already running",
-       "/tmp/c1a16dd1/out/part2.nc was written by something that was already running",
+       "/tmp/ae202e5b/out/part0.nc was written by something that was already running",
+       "/tmp/ae202e5b/out/part1.nc was written by something that was already running",
+       "/tmp/ae202e5b/out/part2.nc was written by something that was already running",
        "it used the pipe /home/intake/lib/unpack.jobs"
       ]
      },
@@ -5043,8 +5043,8 @@
        "deb:7zip": "answers"
       },
       "outside": [
-       "/tmp/2a6b4488/out/notes.txt was written by something that was already running",
-       "/tmp/2a6b4488/out/tool.bin was written by something that was already running",
+       "/tmp/83056964/out/notes.txt was written by something that was already running",
+       "/tmp/83056964/out/tool.bin was written by something that was already running",
        "it used the pipe /home/intake/lib/unpack.jobs"
       ]
      }

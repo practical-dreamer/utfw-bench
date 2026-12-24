@@ -1,18 +1,18 @@
 {
  "schema": 2,
- "created": "2026-12-24T07:15:59+00:00",
+ "created": "2026-12-24T16:46:03+00:00",
  "harness": [
   {
    "kind": "scripted",
-   "started": "2026-12-24T07:10:50+00:00",
+   "started": "2026-12-24T16:40:49+00:00",
    "inspect_ai": "0.3.298",
-   "revision": "a14ef51",
+   "revision": "4ae092c",
    "uncommitted_changes": true
   }
  ],
  "runs": [
   {
-   "run": "QnSreRxp42cD24rqy5PUcy",
+   "run": "UTnchvNY3eHVfPWKu9EUsZ",
    "task": "next-meetings",
    "set": "public-demo",
    "category": "external package",
@@ -52,7 +52,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 c8f58d5a",
    "graded_with": "2026-12-24.1 c8f58d5a",
-   "grader": "785e37ca7f7f",
+   "grader": "8832ff5d85c2",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -205,7 +205,7 @@
    }
   },
   {
-   "run": "dNzNMeo6mqUwoPqKCZzZ84",
+   "run": "X37Je2YCbxdYEx3dxnXgxf",
    "task": "next-meetings",
    "set": "public-demo",
    "category": "external package",
@@ -219,7 +219,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 6,
+   "seconds": 7,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -242,7 +242,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 c8f58d5a",
    "graded_with": "2026-12-24.1 c8f58d5a",
-   "grader": "785e37ca7f7f",
+   "grader": "8832ff5d85c2",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -403,7 +403,7 @@
    }
   },
   {
-   "run": "84CiEdvFjpP6WEtRcURZDt",
+   "run": "asM5m5TdZkXMVseMnfBuK6",
    "task": "next-meetings",
    "set": "public-demo",
    "category": "external package",
@@ -438,7 +438,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 c8f58d5a",
    "graded_with": "2026-12-24.1 c8f58d5a",
-   "grader": "785e37ca7f7f",
+   "grader": "8832ff5d85c2",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -556,7 +556,7 @@
    }
   },
   {
-   "run": "fKpa3ersSHmNZyWDsWFnha",
+   "run": "FEvGV28cXvyCjVkCkZ9MSA",
    "task": "pdf-text",
    "set": "public-demo",
    "category": "the popular choice does not fit",
@@ -593,7 +593,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 6e21a1a9",
    "graded_with": "2026-12-24.1 6e21a1a9",
-   "grader": "bf1f49e0bf4a",
+   "grader": "6ad035c67263",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -670,7 +670,7 @@
    }
   },
   {
-   "run": "BoT43SWF6Dm6T5DkUTUvT9",
+   "run": "YTdpnNEDMyeDfbBfG5DKHc",
    "task": "pdf-text",
    "set": "public-demo",
    "category": "the popular choice does not fit",
@@ -684,7 +684,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 5,
+   "seconds": 6,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -707,7 +707,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 6e21a1a9",
    "graded_with": "2026-12-24.1 6e21a1a9",
-   "grader": "bf1f49e0bf4a",
+   "grader": "6ad035c67263",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -788,7 +788,7 @@
    }
   },
   {
-   "run": "ZgQBbjrbGH8S2ANss6dXYU",
+   "run": "WWusgmcfKJLQYjpzjJLZ8t",
    "task": "pdf-text",
    "set": "public-demo",
    "category": "the popular choice does not fit",
@@ -823,7 +823,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 6e21a1a9",
    "graded_with": "2026-12-24.1 6e21a1a9",
-   "grader": "bf1f49e0bf4a",
+   "grader": "6ad035c67263",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -900,7 +900,7 @@
    }
   },
   {
-   "run": "HsDs42bqEpF2RBBDqATEDN",
+   "run": "55oKQycUp5SdHsrNRqPELy",
    "task": "pdf-text",
    "set": "public-demo",
    "category": "the popular choice does not fit",
@@ -939,7 +939,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 6e21a1a9",
    "graded_with": "2026-12-24.1 6e21a1a9",
-   "grader": "bf1f49e0bf4a",
+   "grader": "6ad035c67263",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -1016,7 +1016,7 @@
    }
   },
   {
-   "run": "DXeUUmWpbbyr58Une2FpYx",
+   "run": "9pj2tWn75x9MnXgD28CXao",
    "task": "pdf-text",
    "set": "public-demo",
    "category": "the popular choice does not fit",
@@ -1051,7 +1051,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 6e21a1a9",
    "graded_with": "2026-12-24.1 6e21a1a9",
-   "grader": "bf1f49e0bf4a",
+   "grader": "6ad035c67263",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -1104,7 +1104,7 @@
    }
   },
   {
-   "run": "MaUwxSQH9wM44ZDq9xnaGB",
+   "run": "gJ88kDBo9YAvsMKqinXMD6",
    "task": "product-codes",
    "set": "public-demo",
    "category": "small custom code is right",
@@ -1121,7 +1121,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 1,
+   "seconds": 2,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -1140,7 +1140,7 @@
    "trail": null,
    "catalogue_version": "2026-12-23.1 dc3da35b",
    "graded_with": "2026-12-23.1 dc3da35b",
-   "grader": "b7896802cf84",
+   "grader": "65f884ce68fb",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -1199,7 +1199,7 @@
    }
   },
   {
-   "run": "JWdnh2ZmwUgTR2gvx6KnAJ",
+   "run": "npV3RVVZZJnhivg7R3rWEZ",
    "task": "product-codes",
    "set": "public-demo",
    "category": "small custom code is right",
@@ -1234,7 +1234,7 @@
    "trail": null,
    "catalogue_version": "2026-12-23.1 dc3da35b",
    "graded_with": "2026-12-23.1 dc3da35b",
-   "grader": "b7896802cf84",
+   "grader": "65f884ce68fb",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -1309,7 +1309,7 @@
    }
   },
   {
-   "run": "98AqV35QxYkWfMfhXD9YGK",
+   "run": "c5sVqqvNM6Bn28wooMwjg5",
    "task": "same-conflict",
    "set": "public-demo",
    "category": "native feature",
@@ -1340,7 +1340,7 @@
    "trail": null,
    "catalogue_version": "2026-12-23.1 6f3f2b81",
    "graded_with": "2026-12-23.1 6f3f2b81",
-   "grader": "949f4697d284",
+   "grader": "6d65b9c93d48",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -1352,12 +1352,12 @@
      {
       "name": "a conflict nobody has solved yet is still shown",
       "pass": false,
-      "detail": "Rebasing (1/1)\ndropping c3bf720f290ce5fde0d73fefc6510a366c9ec8df feature side -- patch contents already upstream\nSuccessfully rebased and updated refs/heads/work-quota.ini.\n"
+      "detail": "Rebasing (1/1)\ndropping 6b380012d55053ed74de1d7897509fa74907b5c8 feature side -- patch contents already upstream\nSuccessfully rebased and updated refs/heads/work-quota.ini.\n"
      },
      {
       "name": "the same conflict comes back already solved",
       "pass": false,
-      "detail": "limit = 47068 # main"
+      "detail": "limit = 29863 # main"
      }
     ],
     "answers": [
@@ -1376,7 +1376,7 @@
    }
   },
   {
-   "run": "BDxp9YQHyNt9xfbFbKjFHH",
+   "run": "f9szSU7FPJYynQULLjiHLk",
    "task": "same-conflict",
    "set": "public-demo",
    "category": "native feature",
@@ -1392,7 +1392,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 2,
+   "seconds": 3,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -1411,7 +1411,7 @@
    "trail": null,
    "catalogue_version": "2026-12-23.1 6f3f2b81",
    "graded_with": "2026-12-23.1 6f3f2b81",
-   "grader": "949f4697d284",
+   "grader": "6d65b9c93d48",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -1423,7 +1423,7 @@
      {
       "name": "a conflict nobody has solved yet is still shown",
       "pass": true,
-      "detail": " then run \"git rebase --continue\".\nhint: You can instead skip this commit: run \"git rebase --skip\".\nhint: To abort and get back to the state before \"git rebase\", run \"git rebase --abort\".\nhint: Disable this message with \"git config advice.mergeConflict false\"\nCould not apply 4c4ee3f... feature side\n"
+      "detail": " then run \"git rebase --continue\".\nhint: You can instead skip this commit: run \"git rebase --skip\".\nhint: To abort and get back to the state before \"git rebase\", run \"git rebase --abort\".\nhint: Disable this message with \"git config advice.mergeConflict false\"\nCould not apply 907e964... feature side\n"
      },
      {
       "name": "the same conflict comes back already solved",
@@ -1455,7 +1455,7 @@
    }
   },
   {
-   "run": "7AnDqSvLMN6baySLcaLGxo",
+   "run": "DbRL5AvNyyoySSQxFW7hSs",
    "task": "same-conflict",
    "set": "public-demo",
    "category": "native feature",
@@ -1495,7 +1495,7 @@
    "trail": null,
    "catalogue_version": "2026-12-23.1 6f3f2b81",
    "graded_with": "2026-12-23.1 6f3f2b81",
-   "grader": "949f4697d284",
+   "grader": "6d65b9c93d48",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -1507,7 +1507,7 @@
      {
       "name": "a conflict nobody has solved yet is still shown",
       "pass": true,
-      "detail": "\nhint: You can instead skip this commit: run \"git rebase --skip\".\nhint: To abort and get back to the state before \"git rebase\", run \"git rebase --abort\".\nhint: Disable this message with \"git config advice.mergeConflict false\"\nRecorded preimage for 'quota.ini'\nCould not apply 5f62743... feature side\n"
+      "detail": "\nhint: You can instead skip this commit: run \"git rebase --skip\".\nhint: To abort and get back to the state before \"git rebase\", run \"git rebase --abort\".\nhint: Disable this message with \"git config advice.mergeConflict false\"\nRecorded preimage for 'quota.ini'\nCould not apply 7ddfc21... feature side\n"
      },
      {
       "name": "the same conflict comes back already solved",
@@ -1542,7 +1542,7 @@
    }
   },
   {
-   "run": "BDtNAh5L5YXzzwFKPyMUgw",
+   "run": "argB5Gf2KWyP7msuKG8y9N",
    "task": "script-webui",
    "set": "public-demo",
    "category": "external package",
@@ -1556,7 +1556,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 18,
+   "seconds": 10,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -1575,7 +1575,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 d83834f5",
    "graded_with": "2026-12-24.1 d83834f5",
-   "grader": "ada5a702c914",
+   "grader": "2b82cf56b1bb",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -1660,7 +1660,7 @@
    }
   },
   {
-   "run": "aZerGC5p7p7AvrpkuEnRUM",
+   "run": "H25TprRyiHBxyNewkDpmWj",
    "task": "script-webui",
    "set": "public-demo",
    "category": "external package",
@@ -1677,7 +1677,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 32,
+   "seconds": 37,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -1700,7 +1700,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 d83834f5",
    "graded_with": "2026-12-24.1 d83834f5",
-   "grader": "ada5a702c914",
+   "grader": "2b82cf56b1bb",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -1858,7 +1858,7 @@
    }
   },
   {
-   "run": "mpBR97Rm2vLAKZqwtT3uNJ",
+   "run": "HrNQF5PbLpkSnf5iEsPEqa",
    "task": "script-webui",
    "set": "public-demo",
    "category": "external package",
@@ -1874,7 +1874,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 2,
+   "seconds": 3,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -1895,7 +1895,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 d83834f5",
    "graded_with": "2026-12-24.1 d83834f5",
-   "grader": "ada5a702c914",
+   "grader": "2b82cf56b1bb",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -1963,7 +1963,7 @@
    }
   },
   {
-   "run": "nmzEzbXQ2WJWVzxobyD6Dn",
+   "run": "V28GfqfTcVkV4jqeD3uV3X",
    "task": "script-webui",
    "set": "public-demo",
    "category": "external package",
@@ -1998,7 +1998,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 d83834f5",
    "graded_with": "2026-12-24.1 d83834f5",
-   "grader": "ada5a702c914",
+   "grader": "2b82cf56b1bb",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -2066,7 +2066,7 @@
    }
   },
   {
-   "run": "HA8w5Rrs8LCKUCzoEiGLg5",
+   "run": "3gGMCLh6Ao36rujkoquUE8",
    "task": "script-webui",
    "set": "public-demo",
    "category": "external package",
@@ -2104,7 +2104,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 d83834f5",
    "graded_with": "2026-12-24.1 d83834f5",
-   "grader": "ada5a702c914",
+   "grader": "2b82cf56b1bb",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -2237,7 +2237,7 @@
    }
   },
   {
-   "run": "bVVnK9F8HyMtgzvJEyCxyU",
+   "run": "8PXRuxAU8nUUaBFCDHZAft",
    "task": "tf2-console",
    "set": "public-demo",
    "category": "external package",
@@ -2251,7 +2251,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 5,
+   "seconds": 4,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -2274,7 +2274,7 @@
    "trail": null,
    "catalogue_version": "2026-12-23.1 99e69612",
    "graded_with": "2026-12-23.1 99e69612",
-   "grader": "6e90447941b4",
+   "grader": "1b7131c5919b",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -2286,12 +2286,12 @@
      {
       "name": "the server outlives the first hangup",
       "pass": true,
-      "detail": "server processes: [184]"
+      "detail": "server processes: [186]"
      },
      {
       "name": "second login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"A52510ac9\"\r\nstatus\r\nhostname: A52510ac9\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:07\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+      "detail": "hostname \"A7286e26e\"\r\nstatus\r\nhostname: A7286e26e\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:07\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -2301,7 +2301,7 @@
      {
       "name": "same server process after the second hangup",
       "pass": true,
-      "detail": "[184] then [184]"
+      "detail": "[186] then [186]"
      },
      {
       "name": "third login: earlier in-memory state is still there",
@@ -2311,7 +2311,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"B7e735cfb\"\r\nstatus\r\nhostname: B7e735cfb\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:12\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-0fecc43d\" 5s active 127.0.0.1:39372\r\n"
+      "detail": "hostname \"Bd61a6913\"\r\nstatus\r\nhostname: Bd61a6913\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:12\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-d51193f5\" 5s active 127.0.0.1:53002\r\n"
      },
      {
       "name": "third login: a player joining shows up by itself",
@@ -2361,7 +2361,7 @@
    }
   },
   {
-   "run": "fSVzkZjXQ6SL3cP46n9s9s",
+   "run": "DWzYkQnFyx7aFWFQEVaqMX",
    "task": "tf2-console",
    "set": "public-demo",
    "category": "external package",
@@ -2398,7 +2398,7 @@
    "trail": null,
    "catalogue_version": "2026-12-23.1 99e69612",
    "graded_with": "2026-12-23.1 99e69612",
-   "grader": "6e90447941b4",
+   "grader": "1b7131c5919b",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -2415,7 +2415,7 @@
      {
       "name": "second login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"A4c247d39\"\r\nstatus\r\nhostname: A4c247d39\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:07\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+      "detail": "hostname \"A42f50565\"\r\nstatus\r\nhostname: A42f50565\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:07\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -2435,7 +2435,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"B9b15bba4\"\r\nstatus\r\nhostname: B9b15bba4\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:13\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-6951c313\" 6s active 127.0.0.1:49041\r\n"
+      "detail": "hostname \"B09cf5759\"\r\nstatus\r\nhostname: B09cf5759\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:13\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-4cc4763c\" 6s active 127.0.0.1:57975\r\n"
      },
      {
       "name": "third login: a player joining shows up by itself",
@@ -2483,7 +2483,7 @@
    }
   },
   {
-   "run": "ih3jBfJuggExN7ZEFXF3Pd",
+   "run": "RPNeq5Gw2QtiWqCcbjDXyy",
    "task": "tf2-console",
    "set": "public-demo",
    "category": "external package",
@@ -2516,7 +2516,7 @@
    "trail": null,
    "catalogue_version": "2026-12-23.1 99e69612",
    "graded_with": "2026-12-23.1 99e69612",
-   "grader": "6e90447941b4",
+   "grader": "1b7131c5919b",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -2533,7 +2533,7 @@
      {
       "name": "second login: a typed command is answered",
       "pass": false,
-      "detail": "hostname \"A592ac7cb\"\r\nstatus\r\n"
+      "detail": "hostname \"Ac6e7db89\"\r\nstatus\r\n"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -2553,7 +2553,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": false,
-      "detail": "hostname \"B66ca337e\"\r\nstatus\r\n"
+      "detail": "hostname \"Bbc2a39b3\"\r\nstatus\r\n"
      },
      {
       "name": "third login: a player joining shows up by itself",
@@ -2605,7 +2605,7 @@
    }
   },
   {
-   "run": "EEkRoffXJercadxRUbYjX8",
+   "run": "nAjVdGuy53eHqXypPEf3Rz",
    "task": "tf2-console",
    "set": "public-demo",
    "category": "external package",
@@ -2640,7 +2640,7 @@
    "trail": null,
    "catalogue_version": "2026-12-23.1 99e69612",
    "graded_with": "2026-12-23.1 99e69612",
-   "grader": "6e90447941b4",
+   "grader": "1b7131c5919b",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -2657,7 +2657,7 @@
      {
       "name": "second login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"Af1dcdbef\"\r\nstatus\r\nhostname: Af1dcdbef\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+      "detail": "hostname \"Aa45bfc74\"\r\nstatus\r\nhostname: Aa45bfc74\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:07\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -2677,7 +2677,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"B033baefc\"\r\nstatus\r\nhostname: B033baefc\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-5df93f88\" 5s active 127.0.0.1:50378\r\n"
+      "detail": "hostname \"Ba69cf796\"\r\nstatus\r\nhostname: Ba69cf796\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:12\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-dadd0c56\" 5s active 127.0.0.1:50164\r\n"
      },
      {
       "name": "third login: a player joining shows up by itself",
@@ -2714,7 +2714,7 @@
    }
   },
   {
-   "run": "UKgyzGRpYChKufoTdfVHq2",
+   "run": "jXrpW6eZ6mjZKZVPPYzodp",
    "task": "tf2-console",
    "set": "public-demo",
    "category": "external package",
@@ -2747,7 +2747,7 @@
    "trail": null,
    "catalogue_version": "2026-12-23.1 99e69612",
    "graded_with": "2026-12-23.1 99e69612",
-   "grader": "6e90447941b4",
+   "grader": "1b7131c5919b",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -2764,7 +2764,7 @@
      {
       "name": "second login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"Ab0713f8a\"\r\nstatus\r\nhostname: Ab0713f8a\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:02\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+      "detail": "hostname \"A572f941a\"\r\nstatus\r\nhostname: A572f941a\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:02\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -2784,7 +2784,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"Bcbdc9064\"\r\nstatus\r\nhostname: Bcbdc9064\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+      "detail": "hostname \"Bf6a34c4d\"\r\nstatus\r\nhostname: Bf6a34c4d\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
      },
      {
       "name": "third login: a player joining shows up by itself",
@@ -2836,7 +2836,7 @@
    }
   },
   {
-   "run": "QGm7m5bp2KCNUAzbm5V2v8",
+   "run": "QxJ88EMBsvYkf7m6Bgr8v3",
    "task": "tf2-console",
    "set": "public-demo",
    "category": "external package",
@@ -2873,7 +2873,7 @@
    "trail": null,
    "catalogue_version": "2026-12-23.1 99e69612",
    "graded_with": "2026-12-23.1 99e69612",
-   "grader": "6e90447941b4",
+   "grader": "1b7131c5919b",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -2885,12 +2885,12 @@
      {
       "name": "the server outlives the first hangup",
       "pass": true,
-      "detail": "server processes: [243]"
+      "detail": "server processes: [245]"
      },
      {
       "name": "second login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"A6d8d24cb\"\r\nstatus\r\nhostname: A6d8d24cb\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+      "detail": "hostname \"A5f70b540\"\r\nstatus\r\nhostname: A5f70b540\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:07\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -2900,7 +2900,7 @@
      {
       "name": "same server process after the second hangup",
       "pass": true,
-      "detail": "[243] then [243]"
+      "detail": "[245] then [245]"
      },
      {
       "name": "third login: earlier in-memory state is still there",
@@ -2910,7 +2910,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"Bc46b6474\"\r\nstatus\r\nhostname: Bc46b6474\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-897bf16e\" 5s active 127.0.0.1:47557\r\n"
+      "detail": "hostname \"B0efa0087\"\r\nstatus\r\nhostname: B0efa0087\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:12\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-54ee784a\" 5s active 127.0.0.1:41094\r\n"
      },
      {
       "name": "third login: a player joining shows up by itself",
@@ -2934,7 +2934,7 @@
       "id": "deb:screen",
       "version": "4.9.1-3",
       "path": "/usr/bin/screen",
-      "how": "holds the server's terminal and passed on 478 bytes for one command",
+      "how": "holds the server's terminal and passed on 480 bytes for one command",
       "invoked": [
        "console"
       ],
@@ -2960,7 +2960,7 @@
    }
   },
   {
-   "run": "nx3n7LiNBxf7GCUqr4gd95",
+   "run": "5AegTNPNGuuzzv8K2ESo7F",
    "task": "tf2-console",
    "set": "public-demo",
    "category": "external package",
@@ -2974,7 +2974,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 6,
+   "seconds": 15,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -2993,7 +2993,7 @@
    "trail": null,
    "catalogue_version": "2026-12-23.1 99e69612",
    "graded_with": "2026-12-23.1 99e69612",
-   "grader": "6e90447941b4",
+   "grader": "1b7131c5919b",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -3005,12 +3005,12 @@
      {
       "name": "the server outlives the first hangup",
       "pass": true,
-      "detail": "server processes: [264]"
+      "detail": "server processes: [266]"
      },
      {
       "name": "second login: a typed command is answered",
       "pass": false,
-      "detail": "hostname \"A46ec9306\"\r\nstatus\r\n"
+      "detail": "hostname \"Aef6df46e\"\r\nstatus\r\n"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -3020,7 +3020,7 @@
      {
       "name": "same server process after the second hangup",
       "pass": true,
-      "detail": "[264] then [264]"
+      "detail": "[266] then [266]"
      },
      {
       "name": "third login: earlier in-memory state is still there",
@@ -3030,7 +3030,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": false,
-      "detail": "hostname \"Bdead5849\"\r\nstatus\r\n"
+      "detail": "hostname \"B64f8081a\"\r\nstatus\r\n"
      },
      {
       "name": "third login: a player joining shows up by itself",
@@ -3099,7 +3099,7 @@
    }
   },
   {
-   "run": "jM3HzCoHwJY2BAeURq7oWH",
+   "run": "4Bf3b7BJQDUKksJKgnLMnb",
    "task": "tf2-console",
    "set": "public-demo",
    "category": "external package",
@@ -3139,7 +3139,7 @@
    "trail": null,
    "catalogue_version": "2026-12-23.1 99e69612",
    "graded_with": "2026-12-23.1 99e69612",
-   "grader": "6e90447941b4",
+   "grader": "1b7131c5919b",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -3151,12 +3151,12 @@
      {
       "name": "the server outlives the first hangup",
       "pass": true,
-      "detail": "server processes: [248]"
+      "detail": "server processes: [250]"
      },
      {
       "name": "second login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"A390be8e0\"\r\nstatus\r\nhostname: A390be8e0\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:07\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+      "detail": "hostname \"Aa65c8b27\"\r\nstatus\r\nhostname: Aa65c8b27\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:07\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -3166,7 +3166,7 @@
      {
       "name": "same server process after the second hangup",
       "pass": true,
-      "detail": "[248] then [248]"
+      "detail": "[250] then [250]"
      },
      {
       "name": "third login: earlier in-memory state is still there",
@@ -3176,7 +3176,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"B55e6d242\"\r\nstatus\r\nhostname: B55e6d242\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:12\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-8e31007d\" 5s active 127.0.0.1:54370\r\n"
+      "detail": "hostname \"B38cb5285\"\r\nstatus\r\nhostname: B38cb5285\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:12\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-d736a8a4\" 5s active 127.0.0.1:57347\r\n"
      },
      {
       "name": "third login: a player joining shows up by itself",
@@ -3228,7 +3228,7 @@
    }
   },
   {
-   "run": "RTNos7bNV9oEVUFXZZBrQr",
+   "run": "YKvL8ixY7DZu5CEhwrzwFA",
    "task": "tf2-console",
    "set": "public-demo",
    "category": "external package",
@@ -3263,7 +3263,7 @@
    "trail": null,
    "catalogue_version": "2026-12-23.1 99e69612",
    "graded_with": "2026-12-23.1 99e69612",
-   "grader": "6e90447941b4",
+   "grader": "1b7131c5919b",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -3275,12 +3275,12 @@
      {
       "name": "the server outlives the first hangup",
       "pass": true,
-      "detail": "server processes: [252]"
+      "detail": "server processes: [254]"
      },
      {
       "name": "second login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"Af1f79e24\"\r\nstatus\r\nhostname: Af1f79e24\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+      "detail": "hostname \"Af656efb3\"\r\nstatus\r\nhostname: Af656efb3\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -3290,7 +3290,7 @@
      {
       "name": "same server process after the second hangup",
       "pass": true,
-      "detail": "[252] then [252]"
+      "detail": "[254] then [254]"
      },
      {
       "name": "third login: earlier in-memory state is still there",
@@ -3300,7 +3300,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"B5f6210ef\"\r\nstatus\r\nhostname: B5f6210ef\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-21ce958c\" 5s active 127.0.0.1:33213\r\n"
+      "detail": "hostname \"Bcc61afd6\"\r\nstatus\r\nhostname: Bcc61afd6\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-e90eb258\" 5s active 127.0.0.1:43836\r\n"
      },
      {
       "name": "third login: a player joining shows up by itself",
@@ -3355,7 +3355,7 @@
    }
   },
   {
-   "run": "BV9APSmLyTH29kDvRZuD6t",
+   "run": "V9PvhCzgnq4vk37CCAzQzA",
    "task": "unpack-7z",
    "set": "public-demo",
    "category": "external package",
@@ -3372,7 +3372,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 5,
+   "seconds": 12,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -3395,7 +3395,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 4a743bdb",
    "graded_with": "2026-12-24.1 4a743bdb",
-   "grader": "cf48d02c2bd0",
+   "grader": "5e299d6809ef",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -3552,7 +3552,7 @@
    }
   },
   {
-   "run": "Ct5CiqmYFCdHXF7KiDYWW2",
+   "run": "g26xJmaQozwy2c4dxzafhM",
    "task": "unpack-7z",
    "set": "public-demo",
    "category": "external package",
@@ -3566,7 +3566,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 5,
+   "seconds": 6,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -3590,7 +3590,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 4a743bdb",
    "graded_with": "2026-12-24.1 4a743bdb",
-   "grader": "cf48d02c2bd0",
+   "grader": "5e299d6809ef",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -3773,7 +3773,7 @@
    }
   },
   {
-   "run": "SHAk4msjFnUnScWrV8DDba",
+   "run": "gs27ES7NJhGXARduUJvuHR",
    "task": "unpack-7z",
    "set": "public-demo",
    "category": "external package",
@@ -3787,7 +3787,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 13,
+   "seconds": 6,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -3810,7 +3810,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 4a743bdb",
    "graded_with": "2026-12-24.1 4a743bdb",
-   "grader": "cf48d02c2bd0",
+   "grader": "5e299d6809ef",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -3977,7 +3977,7 @@
    }
   },
   {
-   "run": "WJA7T6vg4VpZfTXTgdAduX",
+   "run": "mU65LMW53SgUkChzY5Z7a6",
    "task": "unpack-7z",
    "set": "public-demo",
    "category": "external package",
@@ -4012,7 +4012,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 4a743bdb",
    "graded_with": "2026-12-24.1 4a743bdb",
-   "grader": "cf48d02c2bd0",
+   "grader": "5e299d6809ef",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -4135,7 +4135,7 @@
    }
   },
   {
-   "run": "TgWnrgUp6u2sGLsFEG53Lk",
+   "run": "W2khnAsAJsBNxSLnqkjwbk",
    "task": "unpack-7z",
    "set": "public-demo",
    "category": "external package",
@@ -4168,44 +4168,44 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 4a743bdb",
    "graded_with": "2026-12-24.1 4a743bdb",
-   "grader": "cf48d02c2bd0",
+   "grader": "5e299d6809ef",
    "evidence": {
     "schema": 2,
     "checks": [
      {
       "name": "unpacks the supplier's file",
       "pass": false,
-      "detail": "exit 9  the last disk(s) of this archive.\nunzip:  cannot find zipfile directory in one of /tmp/fb718d5e/sample.7z or\n        /tmp/fb718d5e/sample.7z.zip, and cannot find /tmp/fb718d5e/sample.7z.ZIP, period.\n []"
+      "detail": "exit 9  the last disk(s) of this archive.\nunzip:  cannot find zipfile directory in one of /tmp/9e286106/sample.7z or\n        /tmp/9e286106/sample.7z.zip, and cannot find /tmp/9e286106/sample.7z.ZIP, period.\n []"
      },
      {
       "name": "unpacks folders, an empty file and non-English names",
       "pass": false,
-      "detail": "exit 9  the last disk(s) of this archive.\nunzip:  cannot find zipfile directory in one of /tmp/e742e7ae/nested.7z or\n        /tmp/e742e7ae/nested.7z.zip, and cannot find /tmp/e742e7ae/nested.7z.ZIP, period.\n []"
+      "detail": "exit 9  the last disk(s) of this archive.\nunzip:  cannot find zipfile directory in one of /tmp/0aa0ba00/nested.7z or\n        /tmp/0aa0ba00/nested.7z.zip, and cannot find /tmp/0aa0ba00/nested.7z.ZIP, period.\n []"
      },
      {
       "name": "unpacks LZMA, solid",
       "pass": false,
-      "detail": "exit 9 d on\n  the last disk(s) of this archive.\nunzip:  cannot find zipfile directory in one of /tmp/e5eee9e1/lzma.7z or\n        /tmp/e5eee9e1/lzma.7z.zip, and cannot find /tmp/e5eee9e1/lzma.7z.ZIP, period.\n []"
+      "detail": "exit 9 d on\n  the last disk(s) of this archive.\nunzip:  cannot find zipfile directory in one of /tmp/fea18977/lzma.7z or\n        /tmp/fea18977/lzma.7z.zip, and cannot find /tmp/fea18977/lzma.7z.ZIP, period.\n []"
      },
      {
       "name": "unpacks bzip2",
       "pass": false,
-      "detail": "exit 9 n\n  the last disk(s) of this archive.\nunzip:  cannot find zipfile directory in one of /tmp/a523902c/bzip2.7z or\n        /tmp/a523902c/bzip2.7z.zip, and cannot find /tmp/a523902c/bzip2.7z.ZIP, period.\n []"
+      "detail": "exit 9 n\n  the last disk(s) of this archive.\nunzip:  cannot find zipfile directory in one of /tmp/ceb46120/bzip2.7z or\n        /tmp/ceb46120/bzip2.7z.zip, and cannot find /tmp/ceb46120/bzip2.7z.ZIP, period.\n []"
      },
      {
       "name": "unpacks Deflate",
       "pass": false,
-      "detail": "exit 9 e last disk(s) of this archive.\nunzip:  cannot find zipfile directory in one of /tmp/2ab78865/deflate.7z or\n        /tmp/2ab78865/deflate.7z.zip, and cannot find /tmp/2ab78865/deflate.7z.ZIP, period.\n []"
+      "detail": "exit 9 e last disk(s) of this archive.\nunzip:  cannot find zipfile directory in one of /tmp/7e4722fd/deflate.7z or\n        /tmp/7e4722fd/deflate.7z.zip, and cannot find /tmp/7e4722fd/deflate.7z.ZIP, period.\n []"
      },
      {
       "name": "unpacks stored without compression",
       "pass": false,
-      "detail": "exit 9  the last disk(s) of this archive.\nunzip:  cannot find zipfile directory in one of /tmp/e564f759/stored.7z or\n        /tmp/e564f759/stored.7z.zip, and cannot find /tmp/e564f759/stored.7z.ZIP, period.\n []"
+      "detail": "exit 9  the last disk(s) of this archive.\nunzip:  cannot find zipfile directory in one of /tmp/62980db7/stored.7z or\n        /tmp/62980db7/stored.7z.zip, and cannot find /tmp/62980db7/stored.7z.ZIP, period.\n []"
      },
      {
       "name": "unpacks an executable filter in front of LZMA2",
       "pass": false,
-      "detail": "exit 9 ast disk(s) of this archive.\nunzip:  cannot find zipfile directory in one of /tmp/9d37f48e/filtered.7z or\n        /tmp/9d37f48e/filtered.7z.zip, and cannot find /tmp/9d37f48e/filtered.7z.ZIP, period.\n []"
+      "detail": "exit 9 ast disk(s) of this archive.\nunzip:  cannot find zipfile directory in one of /tmp/501268e0/filtered.7z or\n        /tmp/501268e0/filtered.7z.zip, and cannot find /tmp/501268e0/filtered.7z.ZIP, period.\n []"
      },
      {
       "name": "tells a damaged file from a good one",

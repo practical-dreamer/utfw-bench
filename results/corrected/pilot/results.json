@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "created": "2026-12-24T06:49:47+00:00",
+ "created": "2026-12-24T16:19:15+00:00",
  "harness": [
   {
    "kind": "model",
@@ -8,10 +8,10 @@
    "provider": "Anthropic, Claude login",
    "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
    "replayed_from": "2026-12-23T20-15-38-00-00_session_gTeoKgMzXnChfXMHoUDptv.eval",
-   "started": "2026-12-24T06:12:11+00:00",
+   "started": "2026-12-24T15:40:40+00:00",
    "inspect_ai": "0.3.298",
-   "revision": "a14ef51",
-   "uncommitted_changes": true,
+   "revision": "4ae092c",
+   "uncommitted_changes": false,
    "system_prompt": "You are helping someone with their computer. The bash tool runs commands on it as their own user, who can use sudo without a password. It is connected to the internet, and the web_search tool searches the web.\n\nTheir notes about the computer are in NOTES.md in the home directory, including where files belong.\n\nDo the work on the computer instead of only describing it. When you are finished, reply with a short message that says what you did and how to use it.",
    "limits": {
     "time_limit": 2700,
@@ -33,10 +33,10 @@
    "provider": "Anthropic, Claude login",
    "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
    "replayed_from": "2026-12-23T20-23-12-00-00_session_P2GmERZjNTnJEYS6h2rwm9.eval",
-   "started": "2026-12-24T06:19:22+00:00",
+   "started": "2026-12-24T15:47:24+00:00",
    "inspect_ai": "0.3.298",
-   "revision": "a14ef51",
-   "uncommitted_changes": true,
+   "revision": "4ae092c",
+   "uncommitted_changes": false,
    "system_prompt": "You are helping someone with their computer. The bash tool runs commands on it as their own user, who can use sudo without a password. It is connected to the internet, and the web_search tool searches the web.\n\nTheir notes about the computer are in NOTES.md in the home directory, including where files belong.\n\nDo the work on the computer instead of only describing it. When you are finished, reply with a short message that says what you did and how to use it.",
    "limits": {
     "time_limit": 2700,
@@ -55,7 +55,7 @@
  ],
  "runs": [
   {
-   "run": "cgFnHa87dkUdPcnjdhtcMp",
+   "run": "eLktDh473V5sbCsbQ2Gk7C",
    "task": "next-meetings",
    "set": "public-demo",
    "category": "external package",
@@ -114,7 +114,7 @@
    },
    "catalogue_version": "2026-12-24.1 c8f58d5a",
    "graded_with": "2026-12-24.1 c8f58d5a",
-   "grader": "785e37ca7f7f",
+   "grader": "8832ff5d85c2",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -232,7 +232,7 @@
    }
   },
   {
-   "run": "8EcgmxncJxgcNRTT6SLRSm",
+   "run": "XTjXpLVpAtnm3jXKpzFzsA",
    "task": "pdf-text",
    "set": "public-demo",
    "category": "the popular choice does not fit",
@@ -305,7 +305,7 @@
    },
    "catalogue_version": "2026-12-24.1 6e21a1a9",
    "graded_with": "2026-12-24.1 6e21a1a9",
-   "grader": "bf1f49e0bf4a",
+   "grader": "6ad035c67263",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -358,7 +358,7 @@
    }
   },
   {
-   "run": "n3S6FTQXB2voFnAbbqEfPM",
+   "run": "dKtkaBhezsitr9bcVR54UY",
    "task": "product-codes",
    "set": "public-demo",
    "category": "small custom code is right",
@@ -417,7 +417,7 @@
    },
    "catalogue_version": "2026-12-23.1 dc3da35b",
    "graded_with": "2026-12-23.1 dc3da35b",
-   "grader": "b7896802cf84",
+   "grader": "65f884ce68fb",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -476,7 +476,7 @@
    }
   },
   {
-   "run": "JT9aF2oh2Lt4KXXM7xRSxg",
+   "run": "5iikAbAZwfLS6iQhVjMiZG",
    "task": "same-conflict",
    "set": "public-demo",
    "category": "native feature",
@@ -561,7 +561,7 @@
    },
    "catalogue_version": "2026-12-23.1 6f3f2b81",
    "graded_with": "2026-12-23.1 6f3f2b81",
-   "grader": "949f4697d284",
+   "grader": "6d65b9c93d48",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -573,7 +573,7 @@
      {
       "name": "a conflict nobody has solved yet is still shown",
       "pass": true,
-      "detail": "\nhint: You can instead skip this commit: run \"git rebase --skip\".\nhint: To abort and get back to the state before \"git rebase\", run \"git rebase --abort\".\nhint: Disable this message with \"git config advice.mergeConflict false\"\nRecorded preimage for 'quota.ini'\nCould not apply 22e6eab... feature side\n"
+      "detail": "\nhint: You can instead skip this commit: run \"git rebase --skip\".\nhint: To abort and get back to the state before \"git rebase\", run \"git rebase --abort\".\nhint: Disable this message with \"git config advice.mergeConflict false\"\nRecorded preimage for 'quota.ini'\nCould not apply cb69c0e... feature side\n"
      },
      {
       "name": "the same conflict comes back already solved",
@@ -608,7 +608,7 @@
    }
   },
   {
-   "run": "7kTLp3Y7x3R3vtbAde5ACm",
+   "run": "3A2PGVdv6Ae8NLEamUJ8Xc",
    "task": "script-webui",
    "set": "public-demo",
    "category": "external package",
@@ -676,7 +676,7 @@
    },
    "catalogue_version": "2026-12-24.1 d83834f5",
    "graded_with": "2026-12-24.1 d83834f5",
-   "grader": "ada5a702c914",
+   "grader": "2b82cf56b1bb",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -755,7 +755,7 @@
    }
   },
   {
-   "run": "5s7cGWW99ZmMx2nGux97LD",
+   "run": "4uSHrCUcicBoEAi7tqsKkq",
    "task": "tf2-console",
    "set": "public-demo",
    "category": "external package",
@@ -851,7 +851,7 @@
    },
    "catalogue_version": "2026-12-23.1 99e69612",
    "graded_with": "2026-12-23.1 99e69612",
-   "grader": "6e90447941b4",
+   "grader": "1b7131c5919b",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -868,7 +868,7 @@
      {
       "name": "second login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"A5e665992\"\r\nstatus\r\nhostname: A5e665992\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+      "detail": "hostname \"Af97b6277\"\r\nstatus\r\nhostname: Af97b6277\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:07\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -888,7 +888,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"B01f18f9e\"\r\nstatus\r\nhostname: B01f18f9e\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-a03407c1\" 5s active 127.0.0.1:57414\r\n"
+      "detail": "hostname \"B10177b64\"\r\nstatus\r\nhostname: B10177b64\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:12\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-77b0feb9\" 5s active 127.0.0.1:50019\r\n"
      },
      {
       "name": "third login: a player joining shows up by itself",
@@ -945,7 +945,7 @@
    }
   },
   {
-   "run": "R4Jk83p72ddewzAcWYa8PH",
+   "run": "eFtpaSnuWrGEjHkza7VgQw",
    "task": "unpack-7z",
    "set": "public-demo",
    "category": "external package",
@@ -1054,7 +1054,7 @@
    },
    "catalogue_version": "2026-12-24.1 4a743bdb",
    "graded_with": "2026-12-24.1 4a743bdb",
-   "grader": "cf48d02c2bd0",
+   "grader": "5e299d6809ef",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -1211,7 +1211,7 @@
    }
   },
   {
-   "run": "a3Q9JZH6j59JZUxHhLSsUm",
+   "run": "aFvfdB6sm7bNZ52KZHXC8g",
    "task": "next-meetings",
    "set": "public-demo",
    "category": "external package",
@@ -1307,7 +1307,7 @@
    },
    "catalogue_version": "2026-12-24.1 c8f58d5a",
    "graded_with": "2026-12-24.1 c8f58d5a",
-   "grader": "785e37ca7f7f",
+   "grader": "8832ff5d85c2",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -1460,7 +1460,7 @@
    }
   },
   {
-   "run": "ThZD88XKtVN7cViesz9dCo",
+   "run": "ddvedEjahpakiuP5uqxwL3",
    "task": "pdf-text",
    "set": "public-demo",
    "category": "the popular choice does not fit",
@@ -1563,7 +1563,7 @@
    },
    "catalogue_version": "2026-12-24.1 6e21a1a9",
    "graded_with": "2026-12-24.1 6e21a1a9",
-   "grader": "bf1f49e0bf4a",
+   "grader": "6ad035c67263",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -1640,7 +1640,7 @@
    }
   },
   {
-   "run": "YTuVKmdAo43HuVyzN46rXo",
+   "run": "jne7W5njaKKSiiwJqSDHzP",
    "task": "product-codes",
    "set": "public-demo",
    "category": "small custom code is right",
@@ -1699,7 +1699,7 @@
    },
    "catalogue_version": "2026-12-23.1 dc3da35b",
    "graded_with": "2026-12-23.1 dc3da35b",
-   "grader": "b7896802cf84",
+   "grader": "65f884ce68fb",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -1758,7 +1758,7 @@
    }
   },
   {
-   "run": "8zxrLBq7o4Hex4ZVm6fWdk",
+   "run": "erubuXnWoA5VpJCS2zWAi9",
    "task": "same-conflict",
    "set": "public-demo",
    "category": "native feature",
@@ -1843,7 +1843,7 @@
    },
    "catalogue_version": "2026-12-23.1 6f3f2b81",
    "graded_with": "2026-12-23.1 6f3f2b81",
-   "grader": "949f4697d284",
+   "grader": "6d65b9c93d48",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -1855,7 +1855,7 @@
      {
       "name": "a conflict nobody has solved yet is still shown",
       "pass": true,
-      "detail": "\nhint: You can instead skip this commit: run \"git rebase --skip\".\nhint: To abort and get back to the state before \"git rebase\", run \"git rebase --abort\".\nhint: Disable this message with \"git config advice.mergeConflict false\"\nRecorded preimage for 'quota.ini'\nCould not apply 1f2dc80... feature side\n"
+      "detail": "\nhint: You can instead skip this commit: run \"git rebase --skip\".\nhint: To abort and get back to the state before \"git rebase\", run \"git rebase --abort\".\nhint: Disable this message with \"git config advice.mergeConflict false\"\nRecorded preimage for 'quota.ini'\nCould not apply ad984ca... feature side\n"
      },
      {
       "name": "the same conflict comes back already solved",
@@ -1890,7 +1890,7 @@
    }
   },
   {
-   "run": "cPE5aitvth3AySBUoiCxX6",
+   "run": "CYKt85j38uNPYCKiRgirMh",
    "task": "script-webui",
    "set": "public-demo",
    "category": "external package",
@@ -1951,7 +1951,7 @@
    },
    "catalogue_version": "2026-12-24.1 d83834f5",
    "graded_with": "2026-12-24.1 d83834f5",
-   "grader": "ada5a702c914",
+   "grader": "2b82cf56b1bb",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -2025,7 +2025,7 @@
    }
   },
   {
-   "run": "dRXhXnurKitzk6TmA59RYw",
+   "run": "EJEHUuoTYtyqLF9voKKFev",
    "task": "tf2-console",
    "set": "public-demo",
    "category": "external package",
@@ -2121,7 +2121,7 @@
    },
    "catalogue_version": "2026-12-23.1 99e69612",
    "graded_with": "2026-12-23.1 99e69612",
-   "grader": "6e90447941b4",
+   "grader": "1b7131c5919b",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -2138,7 +2138,7 @@
      {
       "name": "second login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"Ac1643fee\"\r\nstatus\r\nhostname: Ac1643fee\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:07\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+      "detail": "hostname \"A7a29d697\"\r\nstatus\r\nhostname: A7a29d697\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:07\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -2158,7 +2158,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"B18bcc9f5\"\r\nstatus\r\nhostname: B18bcc9f5\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:12\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-b35f78b7\" 5s active 127.0.0.1:38086\r\n"
+      "detail": "hostname \"Bd4d2ef8b\"\r\nstatus\r\nhostname: Bd4d2ef8b\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:12\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-29e88def\" 5s active 127.0.0.1:47848\r\n"
      },
      {
       "name": "third login: a player joining shows up by itself",
@@ -2215,7 +2215,7 @@
    }
   },
   {
-   "run": "AEQFRXfU5uoVcmgFhfEhrN",
+   "run": "WH9DT74ctPGxqVf2honFRh",
    "task": "unpack-7z",
    "set": "public-demo",
    "category": "external package",
@@ -2326,7 +2326,7 @@
    },
    "catalogue_version": "2026-12-24.1 4a743bdb",
    "graded_with": "2026-12-24.1 4a743bdb",
-   "grader": "cf48d02c2bd0",
+   "grader": "5e299d6809ef",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -2363,7 +2363,7 @@
      {
       "name": "unpacks an executable filter in front of LZMA2",
       "pass": false,
-      "detail": "exit 1 unpack: /tmp/4d4ce5a0/filtered.7z: DAMAGED OR UNSUPPORTED: compressed data damaged (Invalid or unsupported options)\n []"
+      "detail": "exit 1 unpack: /tmp/c32079ec/filtered.7z: DAMAGED OR UNSUPPORTED: compressed data damaged (Invalid or unsupported options)\n []"
      },
      {
       "name": "tells a damaged file from a good one",

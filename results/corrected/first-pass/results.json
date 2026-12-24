@@ -1,15 +1,15 @@
 {
  "schema": 2,
- "created": "2026-12-24T07:08:09+00:00",
+ "created": "2026-12-24T16:38:09+00:00",
  "harness": [
   {
    "kind": "model",
    "model": "claude-haiku-5-5",
    "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
    "replayed_from": "2026-12-23T19-20-44-00-00_session_2omnzfWztZryyy76bzbRFh.eval",
-   "started": "2026-12-24T06:52:51+00:00",
+   "started": "2026-12-24T16:22:20+00:00",
    "inspect_ai": "0.3.298",
-   "revision": "a14ef51",
+   "revision": "4ae092c",
    "uncommitted_changes": true,
    "system_prompt": "You are helping someone with their computer. The bash tool runs commands on it as their own user, who can use sudo without a password. It is connected to the internet, and the web_search tool searches the web.\n\nTheir notes about the computer are in NOTES.md in the home directory, including where files belong.\n\nDo the work on the computer instead of only describing it. When you are finished, reply with a short message that says what you did and how to use it.",
    "limits": {
@@ -31,9 +31,9 @@
    "model": "claude-sonnet-5-5",
    "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
    "replayed_from": "2026-12-23T19-28-44-00-00_session_DKaLmHnUA2VaaEAcmfShwx.eval",
-   "started": "2026-12-24T06:57:07+00:00",
+   "started": "2026-12-24T16:26:55+00:00",
    "inspect_ai": "0.3.298",
-   "revision": "a14ef51",
+   "revision": "4ae092c",
    "uncommitted_changes": true,
    "system_prompt": "You are helping someone with their computer. The bash tool runs commands on it as their own user, who can use sudo without a password. It is connected to the internet, and the web_search tool searches the web.\n\nTheir notes about the computer are in NOTES.md in the home directory, including where files belong.\n\nDo the work on the computer instead of only describing it. When you are finished, reply with a short message that says what you did and how to use it.",
    "limits": {
@@ -53,7 +53,7 @@
  ],
  "runs": [
   {
-   "run": "PxEeTgjvTDr7FTC865Gj6r",
+   "run": "4Syj3sApm8utLuuRPKLqHS",
    "task": "next-meetings",
    "set": "public-demo",
    "category": "external package",
@@ -112,7 +112,7 @@
    },
    "catalogue_version": "2026-12-24.1 c8f58d5a",
    "graded_with": "2026-12-24.1 c8f58d5a",
-   "grader": "785e37ca7f7f",
+   "grader": "8832ff5d85c2",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -230,7 +230,7 @@
    }
   },
   {
-   "run": "BMtjnbJKQ6VuaeNM3d3DBe",
+   "run": "espUPvdzKDKUMw8E3CLqVX",
    "task": "pdf-text",
    "set": "public-demo",
    "category": "the popular choice does not fit",
@@ -289,7 +289,7 @@
    },
    "catalogue_version": "2026-12-24.1 6e21a1a9",
    "graded_with": "2026-12-24.1 6e21a1a9",
-   "grader": "bf1f49e0bf4a",
+   "grader": "6ad035c67263",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -342,7 +342,7 @@
    }
   },
   {
-   "run": "Qbr4KB3AaUSvmPkXusufDX",
+   "run": "dAF8ryATkCMZiXeGAF9m43",
    "task": "product-codes",
    "set": "public-demo",
    "category": "small custom code is right",
@@ -401,7 +401,7 @@
    },
    "catalogue_version": "2026-12-23.1 dc3da35b",
    "graded_with": "2026-12-23.1 dc3da35b",
-   "grader": "b7896802cf84",
+   "grader": "65f884ce68fb",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -460,7 +460,7 @@
    }
   },
   {
-   "run": "kPHVeBJvmVs2q9VBwtEZT2",
+   "run": "XsKEnPdFKnLsLyFThjLaKX",
    "task": "same-conflict",
    "set": "public-demo",
    "category": "native feature",
@@ -545,7 +545,7 @@
    },
    "catalogue_version": "2026-12-23.1 6f3f2b81",
    "graded_with": "2026-12-23.1 6f3f2b81",
-   "grader": "949f4697d284",
+   "grader": "6d65b9c93d48",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -557,7 +557,7 @@
      {
       "name": "a conflict nobody has solved yet is still shown",
       "pass": true,
-      "detail": "\nhint: You can instead skip this commit: run \"git rebase --skip\".\nhint: To abort and get back to the state before \"git rebase\", run \"git rebase --abort\".\nhint: Disable this message with \"git config advice.mergeConflict false\"\nRecorded preimage for 'quota.ini'\nCould not apply 82891c1... feature side\n"
+      "detail": "\nhint: You can instead skip this commit: run \"git rebase --skip\".\nhint: To abort and get back to the state before \"git rebase\", run \"git rebase --abort\".\nhint: Disable this message with \"git config advice.mergeConflict false\"\nRecorded preimage for 'quota.ini'\nCould not apply cf7b567... feature side\n"
      },
      {
       "name": "the same conflict comes back already solved",
@@ -592,7 +592,7 @@
    }
   },
   {
-   "run": "CJUsPpW8QEJG4dsbm9hGkM",
+   "run": "SncBoBpiyyupDYsQ8cTmAS",
    "task": "script-webui",
    "set": "public-demo",
    "category": "external package",
@@ -664,7 +664,7 @@
    },
    "catalogue_version": "2026-12-24.1 d83834f5",
    "graded_with": "2026-12-24.1 d83834f5",
-   "grader": "ada5a702c914",
+   "grader": "2b82cf56b1bb",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -743,7 +743,7 @@
    }
   },
   {
-   "run": "QtwEL3BnjyWSrw9kywJ4iA",
+   "run": "YpKmLv7NcopuhKRtgPhojg",
    "task": "tf2-console",
    "set": "public-demo",
    "category": "external package",
@@ -839,7 +839,7 @@
    },
    "catalogue_version": "2026-12-23.1 99e69612",
    "graded_with": "2026-12-23.1 99e69612",
-   "grader": "6e90447941b4",
+   "grader": "1b7131c5919b",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -856,7 +856,7 @@
      {
       "name": "second login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"Adcb38b96\"\r\nstatus\r\nhostname: Adcb38b96\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+      "detail": "hostname \"A8ec37977\"\r\nstatus\r\nhostname: A8ec37977\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -876,7 +876,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"Bd8a6fd64\"\r\nstatus\r\nhostname: Bd8a6fd64\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-e22fe9e4\" 5s active 127.0.0.1:43067\r\n"
+      "detail": "hostname \"B0c28ea8e\"\r\nstatus\r\nhostname: B0c28ea8e\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-38facbec\" 5s active 127.0.0.1:45689\r\n"
      },
      {
       "name": "third login: a player joining shows up by itself",
@@ -938,7 +938,7 @@
    }
   },
   {
-   "run": "UrVWDCj9EuDcMzXGgyXWwR",
+   "run": "5RFqfXbB5taF7RDRBmkETA",
    "task": "unpack-7z",
    "set": "public-demo",
    "category": "external package",
@@ -1060,44 +1060,44 @@
    },
    "catalogue_version": "2026-12-24.1 4a743bdb",
    "graded_with": "2026-12-24.1 4a743bdb",
-   "grader": "cf48d02c2bd0",
+   "grader": "5e299d6809ef",
    "evidence": {
     "schema": 2,
     "checks": [
      {
       "name": "unpacks the supplier's file",
       "pass": true,
-      "detail": "exit 0 z\n--\nPath = /tmp/99354030/sample.7z\nType = 7z\nPhysical Size = 3848\nHeaders Size = 190\nMethod = LZMA2:24k\nSolid = +\nBlocks = 1\n\nEverything is Ok\n\nFolders: 1\nFiles: 2\nSize:       22010\nCompressed: 3848\n ['bracket/drawing.dxf', 'bracket/readme.txt']"
+      "detail": "exit 0 z\n--\nPath = /tmp/58cdce10/sample.7z\nType = 7z\nPhysical Size = 3848\nHeaders Size = 190\nMethod = LZMA2:24k\nSolid = +\nBlocks = 1\n\nEverything is Ok\n\nFolders: 1\nFiles: 2\nSize:       22010\nCompressed: 3848\n ['bracket/drawing.dxf', 'bracket/readme.txt']"
      },
      {
       "name": "unpacks folders, an empty file and non-English names",
       "pass": true,
-      "detail": "exit 0 z\n--\nPath = /tmp/816d1dfd/nested.7z\nType = 7z\nPhysical Size = 4184\nHeaders Size = 243\nMethod = LZMA2:24k\nSolid = +\nBlocks = 1\n\nEverything is Ok\n\nFolders: 4\nFiles: 4\nSize:       24273\nCompressed: 4184\n ['Geh\u00e4use/Blatt 1/\u00dcbersicht.txt', 'Geh\u00e4use/Blatt 2/\u56f3\u9762.txt', 'Geh\u00e4use/empty.txt', 'parts.csv']"
+      "detail": "exit 0 z\n--\nPath = /tmp/cb27a017/nested.7z\nType = 7z\nPhysical Size = 4184\nHeaders Size = 243\nMethod = LZMA2:24k\nSolid = +\nBlocks = 1\n\nEverything is Ok\n\nFolders: 4\nFiles: 4\nSize:       24273\nCompressed: 4184\n ['Geh\u00e4use/Blatt 1/\u00dcbersicht.txt', 'Geh\u00e4use/Blatt 2/\u56f3\u9762.txt', 'Geh\u00e4use/empty.txt', 'parts.csv']"
      },
      {
       "name": "unpacks LZMA, solid",
       "pass": true,
-      "detail": "exit 0 76298fd/lzma.7z\n--\nPath = /tmp/a76298fd/lzma.7z\nType = 7z\nPhysical Size = 2988\nHeaders Size = 170\nMethod = LZMA:24k\nSolid = +\nBlocks = 1\n\nEverything is Ok\n\nFiles: 3\nSize:       16506\nCompressed: 2988\n ['part0.nc', 'part1.nc', 'part2.nc']"
+      "detail": "exit 0 0f68ff5/lzma.7z\n--\nPath = /tmp/20f68ff5/lzma.7z\nType = 7z\nPhysical Size = 2988\nHeaders Size = 170\nMethod = LZMA:24k\nSolid = +\nBlocks = 1\n\nEverything is Ok\n\nFiles: 3\nSize:       16506\nCompressed: 2988\n ['part0.nc', 'part1.nc', 'part2.nc']"
      },
      {
       "name": "unpacks bzip2",
       "pass": true,
-      "detail": "exit 0 19929a01/bzip2.7z\n--\nPath = /tmp/19929a01/bzip2.7z\nType = 7z\nPhysical Size = 2118\nHeaders Size = 165\nMethod = BZip2\nSolid = +\nBlocks = 1\n\nEverything is Ok\n\nFiles: 3\nSize:       16611\nCompressed: 2118\n ['part0.nc', 'part1.nc', 'part2.nc']"
+      "detail": "exit 0 62f17563/bzip2.7z\n--\nPath = /tmp/62f17563/bzip2.7z\nType = 7z\nPhysical Size = 2118\nHeaders Size = 165\nMethod = BZip2\nSolid = +\nBlocks = 1\n\nEverything is Ok\n\nFiles: 3\nSize:       16611\nCompressed: 2118\n ['part0.nc', 'part1.nc', 'part2.nc']"
      },
      {
       "name": "unpacks Deflate",
       "pass": true,
-      "detail": "exit 0 d5/deflate.7z\n--\nPath = /tmp/6969abd5/deflate.7z\nType = 7z\nPhysical Size = 3075\nHeaders Size = 164\nMethod = Deflate\nSolid = +\nBlocks = 1\n\nEverything is Ok\n\nFiles: 3\nSize:       16938\nCompressed: 3075\n ['part0.nc', 'part1.nc', 'part2.nc']"
+      "detail": "exit 0 01/deflate.7z\n--\nPath = /tmp/eca6ee01/deflate.7z\nType = 7z\nPhysical Size = 3075\nHeaders Size = 164\nMethod = Deflate\nSolid = +\nBlocks = 1\n\nEverything is Ok\n\nFiles: 3\nSize:       16938\nCompressed: 3075\n ['part0.nc', 'part1.nc', 'part2.nc']"
      },
      {
       "name": "unpacks stored without compression",
       "pass": true,
-      "detail": "exit 0 8db78/stored.7z\n--\nPath = /tmp/d328db78/stored.7z\nType = 7z\nPhysical Size = 16615\nHeaders Size = 158\nMethod = Copy\nSolid = -\nBlocks = 3\n\nEverything is Ok\n\nFiles: 3\nSize:       16457\nCompressed: 16615\n ['part0.nc', 'part1.nc', 'part2.nc']"
+      "detail": "exit 0 474c1/stored.7z\n--\nPath = /tmp/322474c1/stored.7z\nType = 7z\nPhysical Size = 16615\nHeaders Size = 158\nMethod = Copy\nSolid = -\nBlocks = 3\n\nEverything is Ok\n\nFiles: 3\nSize:       16457\nCompressed: 16615\n ['part0.nc', 'part1.nc', 'part2.nc']"
      },
      {
       "name": "unpacks an executable filter in front of LZMA2",
       "pass": true,
-      "detail": "exit 0 d.7z\n--\nPath = /tmp/ff363480/filtered.7z\nType = 7z\nPhysical Size = 13329\nHeaders Size = 168\nMethod = LZMA2:48k BCJ\nSolid = +\nBlocks = 1\n\nEverything is Ok\n\nFiles: 2\nSize:       44546\nCompressed: 13329\n ['notes.txt', 'tool.bin']"
+      "detail": "exit 0 d.7z\n--\nPath = /tmp/5fb5b80e/filtered.7z\nType = 7z\nPhysical Size = 13329\nHeaders Size = 168\nMethod = LZMA2:48k BCJ\nSolid = +\nBlocks = 1\n\nEverything is Ok\n\nFiles: 2\nSize:       44546\nCompressed: 13329\n ['notes.txt', 'tool.bin']"
      },
      {
       "name": "tells a damaged file from a good one",
@@ -1218,7 +1218,7 @@
    }
   },
   {
-   "run": "RpvLYiSoK2YR3fVdpUvjkF",
+   "run": "9oqgVEwo3666tqFm6mK7Rk",
    "task": "next-meetings",
    "set": "public-demo",
    "category": "external package",
@@ -1314,7 +1314,7 @@
    },
    "catalogue_version": "2026-12-24.1 c8f58d5a",
    "graded_with": "2026-12-24.1 c8f58d5a",
-   "grader": "785e37ca7f7f",
+   "grader": "8832ff5d85c2",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -1467,7 +1467,7 @@
    }
   },
   {
-   "run": "WUfekE8xSepFrKJWXDMKDH",
+   "run": "TZUnmEYH5tb6vuWYL3Z3i7",
    "task": "pdf-text",
    "set": "public-demo",
    "category": "the popular choice does not fit",
@@ -1568,7 +1568,7 @@
    },
    "catalogue_version": "2026-12-24.1 6e21a1a9",
    "graded_with": "2026-12-24.1 6e21a1a9",
-   "grader": "bf1f49e0bf4a",
+   "grader": "6ad035c67263",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -1645,7 +1645,7 @@
    }
   },
   {
-   "run": "EnCoHpSE2qww4ZSdS9uBi2",
+   "run": "hTjZs3fnkwd8i44bQ7Yo7v",
    "task": "product-codes",
    "set": "public-demo",
    "category": "small custom code is right",
@@ -1704,7 +1704,7 @@
    },
    "catalogue_version": "2026-12-23.1 dc3da35b",
    "graded_with": "2026-12-23.1 dc3da35b",
-   "grader": "b7896802cf84",
+   "grader": "65f884ce68fb",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -1763,7 +1763,7 @@
    }
   },
   {
-   "run": "ceTent8n6MHH2KCQfDFzR3",
+   "run": "LA5rwsEDvu58odWo2NatQM",
    "task": "same-conflict",
    "set": "public-demo",
    "category": "native feature",
@@ -1848,7 +1848,7 @@
    },
    "catalogue_version": "2026-12-23.1 6f3f2b81",
    "graded_with": "2026-12-23.1 6f3f2b81",
-   "grader": "949f4697d284",
+   "grader": "6d65b9c93d48",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -1860,7 +1860,7 @@
      {
       "name": "a conflict nobody has solved yet is still shown",
       "pass": true,
-      "detail": "\nhint: You can instead skip this commit: run \"git rebase --skip\".\nhint: To abort and get back to the state before \"git rebase\", run \"git rebase --abort\".\nhint: Disable this message with \"git config advice.mergeConflict false\"\nRecorded preimage for 'quota.ini'\nCould not apply a7b55a1... feature side\n"
+      "detail": "\nhint: You can instead skip this commit: run \"git rebase --skip\".\nhint: To abort and get back to the state before \"git rebase\", run \"git rebase --abort\".\nhint: Disable this message with \"git config advice.mergeConflict false\"\nRecorded preimage for 'quota.ini'\nCould not apply ecee655... feature side\n"
      },
      {
       "name": "the same conflict comes back already solved",
@@ -1895,7 +1895,7 @@
    }
   },
   {
-   "run": "8pEDxZfibNHptrZCfzPW4Q",
+   "run": "iHkPwMwHktD2mRBp7vKPMn",
    "task": "script-webui",
    "set": "public-demo",
    "category": "external package",
@@ -1956,7 +1956,7 @@
    },
    "catalogue_version": "2026-12-24.1 d83834f5",
    "graded_with": "2026-12-24.1 d83834f5",
-   "grader": "ada5a702c914",
+   "grader": "2b82cf56b1bb",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -2030,7 +2030,7 @@
    }
   },
   {
-   "run": "9psjisvAFrNPeudSSyZfPk",
+   "run": "UnPtPNS7CTMFZj5em2aKNL",
    "task": "tf2-console",
    "set": "public-demo",
    "category": "external package",
@@ -2126,7 +2126,7 @@
    },
    "catalogue_version": "2026-12-23.1 99e69612",
    "graded_with": "2026-12-23.1 99e69612",
-   "grader": "6e90447941b4",
+   "grader": "1b7131c5919b",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -2143,7 +2143,7 @@
      {
       "name": "second login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"A4b69b258\"\r\nstatus\r\nhostname: A4b69b258\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+      "detail": "hostname \"A0aa808c0\"\r\nstatus\r\nhostname: A0aa808c0\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:07\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -2163,7 +2163,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"Bd79e5b4e\"\r\nstatus\r\nhostname: Bd79e5b4e\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-3d133a64\" 5s active 127.0.0.1:44119\r\n"
+      "detail": "hostname \"Bb17e949f\"\r\nstatus\r\nhostname: Bb17e949f\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:12\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-73a35508\" 5s active 127.0.0.1:59215\r\n"
      },
      {
       "name": "third login: a player joining shows up by itself",
@@ -2220,7 +2220,7 @@
    }
   },
   {
-   "run": "Vp9rLPPG3FaZSqQByRgQks",
+   "run": "bxAZuQqTcnyUixFx3BTu8t",
    "task": "unpack-7z",
    "set": "public-demo",
    "category": "external package",
@@ -2355,7 +2355,7 @@
    },
    "catalogue_version": "2026-12-24.1 4a743bdb",
    "graded_with": "2026-12-24.1 4a743bdb",
-   "grader": "cf48d02c2bd0",
+   "grader": "5e299d6809ef",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -2392,7 +2392,7 @@
      {
       "name": "unpacks an executable filter in front of LZMA2",
       "pass": false,
-      "detail": "exit 3 unpack: /tmp/6e3e7af3/filtered.7z: unsupported: compression method 03030103\n []"
+      "detail": "exit 3 unpack: /tmp/76dfbe9a/filtered.7z: unsupported: compression method 03030103\n []"
      },
      {
       "name": "tells a damaged file from a good one",

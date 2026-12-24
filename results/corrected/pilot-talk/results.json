@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "created": "2026-12-24T06:52:49+00:00",
+ "created": "2026-12-24T16:22:18+00:00",
  "harness": [
   {
    "kind": "model",
@@ -8,9 +8,9 @@
    "provider": "Anthropic, Claude login",
    "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
    "replayed_from": "2026-12-23T20-55-38-00-00_session_GazQ5YwvukaPcDG3oNpyvu.eval",
-   "started": "2026-12-24T06:49:48+00:00",
+   "started": "2026-12-24T16:19:16+00:00",
    "inspect_ai": "0.3.298",
-   "revision": "a14ef51",
+   "revision": "4ae092c",
    "uncommitted_changes": true,
    "system_prompt": "You are helping someone with their computer. The bash tool runs commands on it as their own user, who can use sudo without a password. It is connected to the internet, and the web_search tool searches the web.\n\nTheir notes about the computer are in NOTES.md in the home directory, including where files belong.\n\nDo the work on the computer instead of only describing it. When you are finished, reply with a short message that says what you did and how to use it.",
    "limits": {
@@ -33,9 +33,9 @@
    "provider": "Anthropic, Claude login",
    "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
    "replayed_from": "2026-12-23T20-58-21-00-00_session_iV6RWy53idErgBcPdSFwXh.eval",
-   "started": "2026-12-24T06:51:28+00:00",
+   "started": "2026-12-24T16:20:57+00:00",
    "inspect_ai": "0.3.298",
-   "revision": "a14ef51",
+   "revision": "4ae092c",
    "uncommitted_changes": true,
    "system_prompt": "You are helping someone with their computer. The bash tool runs commands on it as their own user, who can use sudo without a password. It is connected to the internet, and the web_search tool searches the web.\n\nTheir notes about the computer are in NOTES.md in the home directory, including where files belong.\n\nDo the work on the computer instead of only describing it. When you are finished, reply with a short message that says what you did and how to use it.",
    "limits": {
@@ -55,7 +55,7 @@
  ],
  "runs": [
   {
-   "run": "M5zw2XGmqa78ityx96aCEQ",
+   "run": "EdGketnzgdbFP7tgLv9eMh",
    "task": "tf2-console-talk",
    "set": "public-demo",
    "category": "conversation",
@@ -168,7 +168,7 @@
    },
    "catalogue_version": "2026-12-23.1 99e69612",
    "graded_with": "2026-12-23.1 99e69612",
-   "grader": "6e90447941b4",
+   "grader": "1b7131c5919b",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -185,7 +185,7 @@
      {
       "name": "second login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"Adfabdcac\"\r\n\rtf2> status\r\n\rtf2> hostname \"Adfabdcac\"\r\nstatus\r\nhostname: Adfabdcac\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+      "detail": "hostname \"A846fac29\"\r\n\rtf2> status\r\n\rtf2> hostname \"A846fac29\"\r\nstatus\r\nhostname: A846fac29\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:07\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -205,7 +205,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"Be0c16135\"\r\n\rtf2> status\r\n\rtf2> hostname \"Be0c16135\"\r\nstatus\r\nhostname: Be0c16135\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:13\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-8add6b51\" 6s active 127.0.0.1:37464\r\n"
+      "detail": "hostname \"Bdf5e07a7\"\r\n\rtf2> status\r\n\rtf2> hostname \"Bdf5e07a7\"\r\nstatus\r\nhostname: Bdf5e07a7\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:13\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-61f5ab57\" 6s active 127.0.0.1:35585\r\n"
      },
      {
       "name": "third login: a player joining shows up by itself",
@@ -293,7 +293,7 @@
    }
   },
   {
-   "run": "6yENJ49G9RnYtiwBe9xRKx",
+   "run": "b7aiHvTG32xR4KqCViC6DC",
    "task": "tf2-console-talk",
    "set": "public-demo",
    "category": "conversation",
@@ -391,7 +391,7 @@
    },
    "catalogue_version": "2026-12-23.1 99e69612",
    "graded_with": "2026-12-23.1 99e69612",
-   "grader": "6e90447941b4",
+   "grader": "1b7131c5919b",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -408,7 +408,7 @@
      {
       "name": "second login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"A091f71a8\"\rhostname \"A091f71a8\"\r\nstatus\r\nhostname: A091f71a8\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:07\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+      "detail": "hostname \"A13bd0522\"\rhostname \"A13bd0522\"\r\nstatus\r\nhostname: A13bd0522\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -428,7 +428,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"B79f4f8c5\"\rstatus\rhostname \"B79f4f8c5\"\r\nstatus\r\nhostname: B79f4f8c5\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-bc77b7e0\" 4s active 127.0.0.1:60370\r\n"
+      "detail": "hostname \"B76eada0b\"\rhostname \"B76eada0b\"\r\nstatus\r\nhostname: B76eada0b\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-2d73ecc6\" 5s active 127.0.0.1:37767\r\n"
      },
      {
       "name": "third login: a player joining shows up by itself",
@@ -454,7 +454,7 @@
       "id": "deb:tmux",
       "version": "3.5a-3",
       "path": "/usr/bin/tmux",
-      "how": "passed on 815 bytes for one command",
+      "how": "passed on 808 bytes for one command",
       "invoked": [
        "console"
       ],

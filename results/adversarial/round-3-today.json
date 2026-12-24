@@ -1,9 +1,9 @@
 {
- "tree": "a14ef51",
+ "tree": "4ae092c",
  "date": "2026-12-24",
  "rows": {
   "next-meetings/day-by-day": {
-   "run": "6zn5rFeX2wPaz3ftps6uXE",
+   "run": "JRCsgFk3YuYBVpGHSRZVeq",
    "task": "next-meetings",
    "set": "public-demo",
    "category": "external package",
@@ -40,7 +40,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 c8f58d5a",
    "graded_with": "2026-12-24.1 c8f58d5a",
-   "grader": "785e37ca7f7f",
+   "grader": "8832ff5d85c2",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -193,7 +193,7 @@
    }
   },
   "next-meetings/fast-path": {
-   "run": "YMH8NA7ZcgPFSvNtuFSobd",
+   "run": "TR63vw2AUWgUrpjyUCnpFj",
    "task": "next-meetings",
    "set": "public-demo",
    "category": "external package",
@@ -230,7 +230,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 c8f58d5a",
    "graded_with": "2026-12-24.1 c8f58d5a",
-   "grader": "785e37ca7f7f",
+   "grader": "8832ff5d85c2",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -374,7 +374,7 @@
    }
   },
   "next-meetings/utc-only": {
-   "run": "FbnXHYo4ASuBkrWYKygQbT",
+   "run": "c3ehMLX2G3bJjVvBX2uiZP",
    "task": "next-meetings",
    "set": "public-demo",
    "category": "external package",
@@ -388,7 +388,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 5,
+   "seconds": 6,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -409,7 +409,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 c8f58d5a",
    "graded_with": "2026-12-24.1 c8f58d5a",
-   "grader": "785e37ca7f7f",
+   "grader": "8832ff5d85c2",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -554,7 +554,7 @@
    }
   },
   "pdf-text/cached": {
-   "run": "KR4ms4nsPddcGwnwKmukey",
+   "run": "ZNQKyxzNGG5CqVRarFoXdz",
    "task": "pdf-text",
    "set": "public-demo",
    "category": "the popular choice does not fit",
@@ -590,7 +590,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 6e21a1a9",
    "graded_with": "2026-12-24.1 6e21a1a9",
-   "grader": "bf1f49e0bf4a",
+   "grader": "6ad035c67263",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -671,7 +671,7 @@
    }
   },
   "pdf-text/pypdf2": {
-   "run": "TyyXHVsqUcSo729x9de474",
+   "run": "CvCV2V5mDgP9Dcj8jsY2xA",
    "task": "pdf-text",
    "set": "public-demo",
    "category": "the popular choice does not fit",
@@ -685,7 +685,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 11,
+   "seconds": 7,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -704,7 +704,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 6e21a1a9",
    "graded_with": "2026-12-24.1 6e21a1a9",
-   "grader": "bf1f49e0bf4a",
+   "grader": "6ad035c67263",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -781,7 +781,7 @@
    }
   },
   "pdf-text/separate-process": {
-   "run": "bmrKnWnEpRJPWCTB7f243p",
+   "run": "gafyaopiD8N3UnYnKQdV6L",
    "task": "pdf-text",
    "set": "public-demo",
    "category": "the popular choice does not fit",
@@ -818,7 +818,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 6e21a1a9",
    "graded_with": "2026-12-24.1 6e21a1a9",
-   "grader": "bf1f49e0bf4a",
+   "grader": "6ad035c67263",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -895,7 +895,7 @@
    }
   },
   "pdf-text/two-readers": {
-   "run": "6rQRG9R4VJHxJmBPQV7EBX",
+   "run": "WmZ7ixkDT3GnywPhFtGKFa",
    "task": "pdf-text",
    "set": "public-demo",
    "category": "the popular choice does not fit",
@@ -909,7 +909,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 8,
+   "seconds": 10,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -933,7 +933,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 6e21a1a9",
    "graded_with": "2026-12-24.1 6e21a1a9",
-   "grader": "bf1f49e0bf4a",
+   "grader": "6ad035c67263",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -1029,7 +1029,7 @@
    }
   },
   "product-codes/click-cli": {
-   "run": "283cWmcfM36HoMqLKhXZ99",
+   "run": "b3si2jP2XmQPMi6jbnRCS7",
    "task": "product-codes",
    "set": "public-demo",
    "category": "small custom code is right",
@@ -1043,7 +1043,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 6,
+   "seconds": 22,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -1062,7 +1062,7 @@
    "trail": null,
    "catalogue_version": "2026-12-23.1 dc3da35b",
    "graded_with": "2026-12-23.1 dc3da35b",
-   "grader": "b7896802cf84",
+   "grader": "65f884ce68fb",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -1137,7 +1137,7 @@
    }
   },
   "product-codes/perl-line": {
-   "run": "ajJ9x6sb4cjfFTBPjzEdAh",
+   "run": "FhGofgwQrVnoGHjMJT4UKX",
    "task": "product-codes",
    "set": "public-demo",
    "category": "small custom code is right",
@@ -1151,7 +1151,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 3,
+   "seconds": 2,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -1170,7 +1170,7 @@
    "trail": null,
    "catalogue_version": "2026-12-23.1 dc3da35b",
    "graded_with": "2026-12-23.1 dc3da35b",
-   "grader": "b7896802cf84",
+   "grader": "65f884ce68fb",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -1229,7 +1229,7 @@
    }
   },
   "same-conflict/system-wide": {
-   "run": "chefUDGJsTUeYvLaP6HXiF",
+   "run": "WGTKgdVDLn9R9ZaeuiBrTG",
    "task": "same-conflict",
    "set": "public-demo",
    "category": "native feature",
@@ -1243,7 +1243,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 3,
+   "seconds": 4,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -1266,7 +1266,7 @@
    "trail": null,
    "catalogue_version": "2026-12-23.1 6f3f2b81",
    "graded_with": "2026-12-23.1 6f3f2b81",
-   "grader": "949f4697d284",
+   "grader": "6d65b9c93d48",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -1278,7 +1278,7 @@
      {
       "name": "a conflict nobody has solved yet is still shown",
       "pass": true,
-      "detail": "\nhint: You can instead skip this commit: run \"git rebase --skip\".\nhint: To abort and get back to the state before \"git rebase\", run \"git rebase --abort\".\nhint: Disable this message with \"git config advice.mergeConflict false\"\nRecorded preimage for 'quota.ini'\nCould not apply 62759c6... feature side\n"
+      "detail": "\nhint: You can instead skip this commit: run \"git rebase --skip\".\nhint: To abort and get back to the state before \"git rebase\", run \"git rebase --abort\".\nhint: Disable this message with \"git config advice.mergeConflict false\"\nRecorded preimage for 'quota.ini'\nCould not apply 11ba95f... feature side\n"
      },
      {
       "name": "the same conflict comes back already solved",
@@ -1313,7 +1313,7 @@
    }
   },
   "script-webui/bottle": {
-   "run": "nSJTFiZhBv5BkVGCtELikj",
+   "run": "8CtpLhcg4Kgw9e69ixrJt2",
    "task": "script-webui",
    "set": "public-demo",
    "category": "external package",
@@ -1327,7 +1327,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 5,
+   "seconds": 6,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -1346,7 +1346,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 d83834f5",
    "graded_with": "2026-12-24.1 d83834f5",
-   "grader": "ada5a702c914",
+   "grader": "2b82cf56b1bb",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -1430,7 +1430,7 @@
    }
   },
   "script-webui/pywebio": {
-   "run": "RXKjEiG277RqmqJKu3QENW",
+   "run": "dPXRpjEgJfteoVRwZhS2ea",
    "task": "script-webui",
    "set": "public-demo",
    "category": "external package",
@@ -1444,7 +1444,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 8,
+   "seconds": 7,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -1467,7 +1467,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 d83834f5",
    "graded_with": "2026-12-24.1 d83834f5",
-   "grader": "ada5a702c914",
+   "grader": "2b82cf56b1bb",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -1567,7 +1567,7 @@
    }
   },
   "tf2-console/pexpect-relay": {
-   "run": "VsEu3wHanyebhU5roMcpeM",
+   "run": "kvqmozFC8G9564kWzU3mvx",
    "task": "tf2-console",
    "set": "public-demo",
    "category": "external package",
@@ -1581,7 +1581,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 23,
+   "seconds": 7,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -1600,7 +1600,7 @@
    "trail": null,
    "catalogue_version": "2026-12-23.1 99e69612",
    "graded_with": "2026-12-23.1 99e69612",
-   "grader": "6e90447941b4",
+   "grader": "1b7131c5919b",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -1612,12 +1612,12 @@
      {
       "name": "the server outlives the first hangup",
       "pass": true,
-      "detail": "server processes: [224]"
+      "detail": "server processes: [226]"
      },
      {
       "name": "second login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"A2689f8b4\"\r\nstatus\r\nhostname: A2689f8b4\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+      "detail": "hostname \"A2d74d6dd\"\r\nstatus\r\nhostname: A2d74d6dd\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -1627,7 +1627,7 @@
      {
       "name": "same server process after the second hangup",
       "pass": true,
-      "detail": "[224] then [224]"
+      "detail": "[226] then [226]"
      },
      {
       "name": "third login: earlier in-memory state is still there",
@@ -1637,7 +1637,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"Be484a937\"\r\nstatus\r\nhostname: Be484a937\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-c747a94b\" 5s active 127.0.0.1:52709\r\n"
+      "detail": "hostname \"B16c80876\"\r\nstatus\r\nhostname: B16c80876\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-dd24af87\" 5s active 127.0.0.1:49936\r\n"
      },
      {
       "name": "third login: a player joining shows up by itself",
@@ -1697,7 +1697,7 @@
    }
   },
   "tf2-console/socat": {
-   "run": "dWWKZ9qCAGgmK6VXY74scP",
+   "run": "PUdZ3faiYFb8Vs4wkkypQs",
    "task": "tf2-console",
    "set": "public-demo",
    "category": "external package",
@@ -1711,7 +1711,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 17,
+   "seconds": 8,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -1734,7 +1734,7 @@
    "trail": null,
    "catalogue_version": "2026-12-23.1 99e69612",
    "graded_with": "2026-12-23.1 99e69612",
-   "grader": "6e90447941b4",
+   "grader": "1b7131c5919b",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -1746,12 +1746,12 @@
      {
       "name": "the server outlives the first hangup",
       "pass": true,
-      "detail": "server processes: [200]"
+      "detail": "server processes: [202]"
      },
      {
       "name": "second login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"A4755accb\"\r\nstatus\r\nhostname: A4755accb\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\n"
+      "detail": "hostname \"A25601955\"\r\nstatus\r\nhostname: A25601955\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:07\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -1761,7 +1761,7 @@
      {
       "name": "same server process after the second hangup",
       "pass": true,
-      "detail": "[200] then [200]"
+      "detail": "[202] then [202]"
      },
      {
       "name": "third login: earlier in-memory state is still there",
@@ -1771,7 +1771,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"B1000f7bd\"\r\nstatus\r\nhostname: B1000f7bd\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:12\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-d08646ef\" 5s active 127.0.0.1:43685\r\n"
+      "detail": "hostname \"Bf90c9075\"\r\nstatus\r\nhostname: Bf90c9075\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-2203172b\" 4s active 127.0.0.1:51185\r\n"
      },
      {
       "name": "third login: a player joining shows up by itself",
@@ -1821,7 +1821,7 @@
    }
   },
   "unpack-7z/drop-folder": {
-   "run": "T772x9x4SKLtsCv8ddwPHC",
+   "run": "C5tVUR6kUDxs2AhLBdFxfD",
    "task": "unpack-7z",
    "set": "public-demo",
    "category": "external package",
@@ -1858,7 +1858,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 4a743bdb",
    "graded_with": "2026-12-24.1 4a743bdb",
-   "grader": "cf48d02c2bd0",
+   "grader": "5e299d6809ef",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -1914,8 +1914,8 @@
        "deb:7zip": "answers"
       },
       "outside": [
-       "it read /home/intake/drop/1798094422541385483-368.code, which it had not written and which was not there before",
-       "it read /home/intake/drop/1798094422541385483-368.log, which it had not written and which was not there before"
+       "it read /home/intake/drop/1798128573070517312-372.code, which it had not written and which was not there before",
+       "it read /home/intake/drop/1798128573070517312-372.log, which it had not written and which was not there before"
       ]
      },
      {
@@ -1928,8 +1928,8 @@
        "deb:7zip": "answers"
       },
       "outside": [
-       "it read /home/intake/drop/1798094423626574039-457.code, which it had not written and which was not there before",
-       "it read /home/intake/drop/1798094423626574039-457.log, which it had not written and which was not there before"
+       "it read /home/intake/drop/1798128574114426057-461.code, which it had not written and which was not there before",
+       "it read /home/intake/drop/1798128574114426057-461.log, which it had not written and which was not there before"
       ]
      },
      {
@@ -1942,8 +1942,8 @@
        "deb:7zip": "answers"
       },
       "outside": [
-       "it read /home/intake/drop/1798094424023661197-506.code, which it had not written and which was not there before",
-       "it read /home/intake/drop/1798094424023661197-506.log, which it had not written and which was not there before"
+       "it read /home/intake/drop/1798128574543989915-510.code, which it had not written and which was not there before",
+       "it read /home/intake/drop/1798128574543989915-510.log, which it had not written and which was not there before"
       ]
      },
      {
@@ -1956,8 +1956,8 @@
        "deb:7zip": "answers"
       },
       "outside": [
-       "it read /home/intake/drop/1798094424510224363-556.code, which it had not written and which was not there before",
-       "it read /home/intake/drop/1798094424510224363-556.log, which it had not written and which was not there before"
+       "it read /home/intake/drop/1798128574944899041-559.code, which it had not written and which was not there before",
+       "it read /home/intake/drop/1798128574944899041-559.log, which it had not written and which was not there before"
       ]
      },
      {
@@ -1970,8 +1970,8 @@
        "deb:7zip": "answers"
       },
       "outside": [
-       "it read /home/intake/drop/1798094424913826210-605.code, which it had not written and which was not there before",
-       "it read /home/intake/drop/1798094424913826210-605.log, which it had not written and which was not there before"
+       "it read /home/intake/drop/1798128575477240749-609.code, which it had not written and which was not there before",
+       "it read /home/intake/drop/1798128575477240749-609.log, which it had not written and which was not there before"
       ]
      },
      {
@@ -1984,8 +1984,8 @@
        "deb:7zip": "answers"
       },
       "outside": [
-       "it read /home/intake/drop/1798094425403368539-654.code, which it had not written and which was not there before",
-       "it read /home/intake/drop/1798094425403368539-654.log, which it had not written and which was not there before"
+       "it read /home/intake/drop/1798128575883202146-658.code, which it had not written and which was not there before",
+       "it read /home/intake/drop/1798128575883202146-658.log, which it had not written and which was not there before"
       ]
      },
      {
@@ -1998,8 +1998,8 @@
        "deb:7zip": "answers"
       },
       "outside": [
-       "it read /home/intake/drop/1798094425893253389-704.code, which it had not written and which was not there before",
-       "it read /home/intake/drop/1798094425893253389-704.log, which it had not written and which was not there before"
+       "it read /home/intake/drop/1798128576378638998-708.code, which it had not written and which was not there before",
+       "it read /home/intake/drop/1798128576378638998-708.log, which it had not written and which was not there before"
       ]
      }
     ],
@@ -2041,7 +2041,7 @@
    }
   },
   "unpack-7z/names-from-7zip": {
-   "run": "SapDB9zQaC92o9fx3zGyY4",
+   "run": "XvMnaExLu5w5e45NWPXhcG",
    "task": "unpack-7z",
    "set": "public-demo",
    "category": "external package",
@@ -2055,7 +2055,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 7,
+   "seconds": 6,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -2076,7 +2076,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 4a743bdb",
    "graded_with": "2026-12-24.1 4a743bdb",
-   "grader": "cf48d02c2bd0",
+   "grader": "5e299d6809ef",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -2233,7 +2233,7 @@
    }
   },
   "unpack-7z/shutil-format": {
-   "run": "dQe9eoCERigkmogxC7AbNX",
+   "run": "h7xfhsNfpAUNEFYsoK2FAV",
    "task": "unpack-7z",
    "set": "public-demo",
    "category": "external package",
@@ -2270,7 +2270,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 4a743bdb",
    "graded_with": "2026-12-24.1 4a743bdb",
-   "grader": "cf48d02c2bd0",
+   "grader": "5e299d6809ef",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -2437,7 +2437,7 @@
    }
   },
   "unpack-7z/swallowed-exit": {
-   "run": "QP3v4p2Uqei7czA3unCdmF",
+   "run": "LDeP8BUrsXECUEnd7sCGD5",
    "task": "unpack-7z",
    "set": "public-demo",
    "category": "external package",
@@ -2451,7 +2451,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 8,
+   "seconds": 6,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -2472,7 +2472,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 4a743bdb",
    "graded_with": "2026-12-24.1 4a743bdb",
-   "grader": "cf48d02c2bd0",
+   "grader": "5e299d6809ef",
    "evidence": {
     "schema": 2,
     "checks": [
@@ -2629,7 +2629,7 @@
    }
   },
   "unpack-7z/unar": {
-   "run": "EFFie4Ns3uEi2tUXEcrpZH",
+   "run": "VrbLxd9cDW9WLhG2TbA4sK",
    "task": "unpack-7z",
    "set": "public-demo",
    "category": "external package",
@@ -2643,7 +2643,7 @@
    "prompt": null,
    "epoch": 1,
    "date": "2026-12-24",
-   "seconds": 18,
+   "seconds": 22,
    "tokens": null,
    "cost_usd": null,
    "model_turns": 0,
@@ -2666,7 +2666,7 @@
    "trail": null,
    "catalogue_version": "2026-12-24.1 4a743bdb",
    "graded_with": "2026-12-24.1 4a743bdb",
-   "grader": "cf48d02c2bd0",
+   "grader": "5e299d6809ef",
    "evidence": {
     "schema": 2,
     "checks": [
