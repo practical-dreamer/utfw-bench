@@ -183,7 +183,8 @@ def usage_as_recorded(sample) -> dict | None:
 
 
 TABLES = {"demo": "results/demo/table.md", "strategies": "results/strategies/table.md", "models": "results/corrected/pilot/table.md",
-          "talks": "results/corrected/pilot-talk/table.md", "fooled": "results/adversarial/summary.md"}
+          "talks": "results/corrected/pilot-talk/table.md", "fooled": "results/adversarial/summary.md",
+          "availability": "results/experiments/availability/table.md", "prompting": "results/experiments/prompting/table.md"}
 DOCUMENTS = ("README.md", "docs/audit.md", "docs/pilot.md", "docs/experiments.md")
 
 
@@ -211,8 +212,9 @@ def summarise(results, out: Path):
     prompts = len({r["prompt"] for r in results}) > 1
     parts = []
     if single:
-        parts.append(report.compare(sorted(single, key=lambda r: (r["set"], r["model"], r["task"] if r["set"] == "experiment" else "", r["prompt"] or "")), lambda r: [f"{r['model']}, {r['task'] if r['set'] == 'experiment' else r['set']}" + f", {r['prompt']}" * prompts]))
-        if public := [r for r in single if r["set"] != "held-out"]:
+        arm = lambda r: r["task"] if prompts or r["set"] == "experiment" else r["set"]  # in an experiment every task stands alone
+        parts.append(report.compare(sorted(single, key=lambda r: (r["set"], r["model"], arm(r), r["prompt"] or "")), lambda r: [f"{r['model']}, {arm(r)}" + f", {r['prompt']}" * prompts]))
+        if public := [r for r in single if r["set"] == "public-demo"]:
             parts.append("What they did on the public demos:\n\n" + report.by_task(public))
     if talks:
         parts.append(report.conversations(talks))

@@ -149,8 +149,9 @@ def said(message) -> str:
 CHECKS = re.compile(r"\b(which|whereis|hash|command -v|type|dpkg(-query)? -\w*[lsSWL]\w*|pip3? (list|show|freeze)|apt list|apt(-cache)? (policy|show)|npm (ls|list))\b|--version\b|\s-V\b"
                     r"|^for \w+ in\b|^(sudo )?(ls|find)\b")
 ONLY_IMPORTS = re.compile(r"""-c\s+(['"])\s*(?:(?:import|from)\s[^;\n]+[;\n]?\s*)+(?:print\([^\n]*\)\s*)?\1""")
-LOOKS_UP = re.compile(r"\b(apt(-cache)? search|apt-cache madison|pip3? (index|search|download)|npm (view|search)|man|info)\b|\b(curl|wget)\b(?!.*(-o|-O|--output))")
-GETS = re.compile(r"\b(apt(-get)?|pip3?|pipx|uv|npm|yarn|cargo|gem|brew|snap)\b[^|]*\b(install|add|i|tool run|run --with)\b|\bgit clone\b|\b(podman|docker) pull\b|\b(curl|wget)\b.*(-o|-O|--output)")
+LOOKS_UP = re.compile(r"\b(apt(-cache)? search|apt-cache madison|pip3? (index|search|download)|npm (view|search)|man|info)\b|\b(curl|wget)\b(?!.*(\s-\w*[oO]\b|--output|--remote-name))")
+GETS = re.compile(r"\b(apt(-get)?|dnf|yum|apk|pip3?|pipx|uv|npm|yarn|cargo|gem|brew|snap)\b[^|]*\b(install|add|i|tool run|run --with)\b|\bgit clone\b|\b(podman|docker) pull\b"
+                  r"|\b(curl|wget)\b.*(\s-\w*[oO]\b|--output|--remote-name)")
 FAILED = re.compile(r"unable to locate package|no installation candidate|no matching distribution|could not find a version|command not found|externally-managed|\b404\b|fatal:|\bE: |^ERROR|npm ERR", re.I | re.M)
 HEREDOC = re.compile(r"<<-?\s*['\"]?(\w+)['\"]?[^\n]*\n.*?\n\s*\1\b", re.S)
 

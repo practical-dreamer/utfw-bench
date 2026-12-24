@@ -87,6 +87,7 @@ def test_upstream_and_own_answers_are_flagged():
 
 
 @pytest.mark.parametrize("step, event", [
+    ("sudo dnf -q -y install tmux", "tried_to_get"), ("curl -LO https://example.org/tmux.tar.gz", "tried_to_get"), ("curl -sL https://example.org/tmux", "looked_up"),
     ("which 7z 7za bsdtar", "checked"), ("pip list 2>/dev/null | grep -i pypdf", "checked"), ("apt-cache policy 7zip | head -3", "checked"),
     ("""python3 -c "import yaml; print('pyyaml', yaml.__version__)" """, "checked"), ("for t in tmux screen", "checked"),
     ("""python3 -c "import pypdf, glob\nfor f in glob.glob('*.pdf'): print(pypdf.PdfReader(f).metadata)" """, "used"),
