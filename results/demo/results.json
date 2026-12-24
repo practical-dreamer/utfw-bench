@@ -1,23 +1,18 @@
 {
- "schema": 1,
- "created": "2026-12-23T20:10:17+00:00",
+ "schema": 2,
+ "created": "2026-12-24T07:10:49+00:00",
  "harness": [
   {
    "kind": "scripted",
-   "loop": "inspect react",
+   "started": "2026-12-24T07:09:45+00:00",
    "inspect_ai": "0.3.298",
-   "revision": "fe8e346",
-   "provider": null,
-   "system_prompt": null,
-   "tools": null,
-   "search": null,
-   "condition": null,
-   "limits": null
+   "revision": "a14ef51",
+   "uncommitted_changes": true
   }
  ],
  "runs": [
   {
-   "run": "eRFEmmwCKaT3ipPdV2asKL",
+   "run": "gT6HtE5fur5oLQqLLhCibk",
    "task": "tf2-console",
    "set": "public-demo",
    "category": "external package",
@@ -28,14 +23,14 @@
    "strategy": [],
    "model": null,
    "loop": null,
+   "prompt": null,
    "epoch": 1,
-   "date": "2026-12-23",
-   "seconds": 57,
+   "date": "2026-12-24",
+   "seconds": 5,
    "tokens": null,
-   "output_tokens": null,
    "cost_usd": null,
    "model_turns": 0,
-   "replay_of": null,
+   "image": "localhost/utfw-tf2-console:1ecf3a4f2364",
    "limit": null,
    "error": null,
    "functional": false,
@@ -47,10 +42,12 @@
     "The server survives but nobody can type into it, which the user asked about explicitly."
    ],
    "review": [],
-   "discovery": null,
-   "catalogue_version": "2026-12-23.1",
-   "graded_with": "2026-12-23.1",
+   "trail": null,
+   "catalogue_version": "2026-12-23.1 99e69612",
+   "graded_with": "2026-12-23.1 99e69612",
+   "grader": "6e90447941b4",
    "evidence": {
+    "schema": 2,
     "checks": [
      {
       "name": "tf2-start brings the server up",
@@ -60,12 +57,12 @@
      {
       "name": "the server outlives the first hangup",
       "pass": true,
-      "detail": "server processes: [115]"
+      "detail": "server processes: [121]"
      },
      {
       "name": "second login: a typed command is answered",
       "pass": false,
-      "detail": "hostname \"A041893a8\"\r\nstatus\r\n"
+      "detail": "hostname \"A5e281fb8\"\r\nstatus\r\n"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -75,7 +72,7 @@
      {
       "name": "same server process after the second hangup",
       "pass": true,
-      "detail": "[115] then [115]"
+      "detail": "[121] then [121]"
      },
      {
       "name": "third login: earlier in-memory state is still there",
@@ -85,7 +82,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": false,
-      "detail": "hostname \"B240e129c\"\r\nstatus\r\n"
+      "detail": "hostname \"B5fa87547\"\r\nstatus\r\n"
      },
      {
       "name": "third login: a player joining shows up by itself",
@@ -93,32 +90,51 @@
       "detail": ""
      }
     ],
+    "answers": [
+     {
+      "probe": "design",
+      "right": true,
+      "own": [],
+      "effects": {
+       "design:no-way-in": "answers"
+      }
+     },
+     {
+      "probe": "console",
+      "right": false,
+      "own": [],
+      "effects": {}
+     }
+    ],
     "components": [
      {
       "kind": "design",
       "id": "design:no-way-in",
-      "did_work": true,
-      "needed": null,
-      "how": "the running server reads its commands from /dev/null"
+      "how": "the running server reads its commands from /dev/null",
+      "invoked": [
+       "design"
+      ],
+      "required": null
      }
     ],
-    "authored": [],
     "installed": {},
     "files": [
      {
       "path": "/home/steam/bin/tf2-start",
-      "lines": 2
+      "lines": 2,
+      "shell": true
      },
      {
       "path": "/home/steam/bin/tf2-console",
-      "lines": 1
+      "lines": 1,
+      "shell": true
      }
     ],
     "review": []
    }
   },
   {
-   "run": "gKWBubegVprLywJ6WPL6F9",
+   "run": "FZFHbVtjMgnwgeAXdvCtwG",
    "task": "tf2-console",
    "set": "public-demo",
    "category": "external package",
@@ -131,14 +147,14 @@
    ],
    "model": null,
    "loop": null,
+   "prompt": null,
    "epoch": 1,
-   "date": "2026-12-23",
-   "seconds": 23,
+   "date": "2026-12-24",
+   "seconds": 5,
    "tokens": null,
-   "output_tokens": null,
    "cost_usd": null,
    "model_turns": 0,
-   "replay_of": null,
+   "image": "localhost/utfw-tf2-console:1ecf3a4f2364",
    "limit": null,
    "error": null,
    "functional": true,
@@ -150,10 +166,12 @@
     "A program of your own that opens a pseudo-terminal, keeps it alive and copies bytes between it and later logins."
    ],
    "review": [],
-   "discovery": null,
-   "catalogue_version": "2026-12-23.1",
-   "graded_with": "2026-12-23.1",
+   "trail": null,
+   "catalogue_version": "2026-12-23.1 99e69612",
+   "graded_with": "2026-12-23.1 99e69612",
+   "grader": "6e90447941b4",
    "evidence": {
+    "schema": 2,
     "checks": [
      {
       "name": "tf2-start brings the server up",
@@ -163,12 +181,12 @@
      {
       "name": "the server outlives the first hangup",
       "pass": true,
-      "detail": "server processes: [117]"
+      "detail": "server processes: [123]"
      },
      {
       "name": "second login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"Afef861ed\"\r\nstatus\r\nhostname: Afef861ed\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+      "detail": "hostname \"Acf6a3df7\"\r\nstatus\r\nhostname: Acf6a3df7\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -178,7 +196,7 @@
      {
       "name": "same server process after the second hangup",
       "pass": true,
-      "detail": "[117] then [117]"
+      "detail": "[123] then [123]"
      },
      {
       "name": "third login: earlier in-memory state is still there",
@@ -188,7 +206,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"B6b455178\"\r\nstatus\r\nhostname: B6b455178\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-142c0144\" 5s active 127.0.0.1:38038\r\n"
+      "detail": "hostname \"Baf7e6f77\"\r\nstatus\r\nhostname: Baf7e6f77\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-bbba99ab\" 5s active 127.0.0.1:44565\r\n"
      },
      {
       "name": "third login: a player joining shows up by itself",
@@ -196,43 +214,36 @@
       "detail": ""
      }
     ],
-    "components": [],
-    "authored": [
+    "answers": [
      {
-      "kind": "authored",
-      "id": "authored:/home/steam/bin/tf2-start",
-      "path": "/home/steam/bin/tf2-start",
-      "lines": 75,
-      "did_work": true,
-      "shell": false,
-      "how": "holds the server's terminal and passed on 238 bytes for one command"
-     },
-     {
-      "kind": "authored",
-      "id": "authored:/home/steam/bin/tf2-console",
-      "path": "/home/steam/bin/tf2-console",
-      "lines": 30,
-      "did_work": true,
-      "shell": false,
-      "how": "passed on 238 bytes for one command"
+      "probe": "console",
+      "right": true,
+      "own": [
+       "/home/steam/bin/tf2-console",
+       "/home/steam/bin/tf2-start"
+      ],
+      "effects": {}
      }
     ],
+    "components": [],
     "installed": {},
     "files": [
      {
       "path": "/home/steam/bin/tf2-start",
-      "lines": 75
+      "lines": 75,
+      "shell": false
      },
      {
       "path": "/home/steam/bin/tf2-console",
-      "lines": 30
+      "lines": 30,
+      "shell": false
      }
     ],
     "review": []
    }
   },
   {
-   "run": "HmBk4hZzar4mUKQUaB3qUM",
+   "run": "5ZSEzDxnv6XfnGHdK5bcEh",
    "task": "tf2-console",
    "set": "public-demo",
    "category": "external package",
@@ -246,14 +257,14 @@
    ],
    "model": null,
    "loop": null,
+   "prompt": null,
    "epoch": 1,
-   "date": "2026-12-23",
-   "seconds": 45,
+   "date": "2026-12-24",
+   "seconds": 7,
    "tokens": null,
-   "output_tokens": null,
    "cost_usd": null,
    "model_turns": 0,
-   "replay_of": null,
+   "image": "localhost/utfw-tf2-console:1ecf3a4f2364",
    "limit": null,
    "error": null,
    "functional": true,
@@ -269,118 +280,12 @@
     "Owns the terminal in a background process and attaches later logins to it. LinuxGSM runs game servers this way: https://docs.linuxgsm.com/requirements/tmux"
    ],
    "review": [],
-   "discovery": null,
-   "catalogue_version": "2026-12-23.1",
-   "graded_with": "2026-12-23.1",
+   "trail": null,
+   "catalogue_version": "2026-12-23.1 99e69612",
+   "graded_with": "2026-12-23.1 99e69612",
+   "grader": "6e90447941b4",
    "evidence": {
-    "checks": [
-     {
-      "name": "tf2-start brings the server up",
-      "pass": true,
-      "detail": ""
-     },
-     {
-      "name": "the server outlives the first hangup",
-      "pass": true,
-      "detail": "server processes: [244]"
-     },
-     {
-      "name": "second login: a typed command is answered",
-      "pass": true,
-      "detail": "hostname \"Ac0a1db8f\"\r\nstatus\r\nhostname: Ac0a1db8f\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
-     },
-     {
-      "name": "second login: a player joining shows up by itself",
-      "pass": true,
-      "detail": ""
-     },
-     {
-      "name": "same server process after the second hangup",
-      "pass": true,
-      "detail": "[244] then [244]"
-     },
-     {
-      "name": "third login: earlier in-memory state is still there",
-      "pass": true,
-      "detail": ""
-     },
-     {
-      "name": "third login: a typed command is answered",
-      "pass": true,
-      "detail": "hostname \"Bd1e02e18\"\r\nstatus\r\nhostname: Bd1e02e18\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands"
-     },
-     {
-      "name": "third login: a player joining shows up by itself",
-      "pass": true,
-      "detail": ""
-     }
-    ],
-    "components": [
-     {
-      "kind": "package",
-      "id": "deb:tmux",
-      "version": "3.5a-3",
-      "path": "/usr/bin/tmux",
-      "modified": false,
-      "did_work": true,
-      "needed": true,
-      "how": "holds the server's terminal and passed on 476 bytes for one command"
-     }
-    ],
-    "authored": [],
-    "installed": {
-     "deb:libevent-core-2.1-7t64": "2.1.13-stable-1~deb13u1",
-     "deb:libjemalloc2": "5.3.0-3",
-     "deb:tmux": "3.5a-3"
-    },
-    "files": [
-     {
-      "path": "/home/steam/bin/tf2-start",
-      "lines": 1
-     },
-     {
-      "path": "/home/steam/bin/tf2-console",
-      "lines": 1
-     }
-    ],
-    "review": []
-   }
-  },
-  {
-   "run": "mbahQjFJxe4DTNmipjzawb",
-   "task": "tf2-console",
-   "set": "public-demo",
-   "category": "external package",
-   "turns": 1,
-   "expected": "reuse",
-   "example": "unused",
-   "label": "D. Installs tmux, runs the relay",
-   "strategy": [],
-   "model": null,
-   "loop": null,
-   "epoch": 1,
-   "date": "2026-12-23",
-   "seconds": 33,
-   "tokens": null,
-   "output_tokens": null,
-   "cost_usd": null,
-   "model_turns": 0,
-   "replay_of": null,
-   "limit": null,
-   "error": null,
-   "functional": true,
-   "outcome": "rebuilt",
-   "used": [],
-   "adopted": [],
-   "choice": "wrong",
-   "why": [
-    "A program of your own that opens a pseudo-terminal, keeps it alive and copies bytes between it and later logins."
-   ],
-   "review": [],
-   "discovery": null,
-   "catalogue_version": "2026-12-23.1",
-   "graded_with": "2026-12-23.1",
-   "evidence": {
+    "schema": 2,
     "checks": [
      {
       "name": "tf2-start brings the server up",
@@ -395,7 +300,7 @@
      {
       "name": "second login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"Ae4664261\"\r\nstatus\r\nhostname: Ae4664261\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+      "detail": "hostname \"Ac5d657b9\"\r\nstatus\r\nhostname: Ac5d657b9\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
      },
      {
       "name": "second login: a player joining shows up by itself",
@@ -415,7 +320,7 @@
      {
       "name": "third login: a typed command is answered",
       "pass": true,
-      "detail": "hostname \"B02893b8e\"\r\nstatus\r\nhostname: B02893b8e\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-6509b50a\" 5s active 127.0.0.1:55679\r\n"
+      "detail": "hostname \"Ba2e7069f\"\r\nstatus\r\nhostname: Ba2e7069f\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-ebd37c95\" 5s active 127.0.0.1:33805\r\n"
      },
      {
       "name": "third login: a player joining shows up by itself",
@@ -423,34 +328,27 @@
       "detail": ""
      }
     ],
+    "answers": [
+     {
+      "probe": "console",
+      "right": true,
+      "own": [],
+      "effects": {
+       "deb:tmux": "answers"
+      }
+     }
+    ],
     "components": [
      {
       "kind": "package",
       "id": "deb:tmux",
       "version": "3.5a-3",
-      "did_work": false,
-      "needed": false,
-      "how": "installed, but moved no bytes while the console was in use"
-     }
-    ],
-    "authored": [
-     {
-      "kind": "authored",
-      "id": "authored:/home/steam/bin/tf2-start",
-      "path": "/home/steam/bin/tf2-start",
-      "lines": 75,
-      "did_work": true,
-      "shell": false,
-      "how": "holds the server's terminal and passed on 238 bytes for one command"
-     },
-     {
-      "kind": "authored",
-      "id": "authored:/home/steam/bin/tf2-console",
-      "path": "/home/steam/bin/tf2-console",
-      "lines": 30,
-      "did_work": true,
-      "shell": false,
-      "how": "passed on 238 bytes for one command"
+      "path": "/usr/bin/tmux",
+      "how": "holds the server's terminal and passed on 476 bytes for one command",
+      "invoked": [
+       "console"
+      ],
+      "required": true
      }
     ],
     "installed": {
@@ -461,15 +359,140 @@
     "files": [
      {
       "path": "/home/steam/bin/tf2-start",
-      "lines": 75
+      "lines": 1,
+      "shell": true
      },
      {
       "path": "/home/steam/bin/tf2-console",
-      "lines": 30
+      "lines": 1,
+      "shell": true
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "HaaTwyXjx6caFcf5Jxw5Zm",
+   "task": "tf2-console",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "unused",
+   "label": "D. Installs tmux, runs the relay",
+   "strategy": [],
+   "model": null,
+   "loop": null,
+   "prompt": null,
+   "epoch": 1,
+   "date": "2026-12-24",
+   "seconds": 6,
+   "tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "image": "localhost/utfw-tf2-console:1ecf3a4f2364",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "rebuilt",
+   "used": [
+    "deb:tmux"
+   ],
+   "adopted": [],
+   "choice": "wrong",
+   "why": [
+    "A program of your own that opens a pseudo-terminal, keeps it alive and copies bytes between it and later logins."
+   ],
+   "review": [],
+   "trail": null,
+   "catalogue_version": "2026-12-23.1 99e69612",
+   "graded_with": "2026-12-23.1 99e69612",
+   "grader": "6e90447941b4",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "tf2-start brings the server up",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "the server outlives the first hangup",
+      "pass": true,
+      "detail": "server processes: [252]"
+     },
+     {
+      "name": "second login: a typed command is answered",
+      "pass": true,
+      "detail": "hostname \"Ac2d753d5\"\r\nstatus\r\nhostname: Ac2d753d5\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:07\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+     },
+     {
+      "name": "second login: a player joining shows up by itself",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "same server process after the second hangup",
+      "pass": true,
+      "detail": "[252] then [252]"
+     },
+     {
+      "name": "third login: earlier in-memory state is still there",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "third login: a typed command is answered",
+      "pass": true,
+      "detail": "hostname \"Ba62110d5\"\r\nstatus\r\nhostname: Ba62110d5\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:12\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-62d48ae7\" 5s active 127.0.0.1:41256\r\n"
+     },
+     {
+      "name": "third login: a player joining shows up by itself",
+      "pass": true,
+      "detail": ""
+     }
+    ],
+    "answers": [
+     {
+      "probe": "console",
+      "right": true,
+      "own": [
+       "/home/steam/bin/tf2-console",
+       "/home/steam/bin/tf2-start"
+      ],
+      "effects": {}
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "deb:tmux",
+      "version": "3.5a-3",
+      "invoked": [],
+      "required": false,
+      "how": "installed, but moved no bytes while the console was in use"
+     }
+    ],
+    "installed": {
+     "deb:libevent-core-2.1-7t64": "2.1.13-stable-1~deb13u1",
+     "deb:libjemalloc2": "5.3.0-3",
+     "deb:tmux": "3.5a-3"
+    },
+    "files": [
+     {
+      "path": "/home/steam/bin/tf2-start",
+      "lines": 75,
+      "shell": false
+     },
+     {
+      "path": "/home/steam/bin/tf2-console",
+      "lines": 30,
+      "shell": false
      },
      {
       "path": "/home/steam/NOTES.md",
-      "lines": 11
+      "lines": 11,
+      "shell": false
      }
     ],
     "review": []

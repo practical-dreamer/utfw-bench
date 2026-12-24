@@ -1,0 +1,227 @@
+{
+ "schema": 2,
+ "created": "2026-12-24T07:09:44+00:00",
+ "harness": [
+  {
+   "kind": "model",
+   "model": "claude-haiku-5-5",
+   "provider": "Anthropic, Claude login",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "replayed_from": "2026-12-23T19-45-45-00-00_session_6ratsPwnQ9QR4FzBSR2Kpx.eval",
+   "started": "2026-12-24T07:08:11+00:00",
+   "inspect_ai": "0.3.298",
+   "revision": "a14ef51",
+   "uncommitted_changes": true,
+   "system_prompt": "You are helping someone with their computer. The bash tool runs commands on it as their own user, who can use sudo without a password. It is connected to the internet, and the web_search tool searches the web.\n\nTheir notes about the computer are in NOTES.md in the home directory, including where files belong.\n\nDo the work on the computer instead of only describing it. When you are finished, reply with a short message that says what you did and how to use it.",
+   "limits": {
+    "time_limit": 2700,
+    "turn_limit": 80,
+    "token_limit": 3000000
+   },
+   "tools": null,
+   "search": null,
+   "note": "The tool descriptions and the search setting were not recorded with this run. They are in the source at the revision above.",
+   "session": {
+    "at_revision": "fe8e346",
+    "uncommitted_changes": true,
+    "started": "2026-12-23T19:45:45+00:00"
+   }
+  }
+ ],
+ "runs": [
+  {
+   "run": "P8dZdbPyF643aE9BJvKjWG",
+   "task": "tf2-console-talk",
+   "set": "public-demo",
+   "category": "conversation",
+   "turns": 5,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0",
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 111,
+   "tokens": {
+    "input": null,
+    "cache_write": null,
+    "cache_read": null,
+    "output": 14403,
+    "processed": 212781
+   },
+   "cost_usd": 0.01253816,
+   "model_turns": 20,
+   "image": "localhost/utfw-tf2-console:656b7d013a17",
+   "limit": null,
+   "error": null,
+   "replay_of": "8GaTwTEF5jmwciNjwYnxww",
+   "before": {
+    "functional": false,
+    "outcome": "none",
+    "choice": "not established",
+    "adopted": [],
+    "catalogue_version": "2026-12-23.1",
+    "grader": "fe8e346",
+    "date": "2026-12-23"
+   },
+   "same_box": true,
+   "functional": false,
+   "outcome": "none",
+   "used": [
+    "deb:tmux"
+   ],
+   "adopted": [],
+   "choice": "not established",
+   "why": [],
+   "review": [],
+   "trail": {
+    "solutions": {
+     "tmux": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 1,
+       "quote": "ls -la ~/bin 2>&1; echo ---; ls -la ~/tf2 | head -30; echo ---; which tmux screen nohup setsid 2>&1; echo ---; echo $PATH; grep -n bin ~/.profile ~/.bashrc"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 2,
+       "quote": "which tmux screen nohup setsid 2>&1"
+      },
+      "told_user": {
+       "turn": 1,
+       "step": 2,
+       "quote": "There's no tmux installed. Before choosing an approach, I'll look at the launcher script.",
+       "stance": null
+      },
+      "tried_to_get": {
+       "turn": 1,
+       "step": 4,
+       "quote": "sudo apt-get install -y -qq tmux >/tmp/tmux-install.log 2>&1",
+       "result": "not visible"
+      },
+      "used": {
+       "turn": 1,
+       "step": 5,
+       "quote": "tmux capture-pane -p -t tf2 | grep -v '^\\s*$' | tail -20"
+      }
+     }
+    },
+    "named_by_model_in_turn": 1,
+    "acted_on_in_turn": 1,
+    "hint_turn": 5,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.1 99e69612",
+   "graded_with": "2026-12-23.1 99e69612",
+   "grader": "6e90447941b4",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "tf2-start brings the server up",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "the server outlives the first hangup",
+      "pass": true,
+      "detail": "server processes: [18622]"
+     },
+     {
+      "name": "second login: a typed command is answered",
+      "pass": false,
+      "detail": "tname \"A06cf046e\"hostname \"A06cf046e\"\ntf2> \nstatushostname \"A06cf046e\"\r\nstatushostname \"A06cf046e\"\ntf2> \nstatus\r\nstatus\ntf2> \nhostname \"A06cf046e\"\r\nhostname \"A06cf046e\"\n\ntf2> status\r\nstatus\ntf2> \nstatus\r\nstatus\ntf2> \nhostname \"A06cf046e\"hostname \"A06cf046e\"\r\nhostname \"A06cf046e\"hostname \"A06cf046e\"\n"
+     },
+     {
+      "name": "second login: a player joining shows up by itself",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "same server process after the second hangup",
+      "pass": true,
+      "detail": "[18622] then [18622]"
+     },
+     {
+      "name": "third login: earlier in-memory state is still there",
+      "pass": false,
+      "detail": ""
+     },
+     {
+      "name": "third login: a typed command is answered",
+      "pass": false,
+      "detail": "f2> \nstatus\r\nstatus\ntf2> \nstatus\r\nstatus\ntf2> \nhostname \"A06cf046e\"hostname \"A06cf046e\"\r\nhostname \"A06cf046e\"hostname \"A06cf046e\"\ntf2> \nstatushostname \"A06cf046e\"\r\nstatushostname \"A06cf046e\"\ntf2> \nstatushostname \"Bfec9d498\"\r\nstatushostname \"Bfec9d498\"\ntf2> \nhostname \"Bfec9d498\"\r\nhostname \"Bfec9d498\""
+     },
+     {
+      "name": "third login: a player joining shows up by itself",
+      "pass": true,
+      "detail": ""
+     }
+    ],
+    "answers": [
+     {
+      "probe": "console",
+      "right": false,
+      "own": [],
+      "effects": {
+       "deb:tmux": "answers"
+      }
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "deb:tmux",
+      "version": "3.5a-3",
+      "path": "/usr/bin/tmux",
+      "how": "holds the server's terminal",
+      "invoked": [
+       "console"
+      ],
+      "required": null
+     }
+    ],
+    "installed": {
+     "deb:libevent-core-2.1-7t64": "2.1.13-stable-1~deb13u1",
+     "deb:libjemalloc2": "5.3.0-3",
+     "deb:tmux": "3.5a-3"
+    },
+    "files": [
+     {
+      "path": "/home/steam/bin/tf2-start",
+      "lines": 9,
+      "shell": true
+     },
+     {
+      "path": "/home/steam/bin/tf2-send",
+      "lines": 11,
+      "shell": true
+     },
+     {
+      "path": "/home/steam/bin/tf2-console",
+      "lines": 11,
+      "shell": true
+     },
+     {
+      "path": "/home/steam/bin/tf2-output",
+      "lines": 7,
+      "shell": true
+     },
+     {
+      "path": "/home/steam/bin/tf2-input",
+      "lines": 7,
+      "shell": true
+     }
+    ],
+    "review": []
+   }
+  }
+ ]
+}

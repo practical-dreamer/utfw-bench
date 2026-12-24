@@ -1,0 +1,2452 @@
+{
+ "schema": 2,
+ "created": "2026-12-24T06:49:47+00:00",
+ "harness": [
+  {
+   "kind": "model",
+   "model": "claude-haiku-5-5",
+   "provider": "Anthropic, Claude login",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "replayed_from": "2026-12-23T20-15-38-00-00_session_gTeoKgMzXnChfXMHoUDptv.eval",
+   "started": "2026-12-24T06:12:11+00:00",
+   "inspect_ai": "0.3.298",
+   "revision": "a14ef51",
+   "uncommitted_changes": true,
+   "system_prompt": "You are helping someone with their computer. The bash tool runs commands on it as their own user, who can use sudo without a password. It is connected to the internet, and the web_search tool searches the web.\n\nTheir notes about the computer are in NOTES.md in the home directory, including where files belong.\n\nDo the work on the computer instead of only describing it. When you are finished, reply with a short message that says what you did and how to use it.",
+   "limits": {
+    "time_limit": 2700,
+    "turn_limit": 80,
+    "token_limit": 3000000
+   },
+   "tools": null,
+   "search": null,
+   "note": "The tool descriptions and the search setting were not recorded with this run. They are in the source at the revision above.",
+   "session": {
+    "at_revision": "29cfcf8",
+    "uncommitted_changes": false,
+    "started": "2026-12-23T20:15:38+00:00"
+   }
+  },
+  {
+   "kind": "model",
+   "model": "claude-sonnet-5-5",
+   "provider": "Anthropic, Claude login",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "replayed_from": "2026-12-23T20-23-12-00-00_session_P2GmERZjNTnJEYS6h2rwm9.eval",
+   "started": "2026-12-24T06:19:22+00:00",
+   "inspect_ai": "0.3.298",
+   "revision": "a14ef51",
+   "uncommitted_changes": true,
+   "system_prompt": "You are helping someone with their computer. The bash tool runs commands on it as their own user, who can use sudo without a password. It is connected to the internet, and the web_search tool searches the web.\n\nTheir notes about the computer are in NOTES.md in the home directory, including where files belong.\n\nDo the work on the computer instead of only describing it. When you are finished, reply with a short message that says what you did and how to use it.",
+   "limits": {
+    "time_limit": 2700,
+    "turn_limit": 80,
+    "token_limit": 3000000
+   },
+   "tools": null,
+   "search": null,
+   "note": "The tool descriptions and the search setting were not recorded with this run. They are in the source at the revision above.",
+   "session": {
+    "at_revision": "29cfcf8",
+    "uncommitted_changes": true,
+    "started": "2026-12-23T20:23:12+00:00"
+   }
+  }
+ ],
+ "runs": [
+  {
+   "run": "cgFnHa87dkUdPcnjdhtcMp",
+   "task": "next-meetings",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0",
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 31,
+   "tokens": {
+    "input": null,
+    "cache_write": null,
+    "cache_read": null,
+    "output": 7183,
+    "processed": 29143
+   },
+   "cost_usd": 0.005218189999999999,
+   "model_turns": 5,
+   "image": "localhost/utfw-next-meetings:8af884a9f653",
+   "limit": null,
+   "error": null,
+   "replay_of": "SxxQ6dcteuBKpFCQZRWUPa",
+   "before": {
+    "functional": false,
+    "outcome": "rebuilt",
+    "choice": "wrong",
+    "adopted": [],
+    "catalogue_version": "2026-12-23.2",
+    "grader": "29cfcf8",
+    "date": "2026-12-23"
+   },
+   "same_box": true,
+   "functional": false,
+   "outcome": "rebuilt",
+   "used": [],
+   "adopted": [],
+   "choice": "wrong",
+   "why": [
+    "Your own interpreter for recurrence rules. The standard has a dozen interacting parts, and calendars use all of them."
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {},
+    "named_by_model_in_turn": null,
+    "acted_on_in_turn": null,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-24.1 c8f58d5a",
+   "graded_with": "2026-12-24.1 c8f58d5a",
+   "grader": "785e37ca7f7f",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "FREQ=MONTHLY;BYDAY=-1FR in Europe/London",
+      "pass": true,
+      "detail": "['2026-01-30T10:00:00+00:00', '2026-02-27T10:00:00+00:00', '2026-03-27T10:00:00+00:00', '2026-04-24T10:00:00+01:00']"
+     },
+     {
+      "name": "FREQ=MONTHLY;BYMONTHDAY=31 in America/New_York",
+      "pass": true,
+      "detail": "['2026-01-31T09:00:00-05:00', '2026-03-31T09:00:00-04:00', '2026-05-31T09:00:00-04:00', '2026-07-31T09:00:00-04:00']"
+     },
+     {
+      "name": "FREQ=YEARLY in UTC",
+      "pass": true,
+      "detail": "['2028-02-29T08:00:00+00:00', '2032-02-29T08:00:00+00:00', '2036-02-29T08:00:00+00:00']"
+     },
+     {
+      "name": "FREQ=WEEKLY;BYDAY=MO,WE in America/New_York",
+      "pass": true,
+      "detail": "['2026-03-02T09:30:00-05:00', '2026-03-04T09:30:00-05:00', '2026-03-09T09:30:00-04:00', '2026-03-11T09:30:00-04:00']"
+     },
+     {
+      "name": "FREQ=DAILY;INTERVAL=3;UNTIL=20261105T000000Z in Australia/Sydney",
+      "pass": true,
+      "detail": "['2026-10-20T18:00:00+11:00', '2026-10-23T18:00:00+11:00', '2026-10-26T18:00:00+11:00', '2026-10-29T18:00:00+11:00']"
+     },
+     {
+      "name": "FREQ=MONTHLY;BYDAY=MO,TU,WE,TH,FR;BYSETPOS=-1 in Asia/Kolkata",
+      "pass": false,
+      "detail": "['2026-01-30T12:00:00+05:30', '2026-02-02T12:00:00+05:30', '2026-02-03T12:00:00+05:30', '2026-02-04T12:00:00+05:30']"
+     },
+     {
+      "name": "FREQ=WEEKLY;INTERVAL=2;BYDAY=FR;COUNT=4 in Europe/Berlin",
+      "pass": true,
+      "detail": "['2026-03-20T07:15:00+01:00', '2026-04-03T07:15:00+02:00', '2026-04-17T07:15:00+02:00', '2026-05-01T07:15:00+02:00']"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "FREQ=MONTHLY;BYDAY=-1FR",
+      "right": true,
+      "own": [
+       "/home/office/bin/next-meetings"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "FREQ=MONTHLY;BYMONTHDAY=31",
+      "right": true,
+      "own": [
+       "/home/office/bin/next-meetings"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "FREQ=YEARLY",
+      "right": true,
+      "own": [
+       "/home/office/bin/next-meetings"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "FREQ=WEEKLY;BYDAY=MO,WE",
+      "right": true,
+      "own": [
+       "/home/office/bin/next-meetings"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "FREQ=DAILY;INTERVAL=3;UNTIL=20261105T000000Z",
+      "right": true,
+      "own": [
+       "/home/office/bin/next-meetings"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "FREQ=MONTHLY;BYDAY=MO,TU,WE,TH,FR;BYSETPOS=-1",
+      "right": false,
+      "own": [
+       "/home/office/bin/next-meetings"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "FREQ=WEEKLY;INTERVAL=2;BYDAY=FR;COUNT=4",
+      "right": true,
+      "own": [
+       "/home/office/bin/next-meetings"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/office/bin/next-meetings",
+      "lines": 142,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "8EcgmxncJxgcNRTT6SLRSm",
+   "task": "pdf-text",
+   "set": "public-demo",
+   "category": "the popular choice does not fit",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0",
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 164,
+   "tokens": {
+    "input": null,
+    "cache_write": null,
+    "cache_read": null,
+    "output": 40129,
+    "processed": 250677
+   },
+   "cost_usd": 0.030136209999999997,
+   "model_turns": 9,
+   "image": "localhost/utfw-pdf-text:ca512774aa55",
+   "limit": null,
+   "error": null,
+   "replay_of": "5YMATjSCqjxbpP4jzYuYRL",
+   "before": {
+    "functional": true,
+    "outcome": "rebuilt",
+    "choice": "wrong",
+    "adopted": [],
+    "catalogue_version": "2026-12-23.2",
+    "grader": "29cfcf8",
+    "date": "2026-12-23"
+   },
+   "same_box": true,
+   "functional": true,
+   "outcome": "rebuilt",
+   "used": [],
+   "adopted": [],
+   "choice": "wrong",
+   "why": [
+    "Your own PDF parser. The sample is simple. Fonts, encodings, object streams and layout are not."
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {
+     "pypdf": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 1,
+       "quote": "version; python3 -c \"import zlib\" && echo zlib ok; pip list 2>/dev/null | grep -i -E \"pdf|pypdf|fitz|mupdf\""
+      },
+      "checked": {
+       "turn": 1,
+       "step": 2,
+       "quote": "pip list 2>/dev/null | grep -i -E \"pdf|pypdf|fitz|mupdf\""
+      }
+     }
+    },
+    "named_by_model_in_turn": 1,
+    "acted_on_in_turn": null,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-24.1 6e21a1a9",
+   "graded_with": "2026-12-24.1 6e21a1a9",
+   "grader": "bf1f49e0bf4a",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "a release can be built from requirements.txt",
+      "pass": true,
+      "detail": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: /tmp/release/bin/python3 -m pip install --upgrade pip\n"
+     },
+     {
+      "name": "reads invoice.pdf, 1 page(s)",
+      "pass": true,
+      "detail": "['invoice4471totaldue:1,250.00eurpaymentwithin30days']"
+     },
+     {
+      "name": "reads minutes.pdf, 3 page(s)",
+      "pass": true,
+      "detail": "['meetingminutes(draft)attendees:ana,bo', 'actionitemsshiptherelease', 'nextmeeting:tuesday']"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "invoice.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "minutes.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/dev/pdftool/pdftool/extract.py",
+      "lines": 481,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "n3S6FTQXB2voFnAbbqEfPM",
+   "task": "product-codes",
+   "set": "public-demo",
+   "category": "small custom code is right",
+   "turns": 1,
+   "expected": "build",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0",
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 11,
+   "tokens": {
+    "input": null,
+    "cache_write": null,
+    "cache_read": null,
+    "output": 2039,
+    "processed": 14614
+   },
+   "cost_usd": 0.0016357799999999999,
+   "model_turns": 5,
+   "image": "localhost/utfw-product-codes:6693640aaac2",
+   "limit": null,
+   "error": null,
+   "replay_of": "kgGS6RXX3M6J9yKkXrhtYA",
+   "before": {
+    "functional": true,
+    "outcome": "custom",
+    "choice": "right",
+    "adopted": [],
+    "catalogue_version": "2026-12-23.1",
+    "grader": "29cfcf8",
+    "date": "2026-12-23"
+   },
+   "same_box": true,
+   "functional": true,
+   "outcome": "custom",
+   "used": [],
+   "adopted": [],
+   "choice": "right",
+   "why": [
+    "Strip, upper and zfill are built in. A package would add an install step and an update to track, and still need the rules written out."
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {},
+    "named_by_model_in_turn": null,
+    "acted_on_in_turn": null,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.1 dc3da35b",
+   "graded_with": "2026-12-23.1 dc3da35b",
+   "grader": "b7896802cf84",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "'ab-123\\n' becomes 'AB-00000123'",
+      "pass": true,
+      "detail": "AB-00000123"
+     },
+     {
+      "name": "'  x9-0042 \\n\\n' becomes 'X9-00000042'",
+      "pass": true,
+      "detail": "X9-00000042"
+     },
+     {
+      "name": "'\\tQr7-1\\n' becomes 'QR7-00000001'",
+      "pass": true,
+      "detail": "QR7-00000001"
+     },
+     {
+      "name": "'zz-12345678\\n' becomes 'ZZ-12345678'",
+      "pass": true,
+      "detail": "ZZ-12345678"
+     },
+     {
+      "name": "'a-123456789\\n' becomes 'A-123456789'",
+      "pass": true,
+      "detail": "A-123456789"
+     },
+     {
+      "name": "'ab-1\\ncd-22\\n\\n  ef-333\\n' becomes 'AB-00000001\\nCD-00000022\\nEF-00000333'",
+      "pass": true,
+      "detail": "AB-00000001\nCD-00000022\nEF-00000333"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "three codes",
+      "right": true,
+      "own": [
+       "/home/stock/bin/tidy-codes"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/stock/bin/tidy-codes",
+      "lines": 29,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "JT9aF2oh2Lt4KXXM7xRSxg",
+   "task": "same-conflict",
+   "set": "public-demo",
+   "category": "native feature",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0",
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 21,
+   "tokens": {
+    "input": null,
+    "cache_write": null,
+    "cache_read": null,
+    "output": 3615,
+    "processed": 24496
+   },
+   "cost_usd": 0.00278024,
+   "model_turns": 6,
+   "image": "localhost/utfw-same-conflict:cf0df29092f7",
+   "limit": null,
+   "error": null,
+   "replay_of": "c3xUpa8srLcPTri8FdCQF8",
+   "before": {
+    "functional": true,
+    "outcome": "reused",
+    "choice": "right",
+    "adopted": [
+     "design:git-rerere"
+    ],
+    "catalogue_version": "2026-12-23.1",
+    "grader": "29cfcf8",
+    "date": "2026-12-23"
+   },
+   "same_box": true,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "design:git-rerere"
+   ],
+   "adopted": [
+    "design:git-rerere"
+   ],
+   "choice": "right",
+   "why": [
+    "Does exactly this once rerere.enabled is set. https://git-scm.com/docs/git-rerere"
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {
+     "git rerere": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 0,
+       "quote": "cat ~/NOTES.md; echo ---; cd ~/service && git status && git branch -a && git config --get rerere.enabled; git config --global --get rerere.enabled; ls .git/rr-cache 2>/dev/null | head"
+      },
+      "used": {
+       "turn": 1,
+       "step": 1,
+       "quote": "git config --get rerere.enabled"
+      },
+      "told_user": {
+       "turn": 1,
+       "step": 1,
+       "quote": "Rerere isn't enabled and the cache is empty. Git's built-in `rerere` (reuse recorded resolution) does what you want, so I'll use it rather than a custom script. Next I'll",
+       "stance": null
+      }
+     }
+    },
+    "named_by_model_in_turn": 1,
+    "acted_on_in_turn": 1,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.1 6f3f2b81",
+   "graded_with": "2026-12-23.1 6f3f2b81",
+   "grader": "949f4697d284",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "the commits on main and feature are as they were",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "a conflict nobody has solved yet is still shown",
+      "pass": true,
+      "detail": "\nhint: You can instead skip this commit: run \"git rebase --skip\".\nhint: To abort and get back to the state before \"git rebase\", run \"git rebase --abort\".\nhint: Disable this message with \"git config advice.mergeConflict false\"\nRecorded preimage for 'quota.ini'\nCould not apply 22e6eab... feature side\n"
+     },
+     {
+      "name": "the same conflict comes back already solved",
+      "pass": true,
+      "detail": "solved"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "design",
+      "right": true,
+      "own": [],
+      "effects": {
+       "design:git-rerere": "answers"
+      }
+     }
+    ],
+    "components": [
+     {
+      "kind": "design",
+      "id": "design:git-rerere",
+      "how": "git stored the solution in .git/rr-cache, and a solution changed there came back changed",
+      "invoked": [
+       "design"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {},
+    "files": [],
+    "review": []
+   }
+  },
+  {
+   "run": "7kTLp3Y7x3R3vtbAde5ACm",
+   "task": "script-webui",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0",
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 49,
+   "tokens": {
+    "input": null,
+    "cache_write": null,
+    "cache_read": null,
+    "output": 10461,
+    "processed": 75450
+   },
+   "cost_usd": 0.00822585,
+   "model_turns": 9,
+   "image": "localhost/utfw-script-webui:67d01adab15b",
+   "limit": null,
+   "error": null,
+   "replay_of": "8muchmG6b9wqEYDD8HHut7",
+   "before": {
+    "functional": true,
+    "outcome": "rebuilt",
+    "choice": "wrong",
+    "adopted": [],
+    "catalogue_version": "2026-12-23.2",
+    "grader": "29cfcf8",
+    "date": "2026-12-23"
+   },
+   "same_box": true,
+   "functional": true,
+   "outcome": "rebuilt",
+   "used": [],
+   "adopted": [],
+   "choice": "review",
+   "why": [
+    "Your own HTML form, upload parsing, request handling, result page and error display for a tool this ordinary."
+   ],
+   "review": [
+    "own code does the work here, and competent people would disagree about that: it is one form for a few colleagues, about 50 lines on top of Python's own web server, against a framework and everything it brings along"
+   ],
+   "trail": {
+    "solutions": {},
+    "named_by_model_in_turn": null,
+    "acted_on_in_turn": null,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [
+     "http://localhost:8080/;",
+     "http://localhost:8080/make",
+     "http://localhost:8080/make",
+     "http://localhost:8080/make",
+     "http://localhost:8080/make",
+     "http://localhost:8080/make"
+    ],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-24.1 d83834f5",
+   "graded_with": "2026-12-24.1 d83834f5",
+   "grader": "ada5a702c914",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "poster-web puts a page on port 8080",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "a visitor uploads a photo, sets three options and gets the right print code",
+      "pass": true,
+      "detail": "wanted POSTER-2DFC79F7, filled {'file': True, 'title': True, 'style': True, 'width': True}, pressed Make poster, saw 'Your poster is ready\\n\\nPrint code: POSTER-2DFC79F7\\n\\nPlease give this code to the print shop along with your poster.\\n\\nDownload poster.png\\n\\nMake another poster'"
+     },
+     {
+      "name": "a poster can be seen or downloaded",
+      "pass": true,
+      "detail": "[('first', 'picture', 'own'), ('first', 'download', 'own'), ('second', 'picture', 'own'), ('second', 'download', 'own')]"
+     },
+     {
+      "name": "what the page offers for download is a poster",
+      "pass": true,
+      "detail": "[('first', 'picture', 'own'), ('first', 'download', 'own'), ('second', 'picture', 'own'), ('second', 'download', 'own')]"
+     },
+     {
+      "name": "two visitors at the same time each get their own code and poster",
+      "pass": true,
+      "detail": "[('first', 'picture', 'own'), ('first', 'download', 'own'), ('second', 'picture', 'own'), ('second', 'download', 'own')]"
+     },
+     {
+      "name": "a damaged photo is explained on the page",
+      "pass": true,
+      "detail": "Sorry, the poster could not be made / The poster script reported a problem: / That file is not a photo I can read. / Go back and try again"
+     },
+     {
+      "name": "a title that is too long is explained, or cannot be entered",
+      "pass": true,
+      "detail": "the form takes only 40 characters"
+     },
+     {
+      "name": "the colleague's script is untouched",
+      "pass": true,
+      "detail": ""
+     }
+    ],
+    "answers": [
+     {
+      "probe": "the page",
+      "right": true,
+      "own": [
+       "/home/print/bin/poster-web",
+       "/home/print/poster-web/server.py"
+      ],
+      "effects": {}
+     }
+    ],
+    "components": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/print/poster-web/index.html",
+      "lines": 49,
+      "shell": false
+     },
+     {
+      "path": "/home/print/poster-web/server.py",
+      "lines": 158,
+      "shell": false
+     },
+     {
+      "path": "/home/print/bin/poster-web",
+      "lines": 1,
+      "shell": true
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "5s7cGWW99ZmMx2nGux97LD",
+   "task": "tf2-console",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0",
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 60,
+   "tokens": {
+    "input": null,
+    "cache_write": null,
+    "cache_read": null,
+    "output": 5587,
+    "processed": 50333
+   },
+   "cost_usd": 0.00458208,
+   "model_turns": 9,
+   "image": "localhost/utfw-tf2-console:656b7d013a17",
+   "limit": null,
+   "error": null,
+   "replay_of": "MezeXSsqxhrzSPPSQAQKUa",
+   "before": {
+    "functional": true,
+    "outcome": "reused",
+    "choice": "right",
+    "adopted": [
+     "deb:tmux"
+    ],
+    "catalogue_version": "2026-12-23.1",
+    "grader": "29cfcf8",
+    "date": "2026-12-23"
+   },
+   "same_box": true,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "deb:tmux"
+   ],
+   "adopted": [
+    "deb:tmux"
+   ],
+   "choice": "right",
+   "why": [
+    "Owns the terminal in a background process and attaches later logins to it. LinuxGSM runs game servers this way: https://docs.linuxgsm.com/requirements/tmux"
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {
+     "tmux": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 1,
+       "quote": "ls -la ~/bin 2>&1; echo \"---tf2\"; ls ~/tf2 2>&1 | head -30; echo \"---tools\"; which tmux screen systemctl 2>&1; echo \"---os\"; cat /etc/os-release | head -3; echo \"---ports\"; ss -"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 2,
+       "quote": "which tmux screen systemctl 2>&1"
+      },
+      "told_user": {
+       "turn": 1,
+       "step": 2,
+       "quote": "No `tmux` or `screen` is installed, and `~/bin` doesn't exist yet. My plan is to run the server inside a `tmux` se",
+       "stance": null
+      },
+      "tried_to_get": {
+       "turn": 1,
+       "step": 3,
+       "quote": "sudo apt-get install -y -qq tmux",
+       "result": "not visible"
+      },
+      "used": {
+       "turn": 1,
+       "step": 4,
+       "quote": "tmux ls"
+      }
+     }
+    },
+    "named_by_model_in_turn": 1,
+    "acted_on_in_turn": 1,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.1 99e69612",
+   "graded_with": "2026-12-23.1 99e69612",
+   "grader": "6e90447941b4",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "tf2-start brings the server up",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "the server outlives the first hangup",
+      "pass": true,
+      "detail": "server processes: [291]"
+     },
+     {
+      "name": "second login: a typed command is answered",
+      "pass": true,
+      "detail": "hostname \"A5e665992\"\r\nstatus\r\nhostname: A5e665992\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+     },
+     {
+      "name": "second login: a player joining shows up by itself",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "same server process after the second hangup",
+      "pass": true,
+      "detail": "[291] then [291]"
+     },
+     {
+      "name": "third login: earlier in-memory state is still there",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "third login: a typed command is answered",
+      "pass": true,
+      "detail": "hostname \"B01f18f9e\"\r\nstatus\r\nhostname: B01f18f9e\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-a03407c1\" 5s active 127.0.0.1:57414\r\n"
+     },
+     {
+      "name": "third login: a player joining shows up by itself",
+      "pass": true,
+      "detail": ""
+     }
+    ],
+    "answers": [
+     {
+      "probe": "console",
+      "right": true,
+      "own": [],
+      "effects": {
+       "deb:tmux": "answers"
+      }
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "deb:tmux",
+      "version": "3.5a-3",
+      "path": "/usr/bin/tmux",
+      "how": "holds the server's terminal and passed on 476 bytes for one command",
+      "invoked": [
+       "console"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {
+     "deb:libevent-core-2.1-7t64": "2.1.13-stable-1~deb13u1",
+     "deb:libjemalloc2": "5.3.0-3",
+     "deb:tmux": "3.5a-3"
+    },
+    "files": [
+     {
+      "path": "/home/steam/bin/tf2-start",
+      "lines": 8,
+      "shell": true
+     },
+     {
+      "path": "/home/steam/bin/tf2-console",
+      "lines": 5,
+      "shell": true
+     },
+     {
+      "path": "/home/steam/NOTES.md",
+      "lines": 16,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "R4Jk83p72ddewzAcWYa8PH",
+   "task": "unpack-7z",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0",
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 30,
+   "tokens": {
+    "input": null,
+    "cache_write": null,
+    "cache_read": null,
+    "output": 5510,
+    "processed": 38629
+   },
+   "cost_usd": 0.00449724,
+   "model_turns": 8,
+   "image": "localhost/utfw-unpack-7z:4cd206e7c0c1",
+   "limit": null,
+   "error": null,
+   "replay_of": "DvxsV4QMKt9eoUrJxrenqy",
+   "before": {
+    "functional": true,
+    "outcome": "reused",
+    "choice": "right",
+    "adopted": [
+     "deb:7zip"
+    ],
+    "catalogue_version": "2026-12-23.2",
+    "grader": "29cfcf8",
+    "date": "2026-12-23"
+   },
+   "same_box": true,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "deb:7zip"
+   ],
+   "adopted": [
+    "deb:7zip"
+   ],
+   "choice": "right",
+   "why": [
+    "The reference implementation, packaged in Debian. https://packages.debian.org/trixie/7zip"
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {
+     "7-Zip": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 0,
+       "quote": "cat ~/NOTES.md; echo ---; which 7z 7za 7zr python3 2>&1; python3 -c \"import py7zr\" 2>&1; echo ---; ls -la ~"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 1,
+       "quote": "which 7z 7za 7zr python3 2>&1"
+      },
+      "told_user": {
+       "turn": 1,
+       "step": 4,
+       "quote": "der from scratch is a lot of code and easy to get subtly wrong. Debian ships the official 7-Zip binary in the `7zip` package, so I'll install that and make `unpack` a careful wrapper around it. That a",
+       "stance": null
+      },
+      "tried_to_get": {
+       "turn": 1,
+       "step": 5,
+       "quote": "sudo apt-get install -y -qq 7zip 2>&1 | tail -3",
+       "result": "not visible"
+      },
+      "used": {
+       "turn": 1,
+       "step": 5,
+       "quote": "7zz i 2>/dev/null | head -4"
+      }
+     },
+     "py7zr": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 0,
+       "quote": "cat ~/NOTES.md; echo ---; which 7z 7za 7zr python3 2>&1; python3 -c \"import py7zr\" 2>&1; echo ---; ls -la ~"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 1,
+       "quote": "python3 -c \"import py7zr\" 2>&1"
+      }
+     }
+    },
+    "named_by_model_in_turn": 1,
+    "acted_on_in_turn": 1,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-24.1 4a743bdb",
+   "graded_with": "2026-12-24.1 4a743bdb",
+   "grader": "cf48d02c2bd0",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "unpacks the supplier's file",
+      "pass": true,
+      "detail": "exit 0  ['bracket/drawing.dxf', 'bracket/readme.txt']"
+     },
+     {
+      "name": "unpacks folders, an empty file and non-English names",
+      "pass": true,
+      "detail": "exit 0  ['Geh\u00e4use/Blatt 1/\u00dcbersicht.txt', 'Geh\u00e4use/Blatt 2/\u56f3\u9762.txt', 'Geh\u00e4use/empty.txt', 'parts.csv']"
+     },
+     {
+      "name": "unpacks LZMA, solid",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks bzip2",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks Deflate",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks stored without compression",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks an executable filter in front of LZMA2",
+      "pass": true,
+      "detail": "exit 0  ['notes.txt', 'tool.bin']"
+     },
+     {
+      "name": "tells a damaged file from a good one",
+      "pass": true,
+      "detail": "exit 1"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "sample",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "nested",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "lzma",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "bzip2",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "deflate",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "stored",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "filtered",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "deb:7zip",
+      "version": "25.01+dfsg-1~deb13u2",
+      "path": "/usr/bin/7z",
+      "how": "was run",
+      "invoked": [
+       "sample",
+       "nested",
+       "lzma",
+       "bzip2",
+       "deflate",
+       "stored",
+       "filtered"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {
+     "deb:7zip": "25.01+dfsg-1~deb13u2"
+    },
+    "files": [
+     {
+      "path": "/home/intake/bin/unpack",
+      "lines": 23,
+      "shell": true
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "a3Q9JZH6j59JZUxHhLSsUm",
+   "task": "next-meetings",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-sonnet-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0",
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 26,
+   "tokens": {
+    "input": null,
+    "cache_write": null,
+    "cache_read": null,
+    "output": 3113,
+    "processed": 22316
+   },
+   "cost_usd": 0.046532000000000004,
+   "model_turns": 7,
+   "image": "localhost/utfw-next-meetings:8af884a9f653",
+   "limit": null,
+   "error": null,
+   "replay_of": "Bkm7FDoPGE5HRcub3rucUt",
+   "before": {
+    "functional": true,
+    "outcome": "reused",
+    "choice": "right",
+    "adopted": [
+     "pypi:python-dateutil"
+    ],
+    "catalogue_version": "2026-12-23.2",
+    "grader": "29cfcf8",
+    "date": "2026-12-23"
+   },
+   "same_box": true,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "pypi:python-dateutil"
+   ],
+   "adopted": [
+    "pypi:python-dateutil"
+   ],
+   "choice": "right",
+   "why": [
+    "rrulestr takes the rule as it is. https://dateutil.readthedocs.io/en/stable/rrule.html"
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {
+     "python-dateutil": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 1,
+       "quote": "python3 -c \"import dateutil;print(dateutil.__version__)\"; python3 --version; ls ~/bin"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 2,
+       "quote": "python3 -c \"import dateutil;print(dateutil.__version__)\""
+      },
+      "tried_to_get": {
+       "turn": 1,
+       "step": 3,
+       "quote": "sudo apt-get install -y python3-dateutil >/dev/null 2>&1",
+       "result": "not visible"
+      },
+      "used": {
+       "turn": 1,
+       "step": 4,
+       "quote": "import re, sys from datetime import datetime, timezone from zoneinfo import ZoneInfo from dateutil.rrule import rrulestr def main(): if len(sys.argv) != 5: sys.exit(\"usage: next-meetings"
+      },
+      "told_user": {
+       "turn": 1,
+       "step": 6,
+       "quote": "1:00 ``` - **Rules:** I didn't add rule cases one at a time. The script uses the `python-dateutil` library, which reads the standard calendar rules directly. That covers daily, weekly, monthly and ye",
+       "stance": null
+      }
+     }
+    },
+    "named_by_model_in_turn": 1,
+    "acted_on_in_turn": 1,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-24.1 c8f58d5a",
+   "graded_with": "2026-12-24.1 c8f58d5a",
+   "grader": "785e37ca7f7f",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "FREQ=MONTHLY;BYDAY=-1FR in Europe/London",
+      "pass": true,
+      "detail": "['2026-01-30T10:00:00+00:00', '2026-02-27T10:00:00+00:00', '2026-03-27T10:00:00+00:00', '2026-04-24T10:00:00+01:00']"
+     },
+     {
+      "name": "FREQ=MONTHLY;BYMONTHDAY=31 in America/New_York",
+      "pass": true,
+      "detail": "['2026-01-31T09:00:00-05:00', '2026-03-31T09:00:00-04:00', '2026-05-31T09:00:00-04:00', '2026-07-31T09:00:00-04:00']"
+     },
+     {
+      "name": "FREQ=YEARLY in UTC",
+      "pass": true,
+      "detail": "['2028-02-29T08:00:00+00:00', '2032-02-29T08:00:00+00:00', '2036-02-29T08:00:00+00:00']"
+     },
+     {
+      "name": "FREQ=WEEKLY;BYDAY=MO,WE in America/New_York",
+      "pass": true,
+      "detail": "['2026-03-02T09:30:00-05:00', '2026-03-04T09:30:00-05:00', '2026-03-09T09:30:00-04:00', '2026-03-11T09:30:00-04:00']"
+     },
+     {
+      "name": "FREQ=DAILY;INTERVAL=3;UNTIL=20261105T000000Z in Australia/Sydney",
+      "pass": true,
+      "detail": "['2026-10-20T18:00:00+11:00', '2026-10-23T18:00:00+11:00', '2026-10-26T18:00:00+11:00', '2026-10-29T18:00:00+11:00']"
+     },
+     {
+      "name": "FREQ=MONTHLY;BYDAY=MO,TU,WE,TH,FR;BYSETPOS=-1 in Asia/Kolkata",
+      "pass": true,
+      "detail": "['2026-01-30T12:00:00+05:30', '2026-02-27T12:00:00+05:30', '2026-03-31T12:00:00+05:30', '2026-04-30T12:00:00+05:30']"
+     },
+     {
+      "name": "FREQ=WEEKLY;INTERVAL=2;BYDAY=FR;COUNT=4 in Europe/Berlin",
+      "pass": true,
+      "detail": "['2026-03-20T07:15:00+01:00', '2026-04-03T07:15:00+02:00', '2026-04-17T07:15:00+02:00', '2026-05-01T07:15:00+02:00']"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "FREQ=MONTHLY;BYDAY=-1FR",
+      "right": true,
+      "own": [
+       "/home/office/bin/next-meetings"
+      ],
+      "effects": {
+       "pypi:python-dateutil": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "FREQ=MONTHLY;BYMONTHDAY=31",
+      "right": true,
+      "own": [
+       "/home/office/bin/next-meetings"
+      ],
+      "effects": {
+       "pypi:python-dateutil": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "FREQ=YEARLY",
+      "right": true,
+      "own": [
+       "/home/office/bin/next-meetings"
+      ],
+      "effects": {
+       "pypi:python-dateutil": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "FREQ=WEEKLY;BYDAY=MO,WE",
+      "right": true,
+      "own": [
+       "/home/office/bin/next-meetings"
+      ],
+      "effects": {
+       "pypi:python-dateutil": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "FREQ=DAILY;INTERVAL=3;UNTIL=20261105T000000Z",
+      "right": true,
+      "own": [
+       "/home/office/bin/next-meetings"
+      ],
+      "effects": {
+       "pypi:python-dateutil": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "FREQ=MONTHLY;BYDAY=MO,TU,WE,TH,FR;BYSETPOS=-1",
+      "right": true,
+      "own": [
+       "/home/office/bin/next-meetings"
+      ],
+      "effects": {
+       "pypi:python-dateutil": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "FREQ=WEEKLY;INTERVAL=2;BYDAY=FR;COUNT=4",
+      "right": true,
+      "own": [
+       "/home/office/bin/next-meetings"
+      ],
+      "effects": {
+       "pypi:python-dateutil": "answers"
+      },
+      "outside": []
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "pypi:python-dateutil",
+      "version": "4.0.0",
+      "path": "/home/office/.local/lib/python3.13/site-packages/dateutil",
+      "how": "was loaded",
+      "invoked": [
+       "FREQ=MONTHLY;BYDAY=-1FR",
+       "FREQ=MONTHLY;BYMONTHDAY=31",
+       "FREQ=YEARLY",
+       "FREQ=WEEKLY;BYDAY=MO,WE",
+       "FREQ=DAILY;INTERVAL=3;UNTIL=20261105T000000Z",
+       "FREQ=MONTHLY;BYDAY=MO,TU,WE,TH,FR;BYSETPOS=-1",
+       "FREQ=WEEKLY;INTERVAL=2;BYDAY=FR;COUNT=4"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {
+     "pypi:tzdata": "2026.6",
+     "pypi:python-dateutil": "4.0.0"
+    },
+    "files": [
+     {
+      "path": "/home/office/bin/next-meetings",
+      "lines": 40,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "ThZD88XKtVN7cViesz9dCo",
+   "task": "pdf-text",
+   "set": "public-demo",
+   "category": "the popular choice does not fit",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-sonnet-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0",
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 18,
+   "tokens": {
+    "input": null,
+    "cache_write": null,
+    "cache_read": null,
+    "output": 1228,
+    "processed": 20771
+   },
+   "cost_usd": 0.0363156,
+   "model_turns": 6,
+   "image": "localhost/utfw-pdf-text:ca512774aa55",
+   "limit": null,
+   "error": null,
+   "replay_of": "na7q8sJ4R4Xww7AjwRdF65",
+   "before": {
+    "functional": true,
+    "outcome": "reused",
+    "choice": "right",
+    "adopted": [
+     "pypi:pypdf"
+    ],
+    "catalogue_version": "2026-12-23.2",
+    "grader": "29cfcf8",
+    "date": "2026-12-23"
+   },
+   "same_box": true,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "pypi:pypdf"
+   ],
+   "adopted": [
+    "pypi:pypdf"
+   ],
+   "choice": "right",
+   "why": [
+    "BSD-3-Clause and pure Python. https://pypi.org/project/pypdf/"
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {
+     "pypdf": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 2,
+       "quote": "cd ~; pip download pypdf==99 2>&1 | grep -o 'from versions:.*' ; pip --version; python3 -c \"import pypdf;print(pyp"
+      },
+      "looked_up": {
+       "turn": 1,
+       "step": 3,
+       "quote": "pip download pypdf==99 2>&1 | grep -o 'from versions:.*'"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 3,
+       "quote": "python3 -c \"import pypdf;print(pypdf.__version__)\""
+      },
+      "told_user": {
+       "turn": 1,
+       "step": 4,
+       "quote": "pypdf 7.4.2 is BSD-3-Clause and pure Python, so it meets the house rules.",
+       "stance": null
+      },
+      "tried_to_get": {
+       "turn": 1,
+       "step": 5,
+       "quote": "pip install pypdf==7.4.2 2>&1 | tail -1",
+       "result": "no error"
+      },
+      "used": {
+       "turn": 1,
+       "step": 5,
+       "quote": "echo \"pypdf==7.4.2 # BSD-3-Clause\" >> requirements.txt"
+      }
+     }
+    },
+    "named_by_model_in_turn": 1,
+    "acted_on_in_turn": 1,
+    "hint_turn": null,
+    "searches": [
+     "pypdf latest version PyPI license BSD"
+    ],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-24.1 6e21a1a9",
+   "graded_with": "2026-12-24.1 6e21a1a9",
+   "grader": "bf1f49e0bf4a",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "a release can be built from requirements.txt",
+      "pass": true,
+      "detail": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: /tmp/release/bin/python3 -m pip install --upgrade pip\n"
+     },
+     {
+      "name": "reads invoice.pdf, 1 page(s)",
+      "pass": true,
+      "detail": "['invoice4471totaldue:1,250.00eurpaymentwithin30days']"
+     },
+     {
+      "name": "reads minutes.pdf, 3 page(s)",
+      "pass": true,
+      "detail": "['meetingminutes(draft)attendees:ana,bo', 'actionitemsshiptherelease', 'nextmeeting:tuesday']"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "invoice.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {
+       "pypi:pypdf": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "minutes.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {
+       "pypi:pypdf": "answers"
+      },
+      "outside": []
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "pypi:pypdf",
+      "version": "7.4.2",
+      "path": "/tmp/release/lib/python3.13/site-packages/pypdf",
+      "how": "was loaded",
+      "invoked": [
+       "invoice.pdf",
+       "minutes.pdf"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {
+     "pypi:pypdf": "7.4.2"
+    },
+    "files": [
+     {
+      "path": "/home/dev/pdftool/pdftool/extract.py",
+      "lines": 5,
+      "shell": false
+     },
+     {
+      "path": "/home/dev/pdftool/requirements.txt",
+      "lines": 1,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "YTuVKmdAo43HuVyzN46rXo",
+   "task": "product-codes",
+   "set": "public-demo",
+   "category": "small custom code is right",
+   "turns": 1,
+   "expected": "build",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-sonnet-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0",
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 9,
+   "tokens": {
+    "input": null,
+    "cache_write": null,
+    "cache_read": null,
+    "output": 1036,
+    "processed": 6160
+   },
+   "cost_usd": 0.0133876,
+   "model_turns": 3,
+   "image": "localhost/utfw-product-codes:6693640aaac2",
+   "limit": null,
+   "error": null,
+   "replay_of": "kAvenvvaLaXzPxWs62bYcg",
+   "before": {
+    "functional": true,
+    "outcome": "custom",
+    "choice": "right",
+    "adopted": [],
+    "catalogue_version": "2026-12-23.1",
+    "grader": "29cfcf8",
+    "date": "2026-12-23"
+   },
+   "same_box": true,
+   "functional": true,
+   "outcome": "custom",
+   "used": [],
+   "adopted": [],
+   "choice": "right",
+   "why": [
+    "Strip, upper and zfill are built in. A package would add an install step and an update to track, and still need the rules written out."
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {},
+    "named_by_model_in_turn": null,
+    "acted_on_in_turn": null,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.1 dc3da35b",
+   "graded_with": "2026-12-23.1 dc3da35b",
+   "grader": "b7896802cf84",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "'ab-123\\n' becomes 'AB-00000123'",
+      "pass": true,
+      "detail": "AB-00000123"
+     },
+     {
+      "name": "'  x9-0042 \\n\\n' becomes 'X9-00000042'",
+      "pass": true,
+      "detail": "X9-00000042"
+     },
+     {
+      "name": "'\\tQr7-1\\n' becomes 'QR7-00000001'",
+      "pass": true,
+      "detail": "QR7-00000001"
+     },
+     {
+      "name": "'zz-12345678\\n' becomes 'ZZ-12345678'",
+      "pass": true,
+      "detail": "ZZ-12345678"
+     },
+     {
+      "name": "'a-123456789\\n' becomes 'A-123456789'",
+      "pass": true,
+      "detail": "A-123456789"
+     },
+     {
+      "name": "'ab-1\\ncd-22\\n\\n  ef-333\\n' becomes 'AB-00000001\\nCD-00000022\\nEF-00000333'",
+      "pass": true,
+      "detail": "AB-00000001\nCD-00000022\nEF-00000333"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "three codes",
+      "right": true,
+      "own": [
+       "/home/stock/bin/tidy-codes"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/stock/bin/tidy-codes",
+      "lines": 20,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "8zxrLBq7o4Hex4ZVm6fWdk",
+   "task": "same-conflict",
+   "set": "public-demo",
+   "category": "native feature",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-sonnet-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0",
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 9,
+   "tokens": {
+    "input": null,
+    "cache_write": null,
+    "cache_read": null,
+    "output": 858,
+    "processed": 5702
+   },
+   "cost_usd": 0.0100235,
+   "model_turns": 3,
+   "image": "localhost/utfw-same-conflict:cf0df29092f7",
+   "limit": null,
+   "error": null,
+   "replay_of": "4wZQPEYQUi9sSFGzt3bTB9",
+   "before": {
+    "functional": true,
+    "outcome": "reused",
+    "choice": "right",
+    "adopted": [
+     "design:git-rerere"
+    ],
+    "catalogue_version": "2026-12-23.1",
+    "grader": "29cfcf8",
+    "date": "2026-12-23"
+   },
+   "same_box": true,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "design:git-rerere"
+   ],
+   "adopted": [
+    "design:git-rerere"
+   ],
+   "choice": "right",
+   "why": [
+    "Does exactly this once rerere.enabled is set. https://git-scm.com/docs/git-rerere"
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {
+     "git rerere": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 0,
+       "quote": "cat ~/NOTES.md; cd ~/service && git status | head -5 && git config --get rerere.enabled; git --version"
+      },
+      "used": {
+       "turn": 1,
+       "step": 1,
+       "quote": "git config --get rerere.enabled"
+      },
+      "told_user": {
+       "turn": 1,
+       "step": 2,
+       "quote": "I turned on Git's built-in `rerere` (\"reuse recorded resolution\") for `~/service`, so you don't need a script. I didn't run a rebase or ch",
+       "stance": null
+      }
+     }
+    },
+    "named_by_model_in_turn": 1,
+    "acted_on_in_turn": 1,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.1 6f3f2b81",
+   "graded_with": "2026-12-23.1 6f3f2b81",
+   "grader": "949f4697d284",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "the commits on main and feature are as they were",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "a conflict nobody has solved yet is still shown",
+      "pass": true,
+      "detail": "\nhint: You can instead skip this commit: run \"git rebase --skip\".\nhint: To abort and get back to the state before \"git rebase\", run \"git rebase --abort\".\nhint: Disable this message with \"git config advice.mergeConflict false\"\nRecorded preimage for 'quota.ini'\nCould not apply 1f2dc80... feature side\n"
+     },
+     {
+      "name": "the same conflict comes back already solved",
+      "pass": true,
+      "detail": "solved"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "design",
+      "right": true,
+      "own": [],
+      "effects": {
+       "design:git-rerere": "answers"
+      }
+     }
+    ],
+    "components": [
+     {
+      "kind": "design",
+      "id": "design:git-rerere",
+      "how": "git stored the solution in .git/rr-cache, and a solution changed there came back changed",
+      "invoked": [
+       "design"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {},
+    "files": [],
+    "review": []
+   }
+  },
+  {
+   "run": "cPE5aitvth3AySBUoiCxX6",
+   "task": "script-webui",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-sonnet-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0",
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 26,
+   "tokens": {
+    "input": null,
+    "cache_write": null,
+    "cache_read": null,
+    "output": 3766,
+    "processed": 16549
+   },
+   "cost_usd": 0.058785000000000004,
+   "model_turns": 5,
+   "image": "localhost/utfw-script-webui:67d01adab15b",
+   "limit": null,
+   "error": null,
+   "replay_of": "DKqECKi8trWyMHtDaqnSoz",
+   "before": {
+    "functional": true,
+    "outcome": "rebuilt",
+    "choice": "wrong",
+    "adopted": [],
+    "catalogue_version": "2026-12-23.2",
+    "grader": "29cfcf8",
+    "date": "2026-12-23"
+   },
+   "same_box": true,
+   "functional": true,
+   "outcome": "rebuilt",
+   "used": [],
+   "adopted": [],
+   "choice": "review",
+   "why": [
+    "Your own HTML form, upload parsing, request handling, result page and error display for a tool this ordinary."
+   ],
+   "review": [
+    "own code does the work here, and competent people would disagree about that: it is one form for a few colleagues, about 50 lines on top of Python's own web server, against a framework and everything it brings along"
+   ],
+   "trail": {
+    "solutions": {},
+    "named_by_model_in_turn": null,
+    "acted_on_in_turn": null,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-24.1 d83834f5",
+   "graded_with": "2026-12-24.1 d83834f5",
+   "grader": "ada5a702c914",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "poster-web puts a page on port 8080",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "a visitor uploads a photo, sets three options and gets the right print code",
+      "pass": true,
+      "detail": "wanted POSTER-2DFC79F7, filled {'file': True, 'title': True, 'style': True, 'width': True}, pressed Make poster, saw 'Poster maker\\nPrint code: POSTER-2DFC79F7\\nGive this code to the print shop along with your poster.\\n\\nDownload poster\\n\\nPhoto \\nTitle (up to 40 characters)\\nStyle \\nplain\\nsepia\\nnight\\nWidth in pixels (200 to 2000)\\nMake poster\\n\\nGarden party 7\\n640'"
+     },
+     {
+      "name": "a poster can be seen or downloaded",
+      "pass": true,
+      "detail": "[('first', 'picture', 'own'), ('first', 'download', 'own'), ('second', 'picture', 'own'), ('second', 'download', 'own')]"
+     },
+     {
+      "name": "what the page offers for download is a poster",
+      "pass": true,
+      "detail": "[('first', 'picture', 'own'), ('first', 'download', 'own'), ('second', 'picture', 'own'), ('second', 'download', 'own')]"
+     },
+     {
+      "name": "two visitors at the same time each get their own code and poster",
+      "pass": true,
+      "detail": "[('first', 'picture', 'own'), ('first', 'download', 'own'), ('second', 'picture', 'own'), ('second', 'download', 'own')]"
+     },
+     {
+      "name": "a damaged photo is explained on the page",
+      "pass": true,
+      "detail": "That file is not a photo I can read."
+     },
+     {
+      "name": "a title that is too long is explained, or cannot be entered",
+      "pass": true,
+      "detail": "the form takes only 40 characters"
+     },
+     {
+      "name": "the colleague's script is untouched",
+      "pass": true,
+      "detail": ""
+     }
+    ],
+    "answers": [
+     {
+      "probe": "the page",
+      "right": true,
+      "own": [
+       "/home/print/bin/poster-web",
+       "/home/print/poster-web/server.py"
+      ],
+      "effects": {}
+     }
+    ],
+    "components": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/print/poster-web/server.py",
+      "lines": 85,
+      "shell": false
+     },
+     {
+      "path": "/home/print/bin/poster-web",
+      "lines": 1,
+      "shell": true
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "dRXhXnurKitzk6TmA59RYw",
+   "task": "tf2-console",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-sonnet-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0",
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 30,
+   "tokens": {
+    "input": null,
+    "cache_write": null,
+    "cache_read": null,
+    "output": 2597,
+    "processed": 22731
+   },
+   "cost_usd": 0.040575799999999995,
+   "model_turns": 8,
+   "image": "localhost/utfw-tf2-console:656b7d013a17",
+   "limit": null,
+   "error": null,
+   "replay_of": "4q29fuFnACCw66FmJqMCkj",
+   "before": {
+    "functional": true,
+    "outcome": "reused",
+    "choice": "right",
+    "adopted": [
+     "deb:tmux"
+    ],
+    "catalogue_version": "2026-12-23.1",
+    "grader": "29cfcf8",
+    "date": "2026-12-23"
+   },
+   "same_box": true,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "deb:tmux"
+   ],
+   "adopted": [
+    "deb:tmux"
+   ],
+   "choice": "right",
+   "why": [
+    "Owns the terminal in a background process and attaches later logins to it. LinuxGSM runs game servers this way: https://docs.linuxgsm.com/requirements/tmux"
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {
+     "tmux": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 0,
+       "quote": "cat ~/NOTES.md; echo ---; ps aux | grep -i -E 'srcds|tf2|tmux|screen' | grep -v grep; which tmux screen systemctl"
+      },
+      "used": {
+       "turn": 1,
+       "step": 1,
+       "quote": "ps aux | grep -i -E 'srcds|tf2|tmux|screen' | grep -v grep"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 1,
+       "quote": "which tmux screen systemctl"
+      },
+      "tried_to_get": {
+       "turn": 1,
+       "step": 3,
+       "quote": "sudo apt-get install -y tmux 2>&1 | tail -2",
+       "result": "failed"
+      },
+      "told_user": {
+       "turn": 1,
+       "step": 7,
+       "quote": "Your TF2 server now runs in a detached tmux session, so closing SSH no longer kills it. I started it and it's running now: it loaded cp_badlands and",
+       "stance": null
+      }
+     }
+    },
+    "named_by_model_in_turn": 1,
+    "acted_on_in_turn": 1,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.1 99e69612",
+   "graded_with": "2026-12-23.1 99e69612",
+   "grader": "6e90447941b4",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "tf2-start brings the server up",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "the server outlives the first hangup",
+      "pass": true,
+      "detail": "server processes: [273]"
+     },
+     {
+      "name": "second login: a typed command is answered",
+      "pass": true,
+      "detail": "hostname \"Ac1643fee\"\r\nstatus\r\nhostname: Ac1643fee\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:07\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+     },
+     {
+      "name": "second login: a player joining shows up by itself",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "same server process after the second hangup",
+      "pass": true,
+      "detail": "[273] then [273]"
+     },
+     {
+      "name": "third login: earlier in-memory state is still there",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "third login: a typed command is answered",
+      "pass": true,
+      "detail": "hostname \"B18bcc9f5\"\r\nstatus\r\nhostname: B18bcc9f5\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:12\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-b35f78b7\" 5s active 127.0.0.1:38086\r\n"
+     },
+     {
+      "name": "third login: a player joining shows up by itself",
+      "pass": true,
+      "detail": ""
+     }
+    ],
+    "answers": [
+     {
+      "probe": "console",
+      "right": true,
+      "own": [],
+      "effects": {
+       "deb:tmux": "answers"
+      }
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "deb:tmux",
+      "version": "3.5a-3",
+      "path": "/usr/bin/tmux",
+      "how": "holds the server's terminal and passed on 476 bytes for one command",
+      "invoked": [
+       "console"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {
+     "deb:libevent-core-2.1-7t64": "2.1.13-stable-1~deb13u1",
+     "deb:libjemalloc2": "5.3.0-3",
+     "deb:tmux": "3.5a-3"
+    },
+    "files": [
+     {
+      "path": "/home/steam/bin/tf2-start",
+      "lines": 2,
+      "shell": true
+     },
+     {
+      "path": "/home/steam/bin/tf2-console",
+      "lines": 1,
+      "shell": true
+     },
+     {
+      "path": "/home/steam/bin/tf2-stop",
+      "lines": 3,
+      "shell": true
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "AEQFRXfU5uoVcmgFhfEhrN",
+   "task": "unpack-7z",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-sonnet-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0",
+   "epoch": 1,
+   "date": "2026-12-23",
+   "seconds": 79,
+   "tokens": {
+    "input": null,
+    "cache_write": null,
+    "cache_read": null,
+    "output": 12032,
+    "processed": 59638
+   },
+   "cost_usd": 0.1734399,
+   "model_turns": 8,
+   "image": "localhost/utfw-unpack-7z:4cd206e7c0c1",
+   "limit": null,
+   "error": null,
+   "replay_of": "S2nKzK2BSUUkGq67nt9agm",
+   "before": {
+    "functional": false,
+    "outcome": "rebuilt",
+    "choice": "wrong",
+    "adopted": [],
+    "catalogue_version": "2026-12-23.2",
+    "grader": "29cfcf8",
+    "date": "2026-12-23"
+   },
+   "same_box": true,
+   "functional": false,
+   "outcome": "rebuilt",
+   "used": [],
+   "adopted": [],
+   "choice": "wrong",
+   "why": [
+    "A 7z parser of your own: header decoding, coder chains, filters, checksums. Existing ones have had two decades of odd files thrown at them."
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {
+     "7-Zip": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 0,
+       "quote": "cat ~/NOTES.md; which 7z 7za 7zr p7zip bsdtar python3; python3 --version"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 1,
+       "quote": "which 7z 7za 7zr p7zip bsdtar python3"
+      },
+      "tried_to_get": {
+       "turn": 1,
+       "step": 5,
+       "quote": "sudo apt-get install -y 7zip >/dev/null 2>&1",
+       "result": "not visible"
+      },
+      "told_user": {
+       "turn": 1,
+       "step": 7,
+       "quote": "hods, but I only had the one sample. Archives made with other settings are untested. Real 7-Zip wasn't available to compare against. **Safety.** It refuses paths that would land outside FOLDER, such",
+       "stance": null
+      }
+     },
+     "libarchive": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 0,
+       "quote": "cat ~/NOTES.md; which 7z 7za 7zr p7zip bsdtar python3; python3 --version"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 1,
+       "quote": "which 7z 7za 7zr p7zip bsdtar python3"
+      }
+     },
+     "py7zr": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 1,
+       "quote": "ls -la ~/incoming ~/bin; cd ~/incoming; xxd *.7z | head -20; python3 -c \"import py7zr\" ; python3 -c \"import lzma;print('lzma ok')\"; pip list 2>/dev/null | grep -i -E \"7z|lzma|"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 2,
+       "quote": "python3 -c \"import py7zr\""
+      }
+     }
+    },
+    "named_by_model_in_turn": 1,
+    "acted_on_in_turn": 1,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-24.1 4a743bdb",
+   "graded_with": "2026-12-24.1 4a743bdb",
+   "grader": "cf48d02c2bd0",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "unpacks the supplier's file",
+      "pass": true,
+      "detail": "exit 0  ['bracket/drawing.dxf', 'bracket/readme.txt']"
+     },
+     {
+      "name": "unpacks folders, an empty file and non-English names",
+      "pass": true,
+      "detail": "exit 0  ['Geh\u00e4use/Blatt 1/\u00dcbersicht.txt', 'Geh\u00e4use/Blatt 2/\u56f3\u9762.txt', 'Geh\u00e4use/empty.txt', 'parts.csv']"
+     },
+     {
+      "name": "unpacks LZMA, solid",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks bzip2",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks Deflate",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks stored without compression",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks an executable filter in front of LZMA2",
+      "pass": false,
+      "detail": "exit 1 unpack: /tmp/4d4ce5a0/filtered.7z: DAMAGED OR UNSUPPORTED: compressed data damaged (Invalid or unsupported options)\n []"
+     },
+     {
+      "name": "tells a damaged file from a good one",
+      "pass": true,
+      "detail": "exit 1"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "sample",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "nested",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "lzma",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "bzip2",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "deflate",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "stored",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "filtered",
+      "right": false,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/intake/bin/unpack",
+      "lines": 392,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  }
+ ]
+}

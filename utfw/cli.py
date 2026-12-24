@@ -183,7 +183,7 @@ def usage_as_recorded(sample) -> dict | None:
 
 
 TABLES = {"demo": "results/demo/table.md", "strategies": "results/strategies/table.md", "models": "results/corrected/pilot/table.md",
-          "talks": "results/corrected/pilot-talk/table.md", "fooled": "results/adversarial/summary.md",
+          "talks": "results/corrected/pilot-talk/table.md", "fooled": "results/adversarial/summary.md", "unseen": "results/adversarial/unseen.md",
           "availability": "results/experiments/availability/table.md", "prompting": "results/experiments/prompting/table.md"}
 DOCUMENTS = ("README.md", "docs/audit.md", "docs/pilot.md", "docs/experiments.md")
 

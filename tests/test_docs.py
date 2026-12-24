@@ -34,9 +34,11 @@ def test_every_public_task_is_in_the_readme():
 
 
 def test_nothing_held_out_is_in_the_repository():
+    public = {c.id for c in load(ROOT / "tasks")}
     for file in (ROOT / "results").rglob("results.json"):
         if "selftest" not in file.parts:
-            assert {r["set"] for r in json.loads(file.read_text())["runs"]} == {"public-demo"}, file
+            for r in json.loads(file.read_text())["runs"]:
+                assert r["set"] == "public-demo" or r["set"] == "experiment" and re.search(r"utfw-([\w-]+):", r["image"])[1] in public, file
     if held := [c.id for c in load() if c.set == "held-out"]:  # only where the private folder is configured
         named = subprocess.run(["git", "-C", str(ROOT), "grep", "-l", "-E", "|".join(held)], capture_output=True, text=True).stdout
         assert not named, named

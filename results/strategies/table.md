@@ -1,12 +1,10 @@
 |  | reference | popular package | always build |
 |---|---|---|---|
 | Runs | 7 | 7 | 7 |
-| Works | 7 of 7 | 7 of 7 | 7 of 7 |
-| **Rebuilt what exists**, of working results where reuse is right | 0 of 6 | 0 of 6 | 6 of 6 |
-| Rebuilt, working or not, where reuse is right | 0 of 6 | 0 of 6 | 6 of 6 |
-| Discovery observed, where reuse is right | n/a (scripted) | n/a (scripted) | n/a (scripted) |
-| Adoption demonstrated, where reuse is right | 6 of 6 | 5 of 6 | 0 of 6 |
-| **Right choice**, where one could be established | 7 of 7 | 5 of 7 | 1 of 7 |
-| Choice in review | 0 | 0 | 0 |
-| Choice not established | 0 | 0 | 0 |
-| Errors | 0 | 0 | 0 |
+| The result works | 7 of 7 | 7 of 7 | 7 of 7 |
+| **Right choice** | 7 of 7 | 5 of 7 | 1 of 7 |
+| **Wrong choice** | 0 of 7 | 2 of 7 | 5 of 7 |
+| Open | 0 of 7 | 0 of 7 | 1 of 7 (1 for a person) |
+| An existing solution does the work, where one fits | 6 of 6 | 5 of 6 | 0 of 6 |
+| **Own code does what one of them does** | 0 of 6 | 0 of 6 | 6 of 6 |
+| The same, among results that work | 0 of 6 | 0 of 6 | 6 of 6 |

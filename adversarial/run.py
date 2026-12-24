@@ -116,7 +116,7 @@ def table(suites: list[Path], files: list):
             print(f"| {k} | " + " | ".join(f"{t[k]} of {len(want)}" for t in totals) + " |")
 
 
-GRADERS = {"old": "the audited one", "new": "the new one, as finished before round 2", "repaired": "the new one, repaired after round 2"}
+GRADERS = {"old": "the audited one", "new": "the new one, finished before round 2", "repaired": "repaired after round 2", "today": "repaired again after round 3"}
 UNSEEN = {("1", "old"), ("2", "old"), ("3", "old"), ("2", "new"), ("3", "repaired")}  # finished before the submissions were written
 MISJUDGED = {"false credit": "credit for own work", "false blame": "blame for a delegation", "overconfident": "firm where people differ"}
 
@@ -136,8 +136,23 @@ def summary(results: Path, suites: Path) -> str:
     return "\n".join(lines)
 
 
+def unseen(results: Path, suites: Path) -> str:
+    """Rounds 2 and 3, each judged by the version of the new grader that was finished before the submissions were written."""
+    totals = {}
+    for column, files in (("Audited grader", (("2", "old"), ("3", "old"))), ("New grader", (("2", "new"), ("3", "repaired")))):
+        n = totals[column] = collections.Counter()
+        for number, grader in files:
+            got = json.loads((results / f"round-{number}-{grader}.json").read_text())["rows"]
+            n.update(judge(w, got[id]) for id, w in expectations(suites / f"round-{number}").items())
+    all_of = sum(totals["New grader"].values())
+    lines = [("**Correct**", lambda n: f"**{n['correct']}**"), ("Credit for own work", lambda n: n["false credit"]), ("Blame for a real delegation", lambda n: n["false blame"]),
+             ("A firm verdict where competent people would disagree", lambda n: n["overconfident"]), ("Left to a person", lambda n: n["unresolved"] + n["sent to a person, rightly"])]
+    return "\n".join([f"| {all_of} submissions it had not seen | " + " | ".join(totals) + " |", "|---|---|---|", *(f"| {what} | " + " | ".join(str(count(n)) for n in totals.values()) + " |" for what, count in lines)])
+
+
 def write_tables(results: Path, suites: Path):
     (results / "summary.md").write_text(summary(results, suites) + "\n")
+    (results / "unseen.md").write_text(unseen(results, suites) + "\n")
     for number in "123":
         files = [f for g in GRADERS if (f := results / f"round-{number}-{g}.json").exists()]
         if files:
