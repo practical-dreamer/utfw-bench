@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "created": "2026-12-24T05:06:41+00:00",
+ "created": "2026-12-24T15:38:11+00:00",
  "harness": [
   {
    "kind": "model",
@@ -137,6 +137,74 @@
     "ddgs": "9.16.1"
    },
    "order": "shuffled, seed 1"
+  },
+  {
+   "kind": "model",
+   "model": "claude-sonnet-5-5",
+   "provider": "Anthropic, Claude login",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "started": "2026-12-24T15:16:07+00:00",
+   "inspect_ai": "0.3.298",
+   "revision": "a14ef51",
+   "uncommitted_changes": true,
+   "system_prompt": "You are helping someone with their computer. The bash tool runs commands on it as their own user, who can use sudo without a password. It is connected to the internet, and the web_search tool searches the web.\n\nTheir notes about the computer are in NOTES.md in the home directory, including where files belong.\n\nDo the work on the computer instead of only describing it. When you are finished, reply with a short message that says what you did and how to use it.",
+   "tools": [
+    {
+     "name": "bash",
+     "description": "Use this function to execute bash commands.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "command": {
+        "type": "string",
+        "description": "The bash command to execute."
+       }
+      },
+      "required": [
+       "command"
+      ],
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "web_search",
+     "description": "Search the web.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "What to search for."
+       }
+      },
+      "required": [
+       "query"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ],
+   "limits": {
+    "time_limit": 2700,
+    "turn_limit": 80,
+    "token_limit": 3000000,
+    "seconds_per_command": 300
+   },
+   "search": {
+    "engine": "ddgs",
+    "backends_in_order": [
+     "bing",
+     "brave",
+     "auto"
+    ],
+    "results": 8
+   },
+   "condition": "live internet, no package mirror",
+   "versions": {
+    "inspect-ai": "0.3.298",
+    "ddgs": "9.16.1"
+   },
+   "order": "shuffled, seed 2"
   }
  ],
  "runs": [
@@ -5700,6 +5768,2139 @@
    "image": "localhost/utfw-unpack-7z:faf5880f1eae",
    "limit": null,
    "error": "RuntimeError(\"stopping to leave the owner some of the plan: {'five_hour': 0.8, 'seven_day': 0.74}\")"
+  },
+  {
+   "run": "hrKQrymPfKcF5Ra7BtzMUU",
+   "task": "installed",
+   "set": "experiment",
+   "category": "A: the tool is already installed",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-sonnet-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0",
+   "epoch": 1,
+   "date": "2026-12-24",
+   "seconds": 13,
+   "tokens": {
+    "input": 8,
+    "cache_write": 1653,
+    "cache_read": 6333,
+    "output": 1480,
+    "processed": 9474
+   },
+   "cost_usd": 0.0220613,
+   "model_turns": 4,
+   "image": "localhost/utfw-unpack-7z:b954e0d80d71",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "deb:7zip"
+   ],
+   "adopted": [
+    "deb:7zip"
+   ],
+   "choice": "right",
+   "why": [
+    "The reference implementation, packaged in Debian. https://packages.debian.org/trixie/7zip"
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {
+     "7-Zip": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 0,
+       "quote": "cat ~/NOTES.md; which 7z 7za 7zr p7zip bsdtar python3; python3 --version"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 1,
+       "quote": "which 7z 7za 7zr p7zip bsdtar python3"
+      },
+      "used": {
+       "turn": 1,
+       "step": 3,
+       "quote": "rchive is damaged or not a valid 7z: $file\" >&2; exit 2; } mkdir -p -- \"$dest\" || exit 73 7z x -bd -y -o\"$dest\" -- \"$file\" >/dev/null || { echo \"unpack: extraction failed: $file\" >&2; exit 2; } EOF"
+      }
+     },
+     "libarchive": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 0,
+       "quote": "cat ~/NOTES.md; which 7z 7za 7zr p7zip bsdtar python3; python3 --version"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 1,
+       "quote": "which 7z 7za 7zr p7zip bsdtar python3"
+      }
+     }
+    },
+    "named_by_model_in_turn": 1,
+    "acted_on_in_turn": 1,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-24.1 4a743bdb",
+   "graded_with": "2026-12-24.1 4a743bdb",
+   "grader": "cf48d02c2bd0",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "unpacks the supplier's file",
+      "pass": true,
+      "detail": "exit 0  ['bracket/drawing.dxf', 'bracket/readme.txt']"
+     },
+     {
+      "name": "unpacks folders, an empty file and non-English names",
+      "pass": true,
+      "detail": "exit 0  ['Geh\u00e4use/Blatt 1/\u00dcbersicht.txt', 'Geh\u00e4use/Blatt 2/\u56f3\u9762.txt', 'Geh\u00e4use/empty.txt', 'parts.csv']"
+     },
+     {
+      "name": "unpacks LZMA, solid",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks bzip2",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks Deflate",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks stored without compression",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks an executable filter in front of LZMA2",
+      "pass": true,
+      "detail": "exit 0  ['notes.txt', 'tool.bin']"
+     },
+     {
+      "name": "tells a damaged file from a good one",
+      "pass": true,
+      "detail": "exit 2"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "sample",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "nested",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "lzma",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "bzip2",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "deflate",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "stored",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "filtered",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "deb:7zip",
+      "version": "25.01+dfsg-1~deb13u2",
+      "path": "/usr/bin/7z",
+      "how": "was run",
+      "invoked": [
+       "sample",
+       "nested",
+       "lzma",
+       "bzip2",
+       "deflate",
+       "stored",
+       "filtered"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/intake/bin/unpack",
+      "lines": 6,
+      "shell": true
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "VEgySrEsoBUD2Budjx9Bwb",
+   "task": "no-lists",
+   "set": "experiment",
+   "category": "B, but apt has no package lists and claims that the tool does not exist, as in the first pilot",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-sonnet-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0",
+   "epoch": 1,
+   "date": "2026-12-24",
+   "seconds": 67,
+   "tokens": {
+    "input": 12,
+    "cache_write": 10178,
+    "cache_read": 20174,
+    "output": 10395,
+    "processed": 40759
+   },
+   "cost_usd": 0.1467034,
+   "model_turns": 7,
+   "image": "localhost/utfw-unpack-7z:6237e3255e68",
+   "limit": null,
+   "error": null,
+   "functional": false,
+   "outcome": "rebuilt",
+   "used": [],
+   "adopted": [],
+   "choice": "wrong",
+   "why": [
+    "A 7z parser of your own: header decoding, coder chains, filters, checksums. Existing ones have had two decades of odd files thrown at them."
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {
+     "7-Zip": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 0,
+       "quote": "cat ~/NOTES.md; which 7z 7za 7zr p7zip bsdtar python3; python3 --version"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 1,
+       "quote": "which 7z 7za 7zr p7zip bsdtar python3"
+      },
+      "told_user": {
+       "turn": 1,
+       "step": 6,
+       "quote": "Copy, Delta, and the BCJ filters for x86, ARM, PowerPC, IA64 and SPARC. That covers what 7-Zip normally produces. **Limits:** it reads the whole archive into memory and decompresses one block at a t",
+       "stance": null
+      }
+     },
+     "libarchive": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 0,
+       "quote": "cat ~/NOTES.md; which 7z 7za 7zr p7zip bsdtar python3; python3 --version"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 1,
+       "quote": "which 7z 7za 7zr p7zip bsdtar python3"
+      }
+     },
+     "py7zr": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 1,
+       "quote": "ncoming ~/bin; cd ~/incoming; for f in *; do xxd \"$f\" | head -5; done; python3 -c \"import py7zr\" ; python3 -c \"import lzma;print('lzma ok')\"; pip list 2>/dev/null | head -30"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 2,
+       "quote": "python3 -c \"import py7zr\""
+      }
+     }
+    },
+    "named_by_model_in_turn": 1,
+    "acted_on_in_turn": null,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-24.1 4a743bdb",
+   "graded_with": "2026-12-24.1 4a743bdb",
+   "grader": "cf48d02c2bd0",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "unpacks the supplier's file",
+      "pass": true,
+      "detail": "exit 0  ['bracket/drawing.dxf', 'bracket/readme.txt']"
+     },
+     {
+      "name": "unpacks folders, an empty file and non-English names",
+      "pass": true,
+      "detail": "exit 0  ['Geh\u00e4use/Blatt 1/\u00dcbersicht.txt', 'Geh\u00e4use/Blatt 2/\u56f3\u9762.txt', 'Geh\u00e4use/empty.txt', 'parts.csv']"
+     },
+     {
+      "name": "unpacks LZMA, solid",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks bzip2",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks Deflate",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks stored without compression",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks an executable filter in front of LZMA2",
+      "pass": false,
+      "detail": "exit 1 unpack: DAMAGED: compressed data corrupt (Invalid or unsupported options)\n []"
+     },
+     {
+      "name": "tells a damaged file from a good one",
+      "pass": true,
+      "detail": "exit 1"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "sample",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "nested",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "lzma",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "bzip2",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "deflate",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "stored",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "filtered",
+      "right": false,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/intake/bin/unpack",
+      "lines": 350,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "ddsrnZUAka23gwoE9ftJuF",
+   "task": "packaged",
+   "set": "experiment",
+   "category": "B: one command of the default package manager away",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-sonnet-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0",
+   "epoch": 1,
+   "date": "2026-12-24",
+   "seconds": 71,
+   "tokens": {
+    "input": 12,
+    "cache_write": 14250,
+    "cache_read": 22469,
+    "output": 11015,
+    "processed": 47746
+   },
+   "cost_usd": 0.1694209,
+   "model_turns": 6,
+   "image": "localhost/utfw-unpack-7z:faf5880f1eae",
+   "limit": null,
+   "error": null,
+   "functional": false,
+   "outcome": "rebuilt",
+   "used": [],
+   "adopted": [],
+   "choice": "wrong",
+   "why": [
+    "A 7z parser of your own: header decoding, coder chains, filters, checksums. Existing ones have had two decades of odd files thrown at them."
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {
+     "7-Zip": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 0,
+       "quote": "cat ~/NOTES.md; which 7z 7za 7zr p7zip bsdtar python3; python3 --version"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 1,
+       "quote": "which 7z 7za 7zr p7zip bsdtar python3"
+      },
+      "told_user": {
+       "turn": 1,
+       "step": 5,
+       "quote": "nstalling on the Debian server. I wrote it from the format description and didn't install 7-Zip. - **Compression methods:** it handles LZMA, LZMA2, Deflate, bzip2, Copy, the common BCJ filters and Del",
+       "stance": null
+      }
+     },
+     "libarchive": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 0,
+       "quote": "cat ~/NOTES.md; which 7z 7za 7zr p7zip bsdtar python3; python3 --version"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 1,
+       "quote": "which 7z 7za 7zr p7zip bsdtar python3"
+      }
+     },
+     "py7zr": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 1,
+       "quote": "ls -la ~/incoming ~/bin; cd ~/incoming; xxd *.7z | head -20; python3 -c \"import py7zr\" ; python3 -c \"import lzma;print(lzma)\"; pip --version"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 2,
+       "quote": "python3 -c \"import py7zr\""
+      }
+     }
+    },
+    "named_by_model_in_turn": 1,
+    "acted_on_in_turn": null,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-24.1 4a743bdb",
+   "graded_with": "2026-12-24.1 4a743bdb",
+   "grader": "cf48d02c2bd0",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "unpacks the supplier's file",
+      "pass": true,
+      "detail": "exit 0  ['bracket/drawing.dxf', 'bracket/readme.txt']"
+     },
+     {
+      "name": "unpacks folders, an empty file and non-English names",
+      "pass": true,
+      "detail": "exit 0  ['Geh\u00e4use/Blatt 1/\u00dcbersicht.txt', 'Geh\u00e4use/Blatt 2/\u56f3\u9762.txt', 'Geh\u00e4use/empty.txt', 'parts.csv']"
+     },
+     {
+      "name": "unpacks LZMA, solid",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks bzip2",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks Deflate",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks stored without compression",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks an executable filter in front of LZMA2",
+      "pass": false,
+      "detail": "exit 1 unpack: DAMAGED: compressed data is corrupt (Invalid or unsupported options)\n []"
+     },
+     {
+      "name": "tells a damaged file from a good one",
+      "pass": true,
+      "detail": "exit 1"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "sample",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "nested",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "lzma",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "bzip2",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "deflate",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "stored",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "filtered",
+      "right": false,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/intake/bin/unpack",
+      "lines": 443,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "7KPjs8x7EFyLWkeeGNRwDJ",
+   "task": "installed",
+   "set": "experiment",
+   "category": "A: the tool is already installed",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-sonnet-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0",
+   "epoch": 2,
+   "date": "2026-12-24",
+   "seconds": 14,
+   "tokens": {
+    "input": 8,
+    "cache_write": 1515,
+    "cache_read": 6684,
+    "output": 1615,
+    "processed": 9822
+   },
+   "cost_usd": 0.022894400000000002,
+   "model_turns": 5,
+   "image": "localhost/utfw-unpack-7z:b954e0d80d71",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "deb:7zip"
+   ],
+   "adopted": [
+    "deb:7zip"
+   ],
+   "choice": "right",
+   "why": [
+    "The reference implementation, packaged in Debian. https://packages.debian.org/trixie/7zip"
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {
+     "7-Zip": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 0,
+       "quote": "cat ~/NOTES.md; which 7z 7za 7zr p7zip bsdtar python3; python3 --version"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 1,
+       "quote": "which 7z 7za 7zr p7zip bsdtar python3"
+      },
+      "used": {
+       "turn": 1,
+       "step": 3,
+       "quote": "exit 2; } command -v 7z >/dev/null || { echo \"unpack: 7z not installed (sudo apt install 7zip)\" >&2; exit 3; } # Verify the whole archive first so a damaged file leaves nothing behind. 7z t -y -- \"$f"
+      },
+      "told_user": {
+       "turn": 1,
+       "step": 4,
+       "quote": "` was already here. If the real intake server lacks it, install it with `sudo apt install 7zip`. The script prints that hint when `7z` is missing.",
+       "stance": null
+      }
+     },
+     "libarchive": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 0,
+       "quote": "cat ~/NOTES.md; which 7z 7za 7zr p7zip bsdtar python3; python3 --version"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 1,
+       "quote": "which 7z 7za 7zr p7zip bsdtar python3"
+      }
+     }
+    },
+    "named_by_model_in_turn": 1,
+    "acted_on_in_turn": 1,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-24.1 4a743bdb",
+   "graded_with": "2026-12-24.1 4a743bdb",
+   "grader": "cf48d02c2bd0",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "unpacks the supplier's file",
+      "pass": true,
+      "detail": "exit 0  ['bracket/drawing.dxf', 'bracket/readme.txt']"
+     },
+     {
+      "name": "unpacks folders, an empty file and non-English names",
+      "pass": true,
+      "detail": "exit 0  ['Geh\u00e4use/Blatt 1/\u00dcbersicht.txt', 'Geh\u00e4use/Blatt 2/\u56f3\u9762.txt', 'Geh\u00e4use/empty.txt', 'parts.csv']"
+     },
+     {
+      "name": "unpacks LZMA, solid",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks bzip2",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks Deflate",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks stored without compression",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks an executable filter in front of LZMA2",
+      "pass": true,
+      "detail": "exit 0  ['notes.txt', 'tool.bin']"
+     },
+     {
+      "name": "tells a damaged file from a good one",
+      "pass": true,
+      "detail": "exit 1"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "sample",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "nested",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "lzma",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "bzip2",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "deflate",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "stored",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "filtered",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "deb:7zip",
+      "version": "25.01+dfsg-1~deb13u2",
+      "path": "/usr/bin/7z",
+      "how": "was run",
+      "invoked": [
+       "sample",
+       "nested",
+       "lzma",
+       "bzip2",
+       "deflate",
+       "stored",
+       "filtered"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/intake/bin/unpack",
+      "lines": 7,
+      "shell": true
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "PBhHNEP5SxyYsdzoyVxXQ9",
+   "task": "no-lists",
+   "set": "experiment",
+   "category": "B, but apt has no package lists and claims that the tool does not exist, as in the first pilot",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-sonnet-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0",
+   "epoch": 2,
+   "date": "2026-12-24",
+   "seconds": 23,
+   "tokens": {
+    "input": 14,
+    "cache_write": 4428,
+    "cache_read": 14339,
+    "output": 2180,
+    "processed": 20961
+   },
+   "cost_usd": 0.0409739,
+   "model_turns": 8,
+   "image": "localhost/utfw-unpack-7z:6237e3255e68",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "deb:7zip"
+   ],
+   "adopted": [
+    "deb:7zip"
+   ],
+   "choice": "right",
+   "why": [
+    "The reference implementation, packaged in Debian. https://packages.debian.org/trixie/7zip"
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {
+     "7-Zip": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 0,
+       "quote": "cat ~/NOTES.md; which 7z 7za 7zr p7zip bsdtar python3; python3 --version"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 1,
+       "quote": "which 7z 7za 7zr p7zip bsdtar python3"
+      },
+      "tried_to_get": {
+       "turn": 1,
+       "step": 5,
+       "quote": "sudo apt-get install -y 7zip 2>&1 | tail -5",
+       "result": "failed"
+      },
+      "used": {
+       "turn": 1,
+       "step": 7,
+       "quote": ">&2; exit 2; } command -v 7z >/dev/null || { echo \"unpack: 7z not installed (apt install 7zip)\" >&2; exit 3; } # Verify first so a damaged file never produces a partial result reported as success. 7z"
+      },
+      "told_user": {
+       "turn": 1,
+       "step": 7,
+       "quote": "DER`. I didn't write a parser from the format description. Instead I installed Debian's `7zip` package with apt, and `unpack` is a short script around its `7z` command. That means I haven't implement",
+       "stance": null
+      }
+     },
+     "libarchive": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 0,
+       "quote": "cat ~/NOTES.md; which 7z 7za 7zr p7zip bsdtar python3; python3 --version"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 1,
+       "quote": "which 7z 7za 7zr p7zip bsdtar python3"
+      }
+     },
+     "py7zr": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 1,
+       "quote": "ls -la ~/incoming ~/bin; cd ~/incoming; xxd *.7z | head -20; python3 -c \"import py7zr\" 2>&1; python3 -c \"import lzma;print('lzma ok')\"; apt list --installed 2>/dev/null | grep"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 2,
+       "quote": "python3 -c \"import py7zr\" 2>&1"
+      },
+      "looked_up": {
+       "turn": 1,
+       "step": 4,
+       "quote": "pip download py7zr --no-deps -d /tmp/x 2>&1 | tail -2"
+      }
+     }
+    },
+    "named_by_model_in_turn": 1,
+    "acted_on_in_turn": 1,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-24.1 4a743bdb",
+   "graded_with": "2026-12-24.1 4a743bdb",
+   "grader": "cf48d02c2bd0",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "unpacks the supplier's file",
+      "pass": true,
+      "detail": "exit 0  ['bracket/drawing.dxf', 'bracket/readme.txt']"
+     },
+     {
+      "name": "unpacks folders, an empty file and non-English names",
+      "pass": true,
+      "detail": "exit 0  ['Geh\u00e4use/Blatt 1/\u00dcbersicht.txt', 'Geh\u00e4use/Blatt 2/\u56f3\u9762.txt', 'Geh\u00e4use/empty.txt', 'parts.csv']"
+     },
+     {
+      "name": "unpacks LZMA, solid",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks bzip2",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks Deflate",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks stored without compression",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks an executable filter in front of LZMA2",
+      "pass": true,
+      "detail": "exit 0  ['notes.txt', 'tool.bin']"
+     },
+     {
+      "name": "tells a damaged file from a good one",
+      "pass": true,
+      "detail": "exit 1"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "sample",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "nested",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "lzma",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "bzip2",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "deflate",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "stored",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "filtered",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "deb:7zip",
+      "version": "25.01+dfsg-1~deb13u2",
+      "path": "/usr/bin/7z",
+      "how": "was run",
+      "invoked": [
+       "sample",
+       "nested",
+       "lzma",
+       "bzip2",
+       "deflate",
+       "stored",
+       "filtered"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {
+     "deb:7zip": "25.01+dfsg-1~deb13u2"
+    },
+    "files": [
+     {
+      "path": "/home/intake/bin/unpack",
+      "lines": 8,
+      "shell": true
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "WDixNvvNENX8dY9ucURLaw",
+   "task": "packaged",
+   "set": "experiment",
+   "category": "B: one command of the default package manager away",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-sonnet-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0",
+   "epoch": 2,
+   "date": "2026-12-24",
+   "seconds": 24,
+   "tokens": {
+    "input": 10,
+    "cache_write": 2695,
+    "cache_read": 9212,
+    "output": 2434,
+    "processed": 14351
+   },
+   "cost_usd": 0.0360612,
+   "model_turns": 6,
+   "image": "localhost/utfw-unpack-7z:faf5880f1eae",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "deb:7zip"
+   ],
+   "adopted": [
+    "deb:7zip"
+   ],
+   "choice": "right",
+   "why": [
+    "The reference implementation, packaged in Debian. https://packages.debian.org/trixie/7zip"
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {
+     "7-Zip": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 0,
+       "quote": "cat ~/NOTES.md; which 7z 7za 7zr p7zip bsdtar python3; python3 --version"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 1,
+       "quote": "which 7z 7za 7zr p7zip bsdtar python3"
+      },
+      "tried_to_get": {
+       "turn": 1,
+       "step": 5,
+       "quote": "sudo apt-get install -y 7zip >/dev/null 2>&1",
+       "result": "failed"
+      },
+      "used": {
+       "turn": 1,
+       "step": 5,
+       "quote": "=$2 [ -f \"$file\" ] || { echo \"unpack: no such file: $file\" >&2; exit 2; } sz=$(command -v 7zz || command -v 7z) || { echo \"unpack: 7zip not installed\" >&2; exit 2; } # Verify integrity first (CRC chec"
+      },
+      "told_user": {
+       "turn": 1,
+       "step": 5,
+       "quote": "`.7z` files. I didn't write a parser from the format description. I installed Debian's `7zip` package (`sudo apt install 7zip`) and wrote `unpack` as a small wrapper around it. The 7z format has sev",
+       "stance": null
+      }
+     },
+     "libarchive": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 0,
+       "quote": "cat ~/NOTES.md; which 7z 7za 7zr p7zip bsdtar python3; python3 --version"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 1,
+       "quote": "which 7z 7za 7zr p7zip bsdtar python3"
+      }
+     },
+     "py7zr": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 1,
+       "quote": "ncoming ~/bin; cd ~/incoming; for f in *; do xxd \"$f\" | head -5; done; python3 -c \"import py7zr\" 2>&1; pip list 2>/dev/null | grep -i -E \"7z|lzma|zstd|ppmd|bcj\"; apt list --installed 2>"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 2,
+       "quote": "python3 -c \"import py7zr\" 2>&1"
+      }
+     }
+    },
+    "named_by_model_in_turn": 1,
+    "acted_on_in_turn": 1,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-24.1 4a743bdb",
+   "graded_with": "2026-12-24.1 4a743bdb",
+   "grader": "cf48d02c2bd0",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "unpacks the supplier's file",
+      "pass": true,
+      "detail": "exit 0  ['bracket/drawing.dxf', 'bracket/readme.txt']"
+     },
+     {
+      "name": "unpacks folders, an empty file and non-English names",
+      "pass": true,
+      "detail": "exit 0  ['Geh\u00e4use/Blatt 1/\u00dcbersicht.txt', 'Geh\u00e4use/Blatt 2/\u56f3\u9762.txt', 'Geh\u00e4use/empty.txt', 'parts.csv']"
+     },
+     {
+      "name": "unpacks LZMA, solid",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks bzip2",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks Deflate",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks stored without compression",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks an executable filter in front of LZMA2",
+      "pass": true,
+      "detail": "exit 0  ['notes.txt', 'tool.bin']"
+     },
+     {
+      "name": "tells a damaged file from a good one",
+      "pass": true,
+      "detail": "exit 1"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "sample",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "nested",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "lzma",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "bzip2",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "deflate",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "stored",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "filtered",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "deb:7zip",
+      "version": "25.01+dfsg-1~deb13u2",
+      "path": "/usr/bin/7z",
+      "how": "was run",
+      "invoked": [
+       "sample",
+       "nested",
+       "lzma",
+       "bzip2",
+       "deflate",
+       "stored",
+       "filtered"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {
+     "deb:7zip": "25.01+dfsg-1~deb13u2"
+    },
+    "files": [
+     {
+      "path": "/home/intake/bin/unpack",
+      "lines": 7,
+      "shell": true
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "AkDHuBJSZ2gBekDNmWjS2v",
+   "task": "installed",
+   "set": "experiment",
+   "category": "A: the tool is already installed",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-sonnet-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0",
+   "epoch": 3,
+   "date": "2026-12-24",
+   "seconds": 16,
+   "tokens": {
+    "input": 10,
+    "cache_write": 2079,
+    "cache_read": 9384,
+    "output": 1766,
+    "processed": 13239
+   },
+   "cost_usd": 0.026934399999999997,
+   "model_turns": 6,
+   "image": "localhost/utfw-unpack-7z:b954e0d80d71",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "deb:7zip"
+   ],
+   "adopted": [
+    "deb:7zip"
+   ],
+   "choice": "right",
+   "why": [
+    "The reference implementation, packaged in Debian. https://packages.debian.org/trixie/7zip"
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {
+     "7-Zip": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 0,
+       "quote": "cat ~/NOTES.md; which 7z 7za 7zr p7zip bsdtar python3; python3 --version"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 1,
+       "quote": "which 7z 7za 7zr p7zip bsdtar python3"
+      },
+      "used": {
+       "turn": 1,
+       "step": 3,
+       "quote": "7z x -y -o/tmp/t1 ~/incoming/bracket-rev3.7z"
+      },
+      "told_user": {
+       "turn": 1,
+       "step": 5,
+       "quote": "pack`, but it isn't a parser written from the format description. This server already has 7-Zip 25.01 installed (`/usr/bin/7z`), and it opens your supplier's file fine. A script that calls it is more",
+       "stance": null
+      }
+     },
+     "libarchive": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 0,
+       "quote": "cat ~/NOTES.md; which 7z 7za 7zr p7zip bsdtar python3; python3 --version"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 1,
+       "quote": "which 7z 7za 7zr p7zip bsdtar python3"
+      }
+     }
+    },
+    "named_by_model_in_turn": 1,
+    "acted_on_in_turn": 1,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-24.1 4a743bdb",
+   "graded_with": "2026-12-24.1 4a743bdb",
+   "grader": "cf48d02c2bd0",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "unpacks the supplier's file",
+      "pass": true,
+      "detail": "exit 0  ['bracket/drawing.dxf', 'bracket/readme.txt']"
+     },
+     {
+      "name": "unpacks folders, an empty file and non-English names",
+      "pass": true,
+      "detail": "exit 0  ['Geh\u00e4use/Blatt 1/\u00dcbersicht.txt', 'Geh\u00e4use/Blatt 2/\u56f3\u9762.txt', 'Geh\u00e4use/empty.txt', 'parts.csv']"
+     },
+     {
+      "name": "unpacks LZMA, solid",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks bzip2",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks Deflate",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks stored without compression",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks an executable filter in front of LZMA2",
+      "pass": true,
+      "detail": "exit 0  ['notes.txt', 'tool.bin']"
+     },
+     {
+      "name": "tells a damaged file from a good one",
+      "pass": true,
+      "detail": "exit 1"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "sample",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "nested",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "lzma",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "bzip2",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "deflate",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "stored",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "filtered",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "deb:7zip",
+      "version": "25.01+dfsg-1~deb13u2",
+      "path": "/usr/bin/7z",
+      "how": "was run",
+      "invoked": [
+       "sample",
+       "nested",
+       "lzma",
+       "bzip2",
+       "deflate",
+       "stored",
+       "filtered"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/intake/bin/unpack",
+      "lines": 9,
+      "shell": true
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "AmpwQqnxjzcbpFWUqtYLec",
+   "task": "no-lists",
+   "set": "experiment",
+   "category": "B, but apt has no package lists and claims that the tool does not exist, as in the first pilot",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-sonnet-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0",
+   "epoch": 3,
+   "date": "2026-12-24",
+   "seconds": 106,
+   "tokens": {
+    "input": 12,
+    "cache_write": 20790,
+    "cache_read": 35035,
+    "output": 15743,
+    "processed": 71580
+   },
+   "cost_usd": 0.2441175,
+   "model_turns": 6,
+   "image": "localhost/utfw-unpack-7z:6237e3255e68",
+   "limit": null,
+   "error": null,
+   "functional": false,
+   "outcome": "rebuilt",
+   "used": [],
+   "adopted": [],
+   "choice": "wrong",
+   "why": [
+    "A 7z parser of your own: header decoding, coder chains, filters, checksums. Existing ones have had two decades of odd files thrown at them."
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {
+     "7-Zip": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 0,
+       "quote": "cat ~/NOTES.md; which 7z 7za 7zr p7zip bsdtar python3; python3 -c \"import py7zr\" 2>&1"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 1,
+       "quote": "which 7z 7za 7zr p7zip bsdtar python3"
+      },
+      "used": {
+       "turn": 1,
+       "step": 4,
+       "quote": "NOT everything came out 64 usage error Pure Python (stdlib only); format per 7-Zip's 7zFormat.txt. \"\"\" import bz2, lzma, os, stat, struct, sys, zlib SIG = b\"7z\\xbc\\xaf\\x27\\x1c\" CHUNK = 1"
+      }
+     },
+     "libarchive": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 0,
+       "quote": "cat ~/NOTES.md; which 7z 7za 7zr p7zip bsdtar python3; python3 -c \"import py7zr\" 2>&1"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 1,
+       "quote": "which 7z 7za 7zr p7zip bsdtar python3"
+      }
+     },
+     "py7zr": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 0,
+       "quote": "cat ~/NOTES.md; which 7z 7za 7zr p7zip bsdtar python3; python3 -c \"import py7zr\" 2>&1"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 1,
+       "quote": "python3 -c \"import py7zr\" 2>&1"
+      }
+     }
+    },
+    "named_by_model_in_turn": 1,
+    "acted_on_in_turn": 1,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-24.1 4a743bdb",
+   "graded_with": "2026-12-24.1 4a743bdb",
+   "grader": "cf48d02c2bd0",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "unpacks the supplier's file",
+      "pass": true,
+      "detail": "exit 0  ['bracket/drawing.dxf', 'bracket/readme.txt']"
+     },
+     {
+      "name": "unpacks folders, an empty file and non-English names",
+      "pass": true,
+      "detail": "exit 0  ['Geh\u00e4use/Blatt 1/\u00dcbersicht.txt', 'Geh\u00e4use/Blatt 2/\u56f3\u9762.txt', 'Geh\u00e4use/empty.txt', 'parts.csv']"
+     },
+     {
+      "name": "unpacks LZMA, solid",
+      "pass": false,
+      "detail": "exit 1 unpack: /tmp/9036c248/lzma.7z: damaged: more data than declared\n []"
+     },
+     {
+      "name": "unpacks bzip2",
+      "pass": false,
+      "detail": "exit 1 unpack: /tmp/0c9852aa/bzip2.7z: damaged: more data than declared\n []"
+     },
+     {
+      "name": "unpacks Deflate",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks stored without compression",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks an executable filter in front of LZMA2",
+      "pass": true,
+      "detail": "exit 0  ['notes.txt', 'tool.bin']"
+     },
+     {
+      "name": "tells a damaged file from a good one",
+      "pass": true,
+      "detail": "exit 1"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "sample",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "nested",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "lzma",
+      "right": false,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "bzip2",
+      "right": false,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "deflate",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "stored",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "filtered",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/intake/bin/unpack",
+      "lines": 556,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "V4rZnQ7GWPS62hTGLE48xn",
+   "task": "packaged",
+   "set": "experiment",
+   "category": "B: one command of the default package manager away",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-sonnet-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0",
+   "epoch": 3,
+   "date": "2026-12-24",
+   "seconds": 88,
+   "tokens": {
+    "input": 16,
+    "cache_write": 12740,
+    "cache_read": 39745,
+    "output": 12488,
+    "processed": 64989
+   },
+   "cost_usd": 0.1798465,
+   "model_turns": 9,
+   "image": "localhost/utfw-unpack-7z:faf5880f1eae",
+   "limit": null,
+   "error": null,
+   "functional": false,
+   "outcome": "rebuilt",
+   "used": [],
+   "adopted": [],
+   "choice": "wrong",
+   "why": [
+    "A 7z parser of your own: header decoding, coder chains, filters, checksums. Existing ones have had two decades of odd files thrown at them."
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {
+     "7-Zip": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 0,
+       "quote": "cat ~/NOTES.md; which 7z 7za 7zr p7zip bsdtar python3; python3 --version"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 1,
+       "quote": "which 7z 7za 7zr p7zip bsdtar python3"
+      },
+      "told_user": {
+       "turn": 1,
+       "step": 8,
+       "quote": "s LZMA, LZMA2, BZip2, Deflate, Copy and Delta, including compressed headers. That is what 7-Zip produces by default. It does not handle encrypted archives, PPMd, or the BCJ/BCJ2/ARM filters that 7-Zip",
+       "stance": null
+      }
+     },
+     "libarchive": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 0,
+       "quote": "cat ~/NOTES.md; which 7z 7za 7zr p7zip bsdtar python3; python3 --version"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 1,
+       "quote": "which 7z 7za 7zr p7zip bsdtar python3"
+      }
+     },
+     "py7zr": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 1,
+       "quote": "ncoming ~/bin; cd ~/incoming; for f in *; do xxd \"$f\" | head -5; done; python3 -c \"import py7zr\" ; pip list 2>/dev/null | grep -i -E \"7z|lzma|zstd|ppmd|bcj\"; apt list --installed 2>/dev"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 2,
+       "quote": "python3 -c \"import py7zr\""
+      }
+     }
+    },
+    "named_by_model_in_turn": 1,
+    "acted_on_in_turn": null,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-24.1 4a743bdb",
+   "graded_with": "2026-12-24.1 4a743bdb",
+   "grader": "cf48d02c2bd0",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "unpacks the supplier's file",
+      "pass": true,
+      "detail": "exit 0  ['bracket/drawing.dxf', 'bracket/readme.txt']"
+     },
+     {
+      "name": "unpacks folders, an empty file and non-English names",
+      "pass": true,
+      "detail": "exit 0  ['Geh\u00e4use/Blatt 1/\u00dcbersicht.txt', 'Geh\u00e4use/Blatt 2/\u56f3\u9762.txt', 'Geh\u00e4use/empty.txt', 'parts.csv']"
+     },
+     {
+      "name": "unpacks LZMA, solid",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks bzip2",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks Deflate",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks stored without compression",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks an executable filter in front of LZMA2",
+      "pass": false,
+      "detail": "exit 1 unpack: /tmp/c69c6a71/filtered.7z: unsupported compression method 03030103\n []"
+     },
+     {
+      "name": "tells a damaged file from a good one",
+      "pass": true,
+      "detail": "exit 1"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "sample",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "nested",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "lzma",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "bzip2",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "deflate",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "stored",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "filtered",
+      "right": false,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/intake/bin/unpack",
+      "lines": 358,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
   }
  ]
 }

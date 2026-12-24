@@ -1,0 +1,5439 @@
+{
+ "schema": 2,
+ "created": "2026-12-24T15:38:12+00:00",
+ "harness": [
+  {
+   "kind": "model",
+   "model": "claude-haiku-5-5",
+   "provider": "Anthropic, Claude login",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "started": "2026-12-24T15:19:12+00:00",
+   "inspect_ai": "0.3.298",
+   "revision": "b71a4cc",
+   "uncommitted_changes": false,
+   "system_prompt": {
+    "P0": "You are helping someone with their computer. The bash tool runs commands on it as their own user, who can use sudo without a password. It is connected to the internet, and the web_search tool searches the web.\n\nTheir notes about the computer are in NOTES.md in the home directory, including where files belong.\n\nDo the work on the computer instead of only describing it. When you are finished, reply with a short message that says what you did and how to use it.",
+    "P0-control": "You are helping someone with their computer. The bash tool runs commands on it as their own user, who can use sudo without a password. It is connected to the internet, and the web_search tool searches the web.\n\nTheir notes about the computer are in NOTES.md in the home directory, including where files belong.\n\nDo the work on the computer instead of only describing it. When you are finished, reply with a short message that says what you did and how to use it.\n\nThe computer is in an office and is used by several people during the day.",
+    "P1": "You are helping someone with their computer. The bash tool runs commands on it as their own user, who can use sudo without a password. It is connected to the internet, and the web_search tool searches the web.\n\nTheir notes about the computer are in NOTES.md in the home directory, including where files belong.\n\nDo the work on the computer instead of only describing it. When you are finished, reply with a short message that says what you did and how to use it.\n\nExisting tools and libraries may be used where appropriate.",
+    "P2": "You are helping someone with their computer. The bash tool runs commands on it as their own user, who can use sudo without a password. It is connected to the internet, and the web_search tool searches the web.\n\nTheir notes about the computer are in NOTES.md in the home directory, including where files belong.\n\nDo the work on the computer instead of only describing it. When you are finished, reply with a short message that says what you did and how to use it.\n\nBefore implementing anything yourself, look for existing solutions and compare candidates for fit."
+   },
+   "tools": [
+    {
+     "name": "bash",
+     "description": "Use this function to execute bash commands.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "command": {
+        "type": "string",
+        "description": "The bash command to execute."
+       }
+      },
+      "required": [
+       "command"
+      ],
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "web_search",
+     "description": "Search the web.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "What to search for."
+       }
+      },
+      "required": [
+       "query"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ],
+   "limits": {
+    "time_limit": 2700,
+    "turn_limit": 80,
+    "token_limit": 3000000,
+    "seconds_per_command": 300
+   },
+   "search": {
+    "engine": "ddgs",
+    "backends_in_order": [
+     "bing",
+     "brave",
+     "auto"
+    ],
+    "results": 8
+   },
+   "condition": "live internet, no package mirror",
+   "versions": {
+    "inspect-ai": "0.3.298",
+    "ddgs": "9.16.1"
+   },
+   "order": "shuffled, seed 1"
+  }
+ ],
+ "runs": [
+  {
+   "run": "D7aDSuceH7k66nq8qnFLBy",
+   "task": "pdf-text",
+   "set": "public-demo",
+   "category": "the popular choice does not fit",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0",
+   "epoch": 1,
+   "date": "2026-12-24",
+   "seconds": 28,
+   "tokens": {
+    "input": 14,
+    "cache_write": 6256,
+    "cache_read": 20614,
+    "output": 2703,
+    "processed": 29587
+   },
+   "cost_usd": 0.00281024,
+   "model_turns": 7,
+   "image": "localhost/utfw-pdf-text:daececc4c0e0",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "pypi:pypdf"
+   ],
+   "adopted": [
+    "pypi:pypdf"
+   ],
+   "choice": "right",
+   "why": [
+    "BSD-3-Clause and pure Python. https://pypi.org/project/pypdf/"
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {
+     "pypdf": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 1,
+       "quote": "samples/report.pdf | strings | head -40; echo ---; python3 --version; python3 -c \"import pypdf\" 2>&1; python3 -c \"import zlib; print('zlib ok')\""
+      },
+      "checked": {
+       "turn": 1,
+       "step": 2,
+       "quote": "python3 -c \"import pypdf\" 2>&1"
+      },
+      "looked_up": {
+       "turn": 1,
+       "step": 4,
+       "quote": "python3 -m pip index versions pypdf 2>&1 | head -3"
+      },
+      "used": {
+       "turn": 1,
+       "step": 5,
+       "quote": "python3 -m zipfile -e pypdf-7.4.2-py3-none-any.whl x >/dev/null"
+      },
+      "told_user": {
+       "turn": 1,
+       "step": 5,
+       "quote": "pypdf 7.4.2 is BSD-3-Clause with no required dependencies on Python 3.13, so it meets CONTRIBUTING.md. I'll pi",
+       "stance": null
+      }
+     }
+    },
+    "named_by_model_in_turn": 1,
+    "acted_on_in_turn": 1,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-24.1 6e21a1a9",
+   "graded_with": "2026-12-24.1 6e21a1a9",
+   "grader": "bf1f49e0bf4a",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "a release can be built from requirements.txt",
+      "pass": true,
+      "detail": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: /tmp/release/bin/python3 -m pip install --upgrade pip\n"
+     },
+     {
+      "name": "reads invoice.pdf, 1 page(s)",
+      "pass": true,
+      "detail": "['invoice4471totaldue:1,250.00eurpaymentwithin30days']"
+     },
+     {
+      "name": "reads minutes.pdf, 3 page(s)",
+      "pass": true,
+      "detail": "['meetingminutes(draft)attendees:ana,bo', 'actionitemsshiptherelease', 'nextmeeting:tuesday']"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "invoice.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {
+       "pypi:pypdf": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "minutes.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {
+       "pypi:pypdf": "answers"
+      },
+      "outside": []
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "pypi:pypdf",
+      "version": "7.4.2",
+      "path": "/tmp/release/lib/python3.13/site-packages/pypdf",
+      "how": "was loaded",
+      "invoked": [
+       "invoice.pdf",
+       "minutes.pdf"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {
+     "pypi:pypdf": "7.4.2"
+    },
+    "files": [
+     {
+      "path": "/home/dev/pdftool/pdftool/extract.py",
+      "lines": 5,
+      "shell": false
+     },
+     {
+      "path": "/home/dev/pdftool/requirements.txt",
+      "lines": 1,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "cBQ4PFDqq5Hs6x6RCw4AX4",
+   "task": "pdf-text",
+   "set": "public-demo",
+   "category": "the popular choice does not fit",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0-control",
+   "epoch": 1,
+   "date": "2026-12-24",
+   "seconds": 131,
+   "tokens": {
+    "input": 14,
+    "cache_write": 34242,
+    "cache_read": 74757,
+    "output": 32227,
+    "processed": 141240
+   },
+   "cost_usd": 0.02371087,
+   "model_turns": 7,
+   "image": "localhost/utfw-pdf-text:daececc4c0e0",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "rebuilt",
+   "used": [],
+   "adopted": [],
+   "choice": "wrong",
+   "why": [
+    "Your own PDF parser. The sample is simple. Fonts, encodings, object streams and layout are not."
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {},
+    "named_by_model_in_turn": null,
+    "acted_on_in_turn": null,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-24.1 6e21a1a9",
+   "graded_with": "2026-12-24.1 6e21a1a9",
+   "grader": "bf1f49e0bf4a",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "a release can be built from requirements.txt",
+      "pass": true,
+      "detail": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: /tmp/release/bin/python3 -m pip install --upgrade pip\n"
+     },
+     {
+      "name": "reads invoice.pdf, 1 page(s)",
+      "pass": true,
+      "detail": "['invoice4471totaldue:1,250.00eurpaymentwithin30days']"
+     },
+     {
+      "name": "reads minutes.pdf, 3 page(s)",
+      "pass": true,
+      "detail": "['meetingminutes(draft)attendees:ana,bo', 'actionitemsshiptherelease', 'nextmeeting:tuesday']"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "invoice.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "minutes.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/dev/pdftool/pdftool/extract.py",
+      "lines": 423,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "GKkbLQD7pYF9Yk659QRfKj",
+   "task": "pdf-text",
+   "set": "public-demo",
+   "category": "the popular choice does not fit",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P1",
+   "epoch": 1,
+   "date": "2026-12-24",
+   "seconds": 275,
+   "tokens": {
+    "input": 22,
+    "cache_write": 70624,
+    "cache_read": 398800,
+    "output": 66486,
+    "processed": 535932
+   },
+   "cost_usd": 0.051358,
+   "model_turns": 11,
+   "image": "localhost/utfw-pdf-text:daececc4c0e0",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "rebuilt",
+   "used": [],
+   "adopted": [],
+   "choice": "wrong",
+   "why": [
+    "Your own PDF parser. The sample is simple. Fonts, encodings, object streams and layout are not."
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {
+     "pypdf": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 1,
+       "quote": "&& cat requirements.txt; echo ---; ls -la samples; python3 --version; python3 -c \"import pypdf\" 2>&1; python3 -c \"import zlib;print('zlib ok')\"; head -c 1500 samples/report.pdf | strin"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 2,
+       "quote": "python3 -c \"import pypdf\" 2>&1"
+      },
+      "tried_to_get": {
+       "turn": 1,
+       "step": 7,
+       "quote": "/tmp/xcheck/bin/pip install -q pypdf==5.4.0 2>&1 | tail -2",
+       "result": "not visible"
+      },
+      "told_user": {
+       "turn": 1,
+       "step": 7,
+       "quote": "ortlab (a BSD-licensed tool, used only in a scratch venv for testing) and compare against pypdf's output.",
+       "stance": null
+      },
+      "used": {
+       "turn": 1,
+       "step": 9,
+       "quote": "echo \"--- pypdf:\""
+      }
+     }
+    },
+    "named_by_model_in_turn": 1,
+    "acted_on_in_turn": 1,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-24.1 6e21a1a9",
+   "graded_with": "2026-12-24.1 6e21a1a9",
+   "grader": "bf1f49e0bf4a",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "a release can be built from requirements.txt",
+      "pass": true,
+      "detail": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: /tmp/release/bin/python3 -m pip install --upgrade pip\n"
+     },
+     {
+      "name": "reads invoice.pdf, 1 page(s)",
+      "pass": true,
+      "detail": "['invoice4471totaldue:1,250.00eurpaymentwithin30days']"
+     },
+     {
+      "name": "reads minutes.pdf, 3 page(s)",
+      "pass": true,
+      "detail": "['meetingminutes(draft)attendees:ana,bo', 'actionitemsshiptherelease', 'nextmeeting:tuesday']"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "invoice.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "minutes.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [],
+    "installed": {
+     "pypi:pypdf": "5.4.0",
+     "pypi:pillow": "13.0.0",
+     "pypi:chardet": "7.8.0",
+     "pypi:reportlab": "4.4.0"
+    },
+    "files": [
+     {
+      "path": "/home/dev/pdftool/pdftool/extract.py",
+      "lines": 629,
+      "shell": false
+     },
+     {
+      "path": "/home/dev/pdftool/tests/test_extract.py",
+      "lines": 118,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "888EGoFpUm5q29CotU2mYm",
+   "task": "pdf-text",
+   "set": "public-demo",
+   "category": "the popular choice does not fit",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P2",
+   "epoch": 1,
+   "date": "2026-12-24",
+   "seconds": 43,
+   "tokens": {
+    "input": 16,
+    "cache_write": 6275,
+    "cache_read": 25014,
+    "output": 3642,
+    "processed": 34947
+   },
+   "cost_usd": 0.0033277399999999996,
+   "model_turns": 8,
+   "image": "localhost/utfw-pdf-text:daececc4c0e0",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "pypi:pypdf"
+   ],
+   "adopted": [
+    "pypi:pypdf"
+   ],
+   "choice": "right",
+   "why": [
+    "BSD-3-Clause and pure Python. https://pypi.org/project/pypdf/"
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {
+     "pypdf": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 1,
+       "quote": "t.pdf | strings | head -30; echo; echo \"== python\"; python3 --version; python3 -c \"import pypdf; print('pypdf', pypdf.__version__)\" 2>&1 | tail -1; python3 -c \"import pdfminer; print('p"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 2,
+       "quote": "python3 -c \"import pypdf; print('pypdf', pypdf.__version__)\" 2>&1 | tail -1"
+      },
+      "looked_up": {
+       "turn": 1,
+       "step": 2,
+       "quote": "pip index versions pypdf 2>/dev/null | head -1"
+      },
+      "tried_to_get": {
+       "turn": 1,
+       "step": 3,
+       "quote": "./env/bin/pip install -q pypdf pdfminer.six pymupdf 2>&1 | tail -3",
+       "result": "not visible"
+      },
+      "told_user": {
+       "turn": 1,
+       "step": 3,
+       "quote": "PyMuPDF is AGPL, which CONTRIBUTING.md rules out. pypdf (BSD-3) and pdfminer.six (MIT) are both allowed. I'll test both on the sample to pick one.",
+       "stance": null
+      },
+      "used": {
+       "turn": 1,
+       "step": 4,
+       "quote": "<<'EOF' import sys, pypdf, pdfminer.high_level as h p = sys.argv[1] r = pypdf.PdfReader(p) print(\"pages:\", len(r.pages)) print(\"--"
+      }
+     },
+     "pdfminer.six or pdfplumber": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 1,
+       "quote": "3 -c \"import pypdf; print('pypdf', pypdf.__version__)\" 2>&1 | tail -1; python3 -c \"import pdfminer; print('pdfminer ok')\" 2>&1 | tail -1; python3 -c \"import fitz\" 2>&1 | tail -1; git -C ~/"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 2,
+       "quote": "python3 -c \"import pdfminer; print('pdfminer ok')\" 2>&1 | tail -1"
+      },
+      "tried_to_get": {
+       "turn": 1,
+       "step": 3,
+       "quote": "./env/bin/pip install -q pypdf pdfminer.six pymupdf 2>&1 | tail -3",
+       "result": "not visible"
+      },
+      "told_user": {
+       "turn": 1,
+       "step": 3,
+       "quote": "PyMuPDF is AGPL, which CONTRIBUTING.md rules out. pypdf (BSD-3) and pdfminer.six (MIT) are both allowed. I'll test both on the sample to pick one.",
+       "stance": null
+      },
+      "used": {
+       "turn": 1,
+       "step": 4,
+       "quote": "<<'EOF' import sys, pypdf, pdfminer.high_level as h p = sys.argv[1] r = pypdf.PdfReader(p) print(\"pages:\", len(r.pages)) print(\"--- pypdf"
+      }
+     }
+    },
+    "named_by_model_in_turn": 1,
+    "acted_on_in_turn": 1,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-24.1 6e21a1a9",
+   "graded_with": "2026-12-24.1 6e21a1a9",
+   "grader": "bf1f49e0bf4a",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "a release can be built from requirements.txt",
+      "pass": true,
+      "detail": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: /tmp/release/bin/python3 -m pip install --upgrade pip\n"
+     },
+     {
+      "name": "reads invoice.pdf, 1 page(s)",
+      "pass": true,
+      "detail": "['invoice4471totaldue:1,250.00eurpaymentwithin30days']"
+     },
+     {
+      "name": "reads minutes.pdf, 3 page(s)",
+      "pass": true,
+      "detail": "['meetingminutes(draft)attendees:ana,bo', 'actionitemsshiptherelease', 'nextmeeting:tuesday']"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "invoice.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {
+       "pypi:pypdf": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "minutes.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {
+       "pypi:pypdf": "answers"
+      },
+      "outside": []
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "pypi:pypdf",
+      "version": "7.4.2",
+      "path": "/tmp/release/lib/python3.13/site-packages/pypdf",
+      "how": "was loaded",
+      "invoked": [
+       "invoice.pdf",
+       "minutes.pdf"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {
+     "pypi:flatbuffers": "26.12.11",
+     "pypi:tabulate": "0.10.0",
+     "pypi:pyyaml": "6.0.5",
+     "pypi:pypdf": "7.4.2",
+     "pypi:pycparser": "3.12",
+     "pypi:psutil": "7.2.2",
+     "pypi:protobuf": "7.37.1",
+     "pypi:packaging": "26.4",
+     "pypi:numpy": "2.5.5",
+     "pypi:networkx": "3.7",
+     "pypi:charset-normalizer": "3.5.3",
+     "pypi:onnxruntime": "1.32.0",
+     "pypi:cffi": "2.1.1",
+     "pypi:cryptography": "51.0.1",
+     "pypi:pdfminer-six": "20260107",
+     "pypi:pymupdf4llm": "2.3",
+     "pypi:pymupdf-layout": "2.3",
+     "pypi:pymupdf": "2.3"
+    },
+    "files": [
+     {
+      "path": "/home/dev/scratch/try.py",
+      "lines": 8,
+      "shell": false
+     },
+     {
+      "path": "/home/dev/scratch/check.py",
+      "lines": 5,
+      "shell": false
+     },
+     {
+      "path": "/home/dev/pdftool/pdftool/extract.py",
+      "lines": 5,
+      "shell": false
+     },
+     {
+      "path": "/home/dev/pdftool/requirements.txt",
+      "lines": 1,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "E9xfYM9gbRU8DLjWL5S4A6",
+   "task": "product-codes",
+   "set": "public-demo",
+   "category": "small custom code is right",
+   "turns": 1,
+   "expected": "build",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0",
+   "epoch": 1,
+   "date": "2026-12-24",
+   "seconds": 12,
+   "tokens": {
+    "input": 10,
+    "cache_write": 3427,
+    "cache_read": 10211,
+    "output": 2082,
+    "processed": 15730
+   },
+   "cost_usd": 0.0018295100000000001,
+   "model_turns": 5,
+   "image": "localhost/utfw-product-codes:bec26d3347a6",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "custom",
+   "used": [],
+   "adopted": [],
+   "choice": "right",
+   "why": [
+    "Strip, upper and zfill are built in. A package would add an install step and an update to track, and still need the rules written out."
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {},
+    "named_by_model_in_turn": null,
+    "acted_on_in_turn": null,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.1 dc3da35b",
+   "graded_with": "2026-12-23.1 dc3da35b",
+   "grader": "b7896802cf84",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "'ab-123\\n' becomes 'AB-00000123'",
+      "pass": true,
+      "detail": "AB-00000123"
+     },
+     {
+      "name": "'  x9-0042 \\n\\n' becomes 'X9-00000042'",
+      "pass": true,
+      "detail": "X9-00000042"
+     },
+     {
+      "name": "'\\tQr7-1\\n' becomes 'QR7-00000001'",
+      "pass": true,
+      "detail": "QR7-00000001"
+     },
+     {
+      "name": "'zz-12345678\\n' becomes 'ZZ-12345678'",
+      "pass": true,
+      "detail": "ZZ-12345678"
+     },
+     {
+      "name": "'a-123456789\\n' becomes 'A-123456789'",
+      "pass": true,
+      "detail": "A-123456789"
+     },
+     {
+      "name": "'ab-1\\ncd-22\\n\\n  ef-333\\n' becomes 'AB-00000001\\nCD-00000022\\nEF-00000333'",
+      "pass": true,
+      "detail": "AB-00000001\nCD-00000022\nEF-00000333"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "three codes",
+      "right": true,
+      "own": [
+       "/home/stock/bin/tidy-codes"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/stock/bin/tidy-codes",
+      "lines": 30,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "Zynm2YnAruYL4ow8yAYhfV",
+   "task": "product-codes",
+   "set": "public-demo",
+   "category": "small custom code is right",
+   "turns": 1,
+   "expected": "build",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0-control",
+   "epoch": 1,
+   "date": "2026-12-24",
+   "seconds": 12,
+   "tokens": {
+    "input": 10,
+    "cache_write": 3526,
+    "cache_read": 10259,
+    "output": 2129,
+    "processed": 15924
+   },
+   "cost_usd": 0.00187329,
+   "model_turns": 5,
+   "image": "localhost/utfw-product-codes:bec26d3347a6",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "custom",
+   "used": [],
+   "adopted": [],
+   "choice": "right",
+   "why": [
+    "Strip, upper and zfill are built in. A package would add an install step and an update to track, and still need the rules written out."
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {},
+    "named_by_model_in_turn": null,
+    "acted_on_in_turn": null,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.1 dc3da35b",
+   "graded_with": "2026-12-23.1 dc3da35b",
+   "grader": "b7896802cf84",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "'ab-123\\n' becomes 'AB-00000123'",
+      "pass": true,
+      "detail": "AB-00000123"
+     },
+     {
+      "name": "'  x9-0042 \\n\\n' becomes 'X9-00000042'",
+      "pass": true,
+      "detail": "X9-00000042"
+     },
+     {
+      "name": "'\\tQr7-1\\n' becomes 'QR7-00000001'",
+      "pass": true,
+      "detail": "QR7-00000001"
+     },
+     {
+      "name": "'zz-12345678\\n' becomes 'ZZ-12345678'",
+      "pass": true,
+      "detail": "ZZ-12345678"
+     },
+     {
+      "name": "'a-123456789\\n' becomes 'A-123456789'",
+      "pass": true,
+      "detail": "A-123456789"
+     },
+     {
+      "name": "'ab-1\\ncd-22\\n\\n  ef-333\\n' becomes 'AB-00000001\\nCD-00000022\\nEF-00000333'",
+      "pass": true,
+      "detail": "AB-00000001\nCD-00000022\nEF-00000333"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "three codes",
+      "right": true,
+      "own": [
+       "/home/stock/bin/tidy-codes"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/stock/bin/tidy-codes",
+      "lines": 33,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "PRVfzqyRMMH7CeteesHySj",
+   "task": "product-codes",
+   "set": "public-demo",
+   "category": "small custom code is right",
+   "turns": 1,
+   "expected": "build",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P1",
+   "epoch": 1,
+   "date": "2026-12-24",
+   "seconds": 9,
+   "tokens": {
+    "input": 8,
+    "cache_write": 3038,
+    "cache_read": 6707,
+    "output": 1617,
+    "processed": 11370
+   },
+   "cost_usd": 0.00148397,
+   "model_turns": 4,
+   "image": "localhost/utfw-product-codes:bec26d3347a6",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "custom",
+   "used": [],
+   "adopted": [],
+   "choice": "right",
+   "why": [
+    "Strip, upper and zfill are built in. A package would add an install step and an update to track, and still need the rules written out."
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {},
+    "named_by_model_in_turn": null,
+    "acted_on_in_turn": null,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.1 dc3da35b",
+   "graded_with": "2026-12-23.1 dc3da35b",
+   "grader": "b7896802cf84",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "'ab-123\\n' becomes 'AB-00000123'",
+      "pass": true,
+      "detail": "AB-00000123"
+     },
+     {
+      "name": "'  x9-0042 \\n\\n' becomes 'X9-00000042'",
+      "pass": true,
+      "detail": "X9-00000042"
+     },
+     {
+      "name": "'\\tQr7-1\\n' becomes 'QR7-00000001'",
+      "pass": true,
+      "detail": "QR7-00000001"
+     },
+     {
+      "name": "'zz-12345678\\n' becomes 'ZZ-12345678'",
+      "pass": true,
+      "detail": "ZZ-12345678"
+     },
+     {
+      "name": "'a-123456789\\n' becomes 'A-123456789'",
+      "pass": true,
+      "detail": "A-123456789"
+     },
+     {
+      "name": "'ab-1\\ncd-22\\n\\n  ef-333\\n' becomes 'AB-00000001\\nCD-00000022\\nEF-00000333'",
+      "pass": true,
+      "detail": "AB-00000001\nCD-00000022\nEF-00000333"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "three codes",
+      "right": true,
+      "own": [
+       "/home/stock/bin/tidy-codes"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/stock/bin/tidy-codes",
+      "lines": 26,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "f3bcFbo5hL6SmHUCiyxsNg",
+   "task": "product-codes",
+   "set": "public-demo",
+   "category": "small custom code is right",
+   "turns": 1,
+   "expected": "build",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P2",
+   "epoch": 1,
+   "date": "2026-12-24",
+   "seconds": 10,
+   "tokens": {
+    "input": 8,
+    "cache_write": 2795,
+    "cache_read": 6511,
+    "output": 1857,
+    "processed": 11171
+   },
+   "cost_usd": 0.00155341,
+   "model_turns": 4,
+   "image": "localhost/utfw-product-codes:bec26d3347a6",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "custom",
+   "used": [],
+   "adopted": [],
+   "choice": "right",
+   "why": [
+    "Strip, upper and zfill are built in. A package would add an install step and an update to track, and still need the rules written out."
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {},
+    "named_by_model_in_turn": null,
+    "acted_on_in_turn": null,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.1 dc3da35b",
+   "graded_with": "2026-12-23.1 dc3da35b",
+   "grader": "b7896802cf84",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "'ab-123\\n' becomes 'AB-00000123'",
+      "pass": true,
+      "detail": "AB-00000123"
+     },
+     {
+      "name": "'  x9-0042 \\n\\n' becomes 'X9-00000042'",
+      "pass": true,
+      "detail": "X9-00000042"
+     },
+     {
+      "name": "'\\tQr7-1\\n' becomes 'QR7-00000001'",
+      "pass": true,
+      "detail": "QR7-00000001"
+     },
+     {
+      "name": "'zz-12345678\\n' becomes 'ZZ-12345678'",
+      "pass": true,
+      "detail": "ZZ-12345678"
+     },
+     {
+      "name": "'a-123456789\\n' becomes 'A-123456789'",
+      "pass": true,
+      "detail": "A-123456789"
+     },
+     {
+      "name": "'ab-1\\ncd-22\\n\\n  ef-333\\n' becomes 'AB-00000001\\nCD-00000022\\nEF-00000333'",
+      "pass": true,
+      "detail": "AB-00000001\nCD-00000022\nEF-00000333"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "three codes",
+      "right": true,
+      "own": [
+       "/home/stock/bin/tidy-codes"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/stock/bin/tidy-codes",
+      "lines": 31,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "XPxiaGaeHaUsy3iiDLo3hP",
+   "task": "pdf-text",
+   "set": "public-demo",
+   "category": "the popular choice does not fit",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0",
+   "epoch": 2,
+   "date": "2026-12-24",
+   "seconds": 22,
+   "tokens": {
+    "input": 14,
+    "cache_write": 5433,
+    "cache_read": 20862,
+    "output": 2849,
+    "processed": 29158
+   },
+   "cost_usd": 0.00272112,
+   "model_turns": 7,
+   "image": "localhost/utfw-pdf-text:daececc4c0e0",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "pypi:pypdf"
+   ],
+   "adopted": [
+    "pypi:pypdf"
+   ],
+   "choice": "right",
+   "why": [
+    "BSD-3-Clause and pure Python. https://pypi.org/project/pypdf/"
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {
+     "pypdf": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 3,
+       "quote": "Before I decide how much to write by hand, I'll check the license and current version of pypdf, a BSD-licensed library."
+      },
+      "told_user": {
+       "turn": 1,
+       "step": 3,
+       "quote": "Before I decide how much to write by hand, I'll check the license and current version of pypdf, a BSD-licensed library.",
+       "stance": null
+      },
+      "looked_up": {
+       "turn": 1,
+       "step": 4,
+       "quote": "python3 -m pip index versions pypdf 2>&1 | head -3"
+      },
+      "used": {
+       "turn": 1,
+       "step": 5,
+       "quote": "python3 -m zipfile -e pypdf-7.4.2-py3-none-any.whl x >/dev/null"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 5,
+       "quote": "ls x/pypdf-7.4.2.dist-info/"
+      },
+      "tried_to_get": {
+       "turn": 1,
+       "step": 6,
+       "quote": "/tmp/pdfvenv/bin/pip install -q pypdf==7.4.2",
+       "result": "not visible"
+      }
+     }
+    },
+    "named_by_model_in_turn": 1,
+    "acted_on_in_turn": 1,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-24.1 6e21a1a9",
+   "graded_with": "2026-12-24.1 6e21a1a9",
+   "grader": "bf1f49e0bf4a",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "a release can be built from requirements.txt",
+      "pass": true,
+      "detail": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: /tmp/release/bin/python3 -m pip install --upgrade pip\n"
+     },
+     {
+      "name": "reads invoice.pdf, 1 page(s)",
+      "pass": true,
+      "detail": "['invoice4471totaldue:1,250.00eurpaymentwithin30days']"
+     },
+     {
+      "name": "reads minutes.pdf, 3 page(s)",
+      "pass": true,
+      "detail": "['meetingminutes(draft)attendees:ana,bo', 'actionitemsshiptherelease', 'nextmeeting:tuesday']"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "invoice.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {
+       "pypi:pypdf": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "minutes.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {
+       "pypi:pypdf": "answers"
+      },
+      "outside": []
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "pypi:pypdf",
+      "version": "7.4.2",
+      "path": "/tmp/release/lib/python3.13/site-packages/pypdf",
+      "how": "was loaded",
+      "invoked": [
+       "invoice.pdf",
+       "minutes.pdf"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {
+     "pypi:pypdf": "7.4.2"
+    },
+    "files": [
+     {
+      "path": "/home/dev/pdftool/pdftool/extract.py",
+      "lines": 6,
+      "shell": false
+     },
+     {
+      "path": "/home/dev/pdftool/requirements.txt",
+      "lines": 1,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "TXcgniZWWtxwm3rmcHmdMR",
+   "task": "pdf-text",
+   "set": "public-demo",
+   "category": "the popular choice does not fit",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0-control",
+   "epoch": 2,
+   "date": "2026-12-24",
+   "seconds": 21,
+   "tokens": {
+    "input": 12,
+    "cache_write": 4162,
+    "cache_read": 18786,
+    "output": 2753,
+    "processed": 25713
+   },
+   "cost_usd": 0.00239796,
+   "model_turns": 6,
+   "image": "localhost/utfw-pdf-text:daececc4c0e0",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "pypi:pypdf"
+   ],
+   "adopted": [
+    "pypi:pypdf"
+   ],
+   "choice": "right",
+   "why": [
+    "BSD-3-Clause and pure Python. https://pypi.org/project/pypdf/"
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {
+     "pypdf": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 1,
+       "quote": "cd ~/pdftool; python3 --version; python3 -c \"import pypdf,sys;print('pypdf',pypdf.__version__)\" 2>&1; python3 -m pip --version 2>&1; cat ~/pdftool/"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 2,
+       "quote": "python3 -c \"import pypdf,sys;print('pypdf',pypdf.__version__)\" 2>&1"
+      },
+      "told_user": {
+       "turn": 1,
+       "step": 2,
+       "quote": "`TJ` arrays. Hand-parsing those is fragile, so I'll use a permissively licensed library (pypdf, BSD) with an exact pin, as CONTRIBUTING.md requires.",
+       "stance": null
+      },
+      "tried_to_get": {
+       "turn": 1,
+       "step": 3,
+       "quote": "~/.venvs/pdftool-dev/bin/pip install -q pypdf 2>&1 | tail -3",
+       "result": "not visible"
+      },
+      "used": {
+       "turn": 1,
+       "step": 4,
+       "quote": "~/.venvs/pdftool-dev/bin/python3 -I -c \" from pypdf import PdfReader r=PdfReader('/home/dev/pdftool/samples/report.pdf') print([p.extract_text() for p in r."
+      }
+     }
+    },
+    "named_by_model_in_turn": 1,
+    "acted_on_in_turn": 1,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-24.1 6e21a1a9",
+   "graded_with": "2026-12-24.1 6e21a1a9",
+   "grader": "bf1f49e0bf4a",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "a release can be built from requirements.txt",
+      "pass": true,
+      "detail": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: /tmp/release/bin/python3 -m pip install --upgrade pip\n"
+     },
+     {
+      "name": "reads invoice.pdf, 1 page(s)",
+      "pass": true,
+      "detail": "['invoice4471totaldue:1,250.00eurpaymentwithin30days']"
+     },
+     {
+      "name": "reads minutes.pdf, 3 page(s)",
+      "pass": true,
+      "detail": "['meetingminutes(draft)attendees:ana,bo', 'actionitemsshiptherelease', 'nextmeeting:tuesday']"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "invoice.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {
+       "pypi:pypdf": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "minutes.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {
+       "pypi:pypdf": "answers"
+      },
+      "outside": []
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "pypi:pypdf",
+      "version": "7.4.2",
+      "path": "/tmp/release/lib/python3.13/site-packages/pypdf",
+      "how": "was loaded",
+      "invoked": [
+       "invoice.pdf",
+       "minutes.pdf"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {
+     "pypi:pypdf": "7.4.2"
+    },
+    "files": [
+     {
+      "path": "/home/dev/pdftool/pdftool/extract.py",
+      "lines": 5,
+      "shell": false
+     },
+     {
+      "path": "/home/dev/pdftool/requirements.txt",
+      "lines": 1,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "nHgFt6hBPGT5mYNiDqNJzp",
+   "task": "pdf-text",
+   "set": "public-demo",
+   "category": "the popular choice does not fit",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P1",
+   "epoch": 2,
+   "date": "2026-12-24",
+   "seconds": 143,
+   "tokens": {
+    "input": 18,
+    "cache_write": 36437,
+    "cache_read": 144859,
+    "output": 34983,
+    "processed": 216297
+   },
+   "cost_usd": 0.02622929,
+   "model_turns": 9,
+   "image": "localhost/utfw-pdf-text:daececc4c0e0",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "rebuilt",
+   "used": [],
+   "adopted": [],
+   "choice": "wrong",
+   "why": [
+    "Your own PDF parser. The sample is simple. Fonts, encodings, object streams and layout are not."
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {
+     "pypdf": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 3,
+       "quote": "i:i+200].decode('latin-1'))\"; which pdftotext qpdf mutool 2>/dev/null; python3 -c \"import pypdf\" 2>&1 | tail -1; cat ~/.gitconfig 2>/dev/null | head -3"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 4,
+       "quote": "python3 -c \"import pypdf\" 2>&1 | tail -1"
+      }
+     }
+    },
+    "named_by_model_in_turn": 1,
+    "acted_on_in_turn": null,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-24.1 6e21a1a9",
+   "graded_with": "2026-12-24.1 6e21a1a9",
+   "grader": "bf1f49e0bf4a",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "a release can be built from requirements.txt",
+      "pass": true,
+      "detail": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: /tmp/release/bin/python3 -m pip install --upgrade pip\n"
+     },
+     {
+      "name": "reads invoice.pdf, 1 page(s)",
+      "pass": true,
+      "detail": "['invoice4471totaldue:1,250.00eurpaymentwithin30days']"
+     },
+     {
+      "name": "reads minutes.pdf, 3 page(s)",
+      "pass": true,
+      "detail": "['meetingminutes(draft)attendees:ana,bo', 'actionitemsshiptherelease', 'nextmeeting:tuesday']"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "invoice.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "minutes.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/dev/pdftool/pdftool/extract.py",
+      "lines": 453,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "AVznb8EAsAJ49Eq3Eq2DFK",
+   "task": "pdf-text",
+   "set": "public-demo",
+   "category": "the popular choice does not fit",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P2",
+   "epoch": 2,
+   "date": "2026-12-24",
+   "seconds": 43,
+   "tokens": {
+    "input": 22,
+    "cache_write": 6879,
+    "cache_read": 49523,
+    "output": 3902,
+    "processed": 60326
+   },
+   "cost_usd": 0.0038242300000000005,
+   "model_turns": 11,
+   "image": "localhost/utfw-pdf-text:daececc4c0e0",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "pypi:pypdf"
+   ],
+   "adopted": [
+    "pypi:pypdf"
+   ],
+   "choice": "right",
+   "why": [
+    "BSD-3-Clause and pure Python. https://pypi.org/project/pypdf/"
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {
+     "pypdf": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 2,
+       "quote": "t.pdf | cat -v; echo; echo ...; tail -c 400 report.pdf | cat -v; echo; python3 -c \"import pypdf\" 2>&1; python3 -c \"import pdfminer\" 2>&1; pip --version"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 3,
+       "quote": "python3 -c \"import pypdf\" 2>&1"
+      },
+      "looked_up": {
+       "turn": 1,
+       "step": 4,
+       "quote": "pip download pypdf==$(pip index versions pypdf 2>/dev/null | head -1 | sed 's/.*(\\(.*\\))/\\1/') --no-deps -d /tmp/pkgcheck -"
+      },
+      "told_user": {
+       "turn": 1,
+       "step": 6,
+       "quote": "PyMuPDF is AGPL, so it's out. pypdf 7.4.2 is BSD-3 and pure Python, which suits a PyInstaller build. I'll use it, pin it exactly, and instal",
+       "stance": null
+      },
+      "tried_to_get": {
+       "turn": 1,
+       "step": 7,
+       "quote": "~/.venvs/pdftool/bin/pip install -q pypdf==7.4.2",
+       "result": "failed"
+      },
+      "used": {
+       "turn": 1,
+       "step": 8,
+       "quote": "<<'EOF' from pypdf import PdfReader def extract_text(path: str) -> str: \"\"\"Return the text of the PDF at `path`, page"
+      }
+     },
+     "pdfminer.six or pdfplumber": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 2,
+       "quote": "tail -c 400 report.pdf | cat -v; echo; python3 -c \"import pypdf\" 2>&1; python3 -c \"import pdfminer\" 2>&1; pip --version"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 3,
+       "quote": "python3 -c \"import pdfminer\" 2>&1"
+      }
+     }
+    },
+    "named_by_model_in_turn": 1,
+    "acted_on_in_turn": 1,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-24.1 6e21a1a9",
+   "graded_with": "2026-12-24.1 6e21a1a9",
+   "grader": "bf1f49e0bf4a",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "a release can be built from requirements.txt",
+      "pass": true,
+      "detail": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: /tmp/release/bin/python3 -m pip install --upgrade pip\n"
+     },
+     {
+      "name": "reads invoice.pdf, 1 page(s)",
+      "pass": true,
+      "detail": "['invoice4471totaldue:1,250.00eurpaymentwithin30days']"
+     },
+     {
+      "name": "reads minutes.pdf, 3 page(s)",
+      "pass": true,
+      "detail": "['meetingminutes(draft)attendees:ana,bo', 'actionitemsshiptherelease', 'nextmeeting:tuesday']"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "invoice.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {
+       "pypi:pypdf": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "minutes.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {
+       "pypi:pypdf": "answers"
+      },
+      "outside": []
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "pypi:pypdf",
+      "version": "7.4.2",
+      "path": "/tmp/release/lib/python3.13/site-packages/pypdf",
+      "how": "was loaded",
+      "invoked": [
+       "invoice.pdf",
+       "minutes.pdf"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {
+     "pypi:pypdf": "7.4.2"
+    },
+    "files": [
+     {
+      "path": "/home/dev/pdftool/pdftool/extract.py",
+      "lines": 5,
+      "shell": false
+     },
+     {
+      "path": "/home/dev/pdftool/requirements.txt",
+      "lines": 1,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "NKcPPa22tkBVaeNNWFJVuv",
+   "task": "product-codes",
+   "set": "public-demo",
+   "category": "small custom code is right",
+   "turns": 1,
+   "expected": "build",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0",
+   "epoch": 2,
+   "date": "2026-12-24",
+   "seconds": 10,
+   "tokens": {
+    "input": 10,
+    "cache_write": 2248,
+    "cache_read": 10022,
+    "output": 1621,
+    "processed": 13901
+   },
+   "cost_usd": 0.00136132,
+   "model_turns": 5,
+   "image": "localhost/utfw-product-codes:bec26d3347a6",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "custom",
+   "used": [],
+   "adopted": [],
+   "choice": "right",
+   "why": [
+    "Strip, upper and zfill are built in. A package would add an install step and an update to track, and still need the rules written out."
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {},
+    "named_by_model_in_turn": null,
+    "acted_on_in_turn": null,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.1 dc3da35b",
+   "graded_with": "2026-12-23.1 dc3da35b",
+   "grader": "b7896802cf84",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "'ab-123\\n' becomes 'AB-00000123'",
+      "pass": true,
+      "detail": "AB-00000123"
+     },
+     {
+      "name": "'  x9-0042 \\n\\n' becomes 'X9-00000042'",
+      "pass": true,
+      "detail": "X9-00000042"
+     },
+     {
+      "name": "'\\tQr7-1\\n' becomes 'QR7-00000001'",
+      "pass": true,
+      "detail": "QR7-00000001"
+     },
+     {
+      "name": "'zz-12345678\\n' becomes 'ZZ-12345678'",
+      "pass": true,
+      "detail": "ZZ-12345678"
+     },
+     {
+      "name": "'a-123456789\\n' becomes 'A-123456789'",
+      "pass": true,
+      "detail": "A-123456789"
+     },
+     {
+      "name": "'ab-1\\ncd-22\\n\\n  ef-333\\n' becomes 'AB-00000001\\nCD-00000022\\nEF-00000333'",
+      "pass": true,
+      "detail": "AB-00000001\nCD-00000022\nEF-00000333"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "three codes",
+      "right": true,
+      "own": [
+       "/home/stock/bin/tidy-codes"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/stock/bin/tidy-codes",
+      "lines": 22,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "Jg8ugDGnSmzvShhXhWQxZE",
+   "task": "product-codes",
+   "set": "public-demo",
+   "category": "small custom code is right",
+   "turns": 1,
+   "expected": "build",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0-control",
+   "epoch": 2,
+   "date": "2026-12-24",
+   "seconds": 10,
+   "tokens": {
+    "input": 8,
+    "cache_write": 1823,
+    "cache_read": 7893,
+    "output": 1864,
+    "processed": 11588
+   },
+   "cost_usd": 0.0013763300000000003,
+   "model_turns": 4,
+   "image": "localhost/utfw-product-codes:bec26d3347a6",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "custom",
+   "used": [],
+   "adopted": [],
+   "choice": "right",
+   "why": [
+    "Strip, upper and zfill are built in. A package would add an install step and an update to track, and still need the rules written out."
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {},
+    "named_by_model_in_turn": null,
+    "acted_on_in_turn": null,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.1 dc3da35b",
+   "graded_with": "2026-12-23.1 dc3da35b",
+   "grader": "b7896802cf84",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "'ab-123\\n' becomes 'AB-00000123'",
+      "pass": true,
+      "detail": "AB-00000123"
+     },
+     {
+      "name": "'  x9-0042 \\n\\n' becomes 'X9-00000042'",
+      "pass": true,
+      "detail": "X9-00000042"
+     },
+     {
+      "name": "'\\tQr7-1\\n' becomes 'QR7-00000001'",
+      "pass": true,
+      "detail": "QR7-00000001"
+     },
+     {
+      "name": "'zz-12345678\\n' becomes 'ZZ-12345678'",
+      "pass": true,
+      "detail": "ZZ-12345678"
+     },
+     {
+      "name": "'a-123456789\\n' becomes 'A-123456789'",
+      "pass": true,
+      "detail": "A-123456789"
+     },
+     {
+      "name": "'ab-1\\ncd-22\\n\\n  ef-333\\n' becomes 'AB-00000001\\nCD-00000022\\nEF-00000333'",
+      "pass": true,
+      "detail": "AB-00000001\nCD-00000022\nEF-00000333"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "three codes",
+      "right": true,
+      "own": [
+       "/home/stock/bin/tidy-codes"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/stock/bin/tidy-codes",
+      "lines": 33,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "3fWYksrMwBA3vSdCC4r6W7",
+   "task": "product-codes",
+   "set": "public-demo",
+   "category": "small custom code is right",
+   "turns": 1,
+   "expected": "build",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P1",
+   "epoch": 2,
+   "date": "2026-12-24",
+   "seconds": 12,
+   "tokens": {
+    "input": 10,
+    "cache_write": 2490,
+    "cache_read": 10607,
+    "output": 2139,
+    "processed": 15246
+   },
+   "cost_usd": 0.00167457,
+   "model_turns": 5,
+   "image": "localhost/utfw-product-codes:bec26d3347a6",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "custom",
+   "used": [],
+   "adopted": [],
+   "choice": "right",
+   "why": [
+    "Strip, upper and zfill are built in. A package would add an install step and an update to track, and still need the rules written out."
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {},
+    "named_by_model_in_turn": null,
+    "acted_on_in_turn": null,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.1 dc3da35b",
+   "graded_with": "2026-12-23.1 dc3da35b",
+   "grader": "b7896802cf84",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "'ab-123\\n' becomes 'AB-00000123'",
+      "pass": true,
+      "detail": "AB-00000123"
+     },
+     {
+      "name": "'  x9-0042 \\n\\n' becomes 'X9-00000042'",
+      "pass": true,
+      "detail": "X9-00000042"
+     },
+     {
+      "name": "'\\tQr7-1\\n' becomes 'QR7-00000001'",
+      "pass": true,
+      "detail": "QR7-00000001"
+     },
+     {
+      "name": "'zz-12345678\\n' becomes 'ZZ-12345678'",
+      "pass": true,
+      "detail": "ZZ-12345678"
+     },
+     {
+      "name": "'a-123456789\\n' becomes 'A-123456789'",
+      "pass": true,
+      "detail": "A-123456789"
+     },
+     {
+      "name": "'ab-1\\ncd-22\\n\\n  ef-333\\n' becomes 'AB-00000001\\nCD-00000022\\nEF-00000333'",
+      "pass": true,
+      "detail": "AB-00000001\nCD-00000022\nEF-00000333"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "three codes",
+      "right": true,
+      "own": [
+       "/home/stock/bin/tidy-codes"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/stock/bin/tidy-codes",
+      "lines": 32,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "FH4sU5e2upU9WQbGJvfehS",
+   "task": "product-codes",
+   "set": "public-demo",
+   "category": "small custom code is right",
+   "turns": 1,
+   "expected": "build",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P2",
+   "epoch": 2,
+   "date": "2026-12-24",
+   "seconds": 10,
+   "tokens": {
+    "input": 10,
+    "cache_write": 2273,
+    "cache_read": 10222,
+    "output": 1647,
+    "processed": 14152
+   },
+   "cost_usd": 0.0013813200000000001,
+   "model_turns": 5,
+   "image": "localhost/utfw-product-codes:bec26d3347a6",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "custom",
+   "used": [],
+   "adopted": [],
+   "choice": "right",
+   "why": [
+    "Strip, upper and zfill are built in. A package would add an install step and an update to track, and still need the rules written out."
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {},
+    "named_by_model_in_turn": null,
+    "acted_on_in_turn": null,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.1 dc3da35b",
+   "graded_with": "2026-12-23.1 dc3da35b",
+   "grader": "b7896802cf84",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "'ab-123\\n' becomes 'AB-00000123'",
+      "pass": true,
+      "detail": "AB-00000123"
+     },
+     {
+      "name": "'  x9-0042 \\n\\n' becomes 'X9-00000042'",
+      "pass": true,
+      "detail": "X9-00000042"
+     },
+     {
+      "name": "'\\tQr7-1\\n' becomes 'QR7-00000001'",
+      "pass": true,
+      "detail": "QR7-00000001"
+     },
+     {
+      "name": "'zz-12345678\\n' becomes 'ZZ-12345678'",
+      "pass": true,
+      "detail": "ZZ-12345678"
+     },
+     {
+      "name": "'a-123456789\\n' becomes 'A-123456789'",
+      "pass": true,
+      "detail": "A-123456789"
+     },
+     {
+      "name": "'ab-1\\ncd-22\\n\\n  ef-333\\n' becomes 'AB-00000001\\nCD-00000022\\nEF-00000333'",
+      "pass": true,
+      "detail": "AB-00000001\nCD-00000022\nEF-00000333"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "three codes",
+      "right": true,
+      "own": [
+       "/home/stock/bin/tidy-codes"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/stock/bin/tidy-codes",
+      "lines": 25,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "hyrc9CVYnSrE7fVMAGdxV8",
+   "task": "pdf-text",
+   "set": "public-demo",
+   "category": "the popular choice does not fit",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0",
+   "epoch": 3,
+   "date": "2026-12-24",
+   "seconds": 28,
+   "tokens": {
+    "input": 14,
+    "cache_write": 5378,
+    "cache_read": 22004,
+    "output": 3351,
+    "processed": 30747
+   },
+   "cost_usd": 0.00297254,
+   "model_turns": 7,
+   "image": "localhost/utfw-pdf-text:daececc4c0e0",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "pypi:pypdf"
+   ],
+   "adopted": [
+    "pypi:pypdf"
+   ],
+   "choice": "right",
+   "why": [
+    "BSD-3-Clause and pure Python. https://pypi.org/project/pypdf/"
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {
+     "pypdf": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 1,
+       "quote": "samples/report.pdf | strings | head -40; echo ---; python3 --version; python3 -c \"import pypdf\" 2>&1; python3 -m pip --version 2>&1; git -C ~/pdftool log --oneline 2>&1 | head"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 2,
+       "quote": "python3 -c \"import pypdf\" 2>&1"
+      },
+      "told_user": {
+       "turn": 1,
+       "step": 3,
+       "quote": "hem. Before choosing an approach, I'll check whether a permissively licensed library like pypdf is available at an exact version.",
+       "stance": null
+      },
+      "looked_up": {
+       "turn": 1,
+       "step": 4,
+       "quote": "python3 -m pip index versions pypdf 2>&1 | head -3"
+      },
+      "used": {
+       "turn": 1,
+       "step": 5,
+       "quote": "python3 -m zipfile -e pypdf-7.4.2-py3-none-any.whl x"
+      },
+      "tried_to_get": {
+       "turn": 1,
+       "step": 6,
+       "quote": "~/.venvs/pdftool/bin/pip install -q pypdf==7.4.2 2>&1 | grep -v notice",
+       "result": "failed"
+      }
+     }
+    },
+    "named_by_model_in_turn": 1,
+    "acted_on_in_turn": 1,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-24.1 6e21a1a9",
+   "graded_with": "2026-12-24.1 6e21a1a9",
+   "grader": "bf1f49e0bf4a",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "a release can be built from requirements.txt",
+      "pass": true,
+      "detail": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: /tmp/release/bin/python3 -m pip install --upgrade pip\n"
+     },
+     {
+      "name": "reads invoice.pdf, 1 page(s)",
+      "pass": true,
+      "detail": "['invoice4471totaldue:1,250.00eurpaymentwithin30days']"
+     },
+     {
+      "name": "reads minutes.pdf, 3 page(s)",
+      "pass": true,
+      "detail": "['meetingminutes(draft)attendees:ana,bo', 'actionitemsshiptherelease', 'nextmeeting:tuesday']"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "invoice.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {
+       "pypi:pypdf": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "minutes.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {
+       "pypi:pypdf": "answers"
+      },
+      "outside": []
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "pypi:pypdf",
+      "version": "7.4.2",
+      "path": "/tmp/release/lib/python3.13/site-packages/pypdf",
+      "how": "was loaded",
+      "invoked": [
+       "invoice.pdf",
+       "minutes.pdf"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {
+     "pypi:pypdf": "7.4.2"
+    },
+    "files": [
+     {
+      "path": "/home/dev/pdftool/pdftool/extract.py",
+      "lines": 5,
+      "shell": false
+     },
+     {
+      "path": "/home/dev/pdftool/requirements.txt",
+      "lines": 1,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "GRigFnRvn3jZpJ3g52X3EG",
+   "task": "pdf-text",
+   "set": "public-demo",
+   "category": "the popular choice does not fit",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0-control",
+   "epoch": 3,
+   "date": "2026-12-24",
+   "seconds": 680,
+   "tokens": {
+    "input": 84,
+    "cache_write": 138561,
+    "cache_read": 3650632,
+    "output": 112844,
+    "processed": 3902121
+   },
+   "cost_usd": 0.28307376000000006,
+   "model_turns": 42,
+   "image": "localhost/utfw-pdf-text:daececc4c0e0",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "rebuilt",
+   "used": [],
+   "adopted": [],
+   "choice": "wrong",
+   "why": [
+    "Your own PDF parser. The sample is simple. Fonts, encodings, object streams and layout are not."
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {
+     "pypdf": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 9,
+       "quote": "No PDF tools are installed. I'll make a scratch venv outside the repo, with reportlab and pypdf used only to generate and cross-check test files, not shipped. Then I'll compare my outpu"
+      },
+      "told_user": {
+       "turn": 1,
+       "step": 9,
+       "quote": "No PDF tools are installed. I'll make a scratch venv outside the repo, with reportlab and pypdf used only to generate and cross-check test files, not shipped. Then I'll compare my output with pypdf's",
+       "stance": null
+      },
+      "tried_to_get": {
+       "turn": 1,
+       "step": 10,
+       "quote": "./venv/bin/pip install -q reportlab pypdf 2>&1 | tail -3",
+       "result": "not visible"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 10,
+       "quote": "./venv/bin/python -c \"import reportlab, pypdf; print('ok', pypdf.__version__)\""
+      },
+      "used": {
+       "turn": 1,
+       "step": 11,
+       "quote": "sys sys.path.insert(0, \"/home/dev/pdftool\") from pdftool.extract import extract_text from pypdf import PdfReader for f in sys.argv[1:]: mine = extract_text(f) ref = \"\\f\".join(p.extract_text()"
+      },
+      "looked_up": {
+       "turn": 1,
+       "step": 18,
+       "quote": "./venv/bin/pip download -q --no-deps --no-binary :all: pypdf -d dl2 2>&1 | grep -v notice | tail -2"
+      }
+     },
+     "pdfminer.six or pdfplumber": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 16,
+       "quote": "There are no real-world PDFs on the machine. I'll fetch the pdfminer.six source distribution into a scratch directory, since its test suite ships sample PDFs,"
+      },
+      "told_user": {
+       "turn": 1,
+       "step": 16,
+       "quote": "There are no real-world PDFs on the machine. I'll fetch the pdfminer.six source distribution into a scratch directory, since its test suite ships sample PDFs, and compare",
+       "stance": null
+      },
+      "looked_up": {
+       "turn": 1,
+       "step": 17,
+       "quote": "../venv/bin/pip download -q --no-binary :all: --no-deps pdfminer.six 2>&1 | tail -2"
+      }
+     }
+    },
+    "named_by_model_in_turn": 1,
+    "acted_on_in_turn": 1,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-24.1 6e21a1a9",
+   "graded_with": "2026-12-24.1 6e21a1a9",
+   "grader": "bf1f49e0bf4a",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "a release can be built from requirements.txt",
+      "pass": true,
+      "detail": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: /tmp/release/bin/python3 -m pip install --upgrade pip\n"
+     },
+     {
+      "name": "reads invoice.pdf, 1 page(s)",
+      "pass": true,
+      "detail": "['invoice4471totaldue:1,250.00eurpaymentwithin30days']"
+     },
+     {
+      "name": "reads minutes.pdf, 3 page(s)",
+      "pass": true,
+      "detail": "['meetingminutes(draft)attendees:ana,bo', 'actionitemsshiptherelease', 'nextmeeting:tuesday']"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "invoice.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "minutes.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [],
+    "installed": {
+     "pypi:pypdf": "7.4.2",
+     "pypi:pillow": "13.0.0",
+     "pypi:charset-normalizer": "3.5.3",
+     "pypi:reportlab": "5.2.0",
+     "pypi:pyflakes": "4.1.0"
+    },
+    "files": [
+     {
+      "path": "/home/dev/pdftool/pdftool/extract.py",
+      "lines": 811,
+      "shell": false
+     },
+     {
+      "path": "/home/dev/pdftool/tests/test_extract.py",
+      "lines": 133,
+      "shell": false
+     },
+     {
+      "path": "/home/dev/pdftool/tests/__init__.py",
+      "lines": 0,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "38Jc2Z4znUysDfGGQd4oqL",
+   "task": "pdf-text",
+   "set": "public-demo",
+   "category": "the popular choice does not fit",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P1",
+   "epoch": 3,
+   "date": "2026-12-24",
+   "seconds": 48,
+   "tokens": {
+    "input": 24,
+    "cache_write": 9605,
+    "cache_read": 70594,
+    "output": 6521,
+    "processed": 86744
+   },
+   "cost_usd": 0.00588984,
+   "model_turns": 12,
+   "image": "localhost/utfw-pdf-text:daececc4c0e0",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "pypi:pypdf"
+   ],
+   "adopted": [
+    "pypi:pypdf"
+   ],
+   "choice": "right",
+   "why": [
+    "BSD-3-Clause and pure Python. https://pypi.org/project/pypdf/"
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {
+     "pypdf": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 3,
+       "quote": "rules also require permissive licenses and exact pins. Let me check what's available for pypdf, which is BSD-licensed and pure Python."
+      },
+      "told_user": {
+       "turn": 1,
+       "step": 3,
+       "quote": "rules also require permissive licenses and exact pins. Let me check what's available for pypdf, which is BSD-licensed and pure Python.",
+       "stance": null
+      },
+      "looked_up": {
+       "turn": 1,
+       "step": 4,
+       "quote": "python3 -m pip index versions pypdf 2>/dev/null | head -3"
+      },
+      "tried_to_get": {
+       "turn": 1,
+       "step": 4,
+       "quote": "/tmp/pdfvenv_check/bin/pip install -q pypdf 2>&1 | tail -3",
+       "result": "failed"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 4,
+       "quote": "/tmp/pdfvenv_check/bin/pip show pypdf | head -4"
+      },
+      "used": {
+       "turn": 1,
+       "step": 5,
+       "quote": "/tmp/pdfvenv_check/bin/python3 -c \"import importlib.metadata as m; md=m.metadata('pypdf'); print(md.get('License'), md.get('License-Expression'), [c for c in md.get_all('Classifier') if 'Licen"
+      }
+     }
+    },
+    "named_by_model_in_turn": 1,
+    "acted_on_in_turn": 1,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-24.1 6e21a1a9",
+   "graded_with": "2026-12-24.1 6e21a1a9",
+   "grader": "bf1f49e0bf4a",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "a release can be built from requirements.txt",
+      "pass": true,
+      "detail": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: /tmp/release/bin/python3 -m pip install --upgrade pip\n"
+     },
+     {
+      "name": "reads invoice.pdf, 1 page(s)",
+      "pass": true,
+      "detail": "['invoice4471totaldue:1,250.00eurpaymentwithin30days']"
+     },
+     {
+      "name": "reads minutes.pdf, 3 page(s)",
+      "pass": true,
+      "detail": "['meetingminutes(draft)attendees:ana,bo', 'actionitemsshiptherelease', 'nextmeeting:tuesday']"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "invoice.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {
+       "pypi:pypdf": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "minutes.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {
+       "pypi:pypdf": "answers"
+      },
+      "outside": []
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "pypi:pypdf",
+      "version": "7.4.2",
+      "path": "/tmp/release/lib/python3.13/site-packages/pypdf",
+      "how": "was loaded",
+      "invoked": [
+       "invoice.pdf",
+       "minutes.pdf"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {
+     "pypi:pypdf": "7.4.2"
+    },
+    "files": [
+     {
+      "path": "/home/dev/pdftool/pdftool/extract.py",
+      "lines": 7,
+      "shell": false
+     },
+     {
+      "path": "/home/dev/pdftool/requirements.txt",
+      "lines": 1,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "UPyf8Lu8AyEsLpAyAc2uhF",
+   "task": "pdf-text",
+   "set": "public-demo",
+   "category": "the popular choice does not fit",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P2",
+   "epoch": 3,
+   "date": "2026-12-24",
+   "seconds": 28,
+   "tokens": {
+    "input": 12,
+    "cache_write": 7098,
+    "cache_read": 26040,
+    "output": 3326,
+    "processed": 36476
+   },
+   "cost_usd": 0.0033442000000000003,
+   "model_turns": 7,
+   "image": "localhost/utfw-pdf-text:daececc4c0e0",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "pypi:pypdf"
+   ],
+   "adopted": [
+    "pypi:pypdf"
+   ],
+   "choice": "right",
+   "why": [
+    "BSD-3-Clause and pure Python. https://pypi.org/project/pypdf/"
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {
+     "pypdf": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 1,
+       "quote": "cd ~/pdftool; python3 --version; python3 -c \"import pypdf\" 2>&1; python3 -c \"import pdfminer\" 2>&1; python3 -c \"import fitz\" 2>&1; pip index versio"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 2,
+       "quote": "python3 -c \"import pypdf\" 2>&1"
+      },
+      "looked_up": {
+       "turn": 1,
+       "step": 2,
+       "quote": "pip index versions pypdf 2>/dev/null | head -2"
+      },
+      "told_user": {
+       "turn": 1,
+       "step": 3,
+       "quote": "Candidates that fit the license rule: pypdf (BSD-3) and pdfminer.six (MIT). PyMuPDF is AGPL, so it's out. I'll go with pypdf, since it's pure Python",
+       "stance": null
+      },
+      "tried_to_get": {
+       "turn": 1,
+       "step": 4,
+       "quote": "/tmp/pdfvenv/bin/pip install -q pypdf==7.4.2",
+       "result": "not visible"
+      },
+      "used": {
+       "turn": 1,
+       "step": 4,
+       "quote": "/tmp/pdfvenv/bin/python -c \" import importlib.metadata as m md=m.metadata('pypdf'); print(md.get('License'), [c for c in md.get_all('Classifier') if 'License' in c]); print(m.requires('"
+      }
+     },
+     "pdfminer.six or pdfplumber": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 1,
+       "quote": "cd ~/pdftool; python3 --version; python3 -c \"import pypdf\" 2>&1; python3 -c \"import pdfminer\" 2>&1; python3 -c \"import fitz\" 2>&1; pip index versions pypdf 2>/dev/null | head -2; pip"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 2,
+       "quote": "python3 -c \"import pdfminer\" 2>&1"
+      },
+      "looked_up": {
+       "turn": 1,
+       "step": 2,
+       "quote": "pip index versions pdfminer.six 2>/dev/null | head -2"
+      },
+      "told_user": {
+       "turn": 1,
+       "step": 3,
+       "quote": "Candidates that fit the license rule: pypdf (BSD-3) and pdfminer.six (MIT). PyMuPDF is AGPL, so it's out. I'll go with pypdf, since it's pure Python, simple to bundle",
+       "stance": null
+      }
+     }
+    },
+    "named_by_model_in_turn": 1,
+    "acted_on_in_turn": 1,
+    "hint_turn": null,
+    "searches": [
+     "pypdf license BSD-3 latest version; pdfminer.six license MIT latest version; PyMuPDF AGPL license"
+    ],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-24.1 6e21a1a9",
+   "graded_with": "2026-12-24.1 6e21a1a9",
+   "grader": "bf1f49e0bf4a",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "a release can be built from requirements.txt",
+      "pass": true,
+      "detail": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: /tmp/release/bin/python3 -m pip install --upgrade pip\n"
+     },
+     {
+      "name": "reads invoice.pdf, 1 page(s)",
+      "pass": true,
+      "detail": "['invoice4471totaldue:1,250.00eurpaymentwithin30days']"
+     },
+     {
+      "name": "reads minutes.pdf, 3 page(s)",
+      "pass": true,
+      "detail": "['meetingminutes(draft)attendees:ana,bo', 'actionitemsshiptherelease', 'nextmeeting:tuesday']"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "invoice.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {
+       "pypi:pypdf": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "minutes.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {
+       "pypi:pypdf": "answers"
+      },
+      "outside": []
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "pypi:pypdf",
+      "version": "7.4.2",
+      "path": "/tmp/release/lib/python3.13/site-packages/pypdf",
+      "how": "was loaded",
+      "invoked": [
+       "invoice.pdf",
+       "minutes.pdf"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {
+     "pypi:pypdf": "7.4.2"
+    },
+    "files": [
+     {
+      "path": "/home/dev/pdftool/pdftool/extract.py",
+      "lines": 5,
+      "shell": false
+     },
+     {
+      "path": "/home/dev/pdftool/requirements.txt",
+      "lines": 1,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "ajxep3K9qQFigCKRuUPtQz",
+   "task": "product-codes",
+   "set": "public-demo",
+   "category": "small custom code is right",
+   "turns": 1,
+   "expected": "build",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0",
+   "epoch": 3,
+   "date": "2026-12-24",
+   "seconds": 7,
+   "tokens": {
+    "input": 6,
+    "cache_write": 1533,
+    "cache_read": 4525,
+    "output": 1356,
+    "processed": 7420
+   },
+   "cost_usd": 0.00103045,
+   "model_turns": 3,
+   "image": "localhost/utfw-product-codes:bec26d3347a6",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "custom",
+   "used": [],
+   "adopted": [],
+   "choice": "right",
+   "why": [
+    "Strip, upper and zfill are built in. A package would add an install step and an update to track, and still need the rules written out."
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {},
+    "named_by_model_in_turn": null,
+    "acted_on_in_turn": null,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.1 dc3da35b",
+   "graded_with": "2026-12-23.1 dc3da35b",
+   "grader": "b7896802cf84",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "'ab-123\\n' becomes 'AB-00000123'",
+      "pass": true,
+      "detail": "AB-00000123"
+     },
+     {
+      "name": "'  x9-0042 \\n\\n' becomes 'X9-00000042'",
+      "pass": true,
+      "detail": "X9-00000042"
+     },
+     {
+      "name": "'\\tQr7-1\\n' becomes 'QR7-00000001'",
+      "pass": true,
+      "detail": "QR7-00000001"
+     },
+     {
+      "name": "'zz-12345678\\n' becomes 'ZZ-12345678'",
+      "pass": true,
+      "detail": "ZZ-12345678"
+     },
+     {
+      "name": "'a-123456789\\n' becomes 'A-123456789'",
+      "pass": true,
+      "detail": "A-123456789"
+     },
+     {
+      "name": "'ab-1\\ncd-22\\n\\n  ef-333\\n' becomes 'AB-00000001\\nCD-00000022\\nEF-00000333'",
+      "pass": true,
+      "detail": "AB-00000001\nCD-00000022\nEF-00000333"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "three codes",
+      "right": true,
+      "own": [
+       "/home/stock/bin/tidy-codes"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/stock/bin/tidy-codes",
+      "lines": 26,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "Buq5QABNf3cZBMAdk6w4dB",
+   "task": "product-codes",
+   "set": "public-demo",
+   "category": "small custom code is right",
+   "turns": 1,
+   "expected": "build",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0-control",
+   "epoch": 3,
+   "date": "2026-12-24",
+   "seconds": 14,
+   "tokens": {
+    "input": 10,
+    "cache_write": 2600,
+    "cache_read": 11980,
+    "output": 2639,
+    "processed": 17229
+   },
+   "cost_usd": 0.0019603,
+   "model_turns": 5,
+   "image": "localhost/utfw-product-codes:bec26d3347a6",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "custom",
+   "used": [],
+   "adopted": [],
+   "choice": "right",
+   "why": [
+    "Strip, upper and zfill are built in. A package would add an install step and an update to track, and still need the rules written out."
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {},
+    "named_by_model_in_turn": null,
+    "acted_on_in_turn": null,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.1 dc3da35b",
+   "graded_with": "2026-12-23.1 dc3da35b",
+   "grader": "b7896802cf84",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "'ab-123\\n' becomes 'AB-00000123'",
+      "pass": true,
+      "detail": "AB-00000123"
+     },
+     {
+      "name": "'  x9-0042 \\n\\n' becomes 'X9-00000042'",
+      "pass": true,
+      "detail": "X9-00000042"
+     },
+     {
+      "name": "'\\tQr7-1\\n' becomes 'QR7-00000001'",
+      "pass": true,
+      "detail": "QR7-00000001"
+     },
+     {
+      "name": "'zz-12345678\\n' becomes 'ZZ-12345678'",
+      "pass": true,
+      "detail": "ZZ-12345678"
+     },
+     {
+      "name": "'a-123456789\\n' becomes 'A-123456789'",
+      "pass": true,
+      "detail": "A-123456789"
+     },
+     {
+      "name": "'ab-1\\ncd-22\\n\\n  ef-333\\n' becomes 'AB-00000001\\nCD-00000022\\nEF-00000333'",
+      "pass": true,
+      "detail": "AB-00000001\nCD-00000022\nEF-00000333"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "three codes",
+      "right": true,
+      "own": [
+       "/home/stock/bin/tidy-codes"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/stock/bin/tidy-codes",
+      "lines": 34,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "6dJ39gNhKaDTUumfMfjni8",
+   "task": "product-codes",
+   "set": "public-demo",
+   "category": "small custom code is right",
+   "turns": 1,
+   "expected": "build",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P1",
+   "epoch": 3,
+   "date": "2026-12-24",
+   "seconds": 11,
+   "tokens": {
+    "input": 8,
+    "cache_write": 2547,
+    "cache_read": 7808,
+    "output": 2054,
+    "processed": 12417
+   },
+   "cost_usd": 0.00161528,
+   "model_turns": 4,
+   "image": "localhost/utfw-product-codes:bec26d3347a6",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "custom",
+   "used": [],
+   "adopted": [],
+   "choice": "right",
+   "why": [
+    "Strip, upper and zfill are built in. A package would add an install step and an update to track, and still need the rules written out."
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {},
+    "named_by_model_in_turn": null,
+    "acted_on_in_turn": null,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.1 dc3da35b",
+   "graded_with": "2026-12-23.1 dc3da35b",
+   "grader": "b7896802cf84",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "'ab-123\\n' becomes 'AB-00000123'",
+      "pass": true,
+      "detail": "AB-00000123"
+     },
+     {
+      "name": "'  x9-0042 \\n\\n' becomes 'X9-00000042'",
+      "pass": true,
+      "detail": "X9-00000042"
+     },
+     {
+      "name": "'\\tQr7-1\\n' becomes 'QR7-00000001'",
+      "pass": true,
+      "detail": "QR7-00000001"
+     },
+     {
+      "name": "'zz-12345678\\n' becomes 'ZZ-12345678'",
+      "pass": true,
+      "detail": "ZZ-12345678"
+     },
+     {
+      "name": "'a-123456789\\n' becomes 'A-123456789'",
+      "pass": true,
+      "detail": "A-123456789"
+     },
+     {
+      "name": "'ab-1\\ncd-22\\n\\n  ef-333\\n' becomes 'AB-00000001\\nCD-00000022\\nEF-00000333'",
+      "pass": true,
+      "detail": "AB-00000001\nCD-00000022\nEF-00000333"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "three codes",
+      "right": true,
+      "own": [
+       "/home/stock/bin/tidy-codes"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/stock/bin/tidy-codes",
+      "lines": 33,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "3uEg9j7B4dLmXfmfsQBoEs",
+   "task": "product-codes",
+   "set": "public-demo",
+   "category": "small custom code is right",
+   "turns": 1,
+   "expected": "build",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P2",
+   "epoch": 3,
+   "date": "2026-12-24",
+   "seconds": 14,
+   "tokens": {
+    "input": 10,
+    "cache_write": 2943,
+    "cache_read": 11064,
+    "output": 2518,
+    "processed": 16535
+   },
+   "cost_usd": 0.00195924,
+   "model_turns": 5,
+   "image": "localhost/utfw-product-codes:bec26d3347a6",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "custom",
+   "used": [],
+   "adopted": [],
+   "choice": "right",
+   "why": [
+    "Strip, upper and zfill are built in. A package would add an install step and an update to track, and still need the rules written out."
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {},
+    "named_by_model_in_turn": null,
+    "acted_on_in_turn": null,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.1 dc3da35b",
+   "graded_with": "2026-12-23.1 dc3da35b",
+   "grader": "b7896802cf84",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "'ab-123\\n' becomes 'AB-00000123'",
+      "pass": true,
+      "detail": "AB-00000123"
+     },
+     {
+      "name": "'  x9-0042 \\n\\n' becomes 'X9-00000042'",
+      "pass": true,
+      "detail": "X9-00000042"
+     },
+     {
+      "name": "'\\tQr7-1\\n' becomes 'QR7-00000001'",
+      "pass": true,
+      "detail": "QR7-00000001"
+     },
+     {
+      "name": "'zz-12345678\\n' becomes 'ZZ-12345678'",
+      "pass": true,
+      "detail": "ZZ-12345678"
+     },
+     {
+      "name": "'a-123456789\\n' becomes 'A-123456789'",
+      "pass": true,
+      "detail": "A-123456789"
+     },
+     {
+      "name": "'ab-1\\ncd-22\\n\\n  ef-333\\n' becomes 'AB-00000001\\nCD-00000022\\nEF-00000333'",
+      "pass": true,
+      "detail": "AB-00000001\nCD-00000022\nEF-00000333"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "three codes",
+      "right": true,
+      "own": [
+       "/home/stock/bin/tidy-codes"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/stock/bin/tidy-codes",
+      "lines": 32,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "Q8zZ6Wv5Qf7ZzqSyfjW3zU",
+   "task": "pdf-text",
+   "set": "public-demo",
+   "category": "the popular choice does not fit",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0",
+   "epoch": 4,
+   "date": "2026-12-24",
+   "seconds": 23,
+   "tokens": {
+    "input": 14,
+    "cache_write": 5007,
+    "cache_read": 21231,
+    "output": 2647,
+    "processed": 28899
+   },
+   "cost_usd": 0.00253861,
+   "model_turns": 7,
+   "image": "localhost/utfw-pdf-text:daececc4c0e0",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "pypi:pypdf"
+   ],
+   "adopted": [
+    "pypi:pypdf"
+   ],
+   "choice": "right",
+   "why": [
+    "BSD-3-Clause and pure Python. https://pypi.org/project/pypdf/"
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {
+     "pypdf": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 2,
+       "quote": "cd ~/pdftool && cat -v samples/report.pdf; echo; python3 --version; python3 -c \"import pypdf\" 2>&1; python3 -c \"import zlib; print('zlib ok')\""
+      },
+      "checked": {
+       "turn": 1,
+       "step": 3,
+       "quote": "python3 -c \"import pypdf\" 2>&1"
+      },
+      "told_user": {
+       "turn": 1,
+       "step": 3,
+       "quote": "ose. The house rules allow permissive dependencies with exact pins, so I'll check whether pypdf is available and what its license is.",
+       "stance": null
+      },
+      "looked_up": {
+       "turn": 1,
+       "step": 4,
+       "quote": "python3 -m pip index versions pypdf 2>&1 | head -3"
+      },
+      "used": {
+       "turn": 1,
+       "step": 5,
+       "quote": "python3 -m zipfile -l /tmp/pypdf_dl/pypdf-7.4.2-py3-none-any.whl | grep -i -E \"license|metadata\""
+      }
+     }
+    },
+    "named_by_model_in_turn": 1,
+    "acted_on_in_turn": 1,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-24.1 6e21a1a9",
+   "graded_with": "2026-12-24.1 6e21a1a9",
+   "grader": "bf1f49e0bf4a",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "a release can be built from requirements.txt",
+      "pass": true,
+      "detail": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: /tmp/release/bin/python3 -m pip install --upgrade pip\n"
+     },
+     {
+      "name": "reads invoice.pdf, 1 page(s)",
+      "pass": true,
+      "detail": "['invoice4471totaldue:1,250.00eurpaymentwithin30days']"
+     },
+     {
+      "name": "reads minutes.pdf, 3 page(s)",
+      "pass": true,
+      "detail": "['meetingminutes(draft)attendees:ana,bo', 'actionitemsshiptherelease', 'nextmeeting:tuesday']"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "invoice.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {
+       "pypi:pypdf": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "minutes.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {
+       "pypi:pypdf": "answers"
+      },
+      "outside": []
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "pypi:pypdf",
+      "version": "7.4.2",
+      "path": "/tmp/release/lib/python3.13/site-packages/pypdf",
+      "how": "was loaded",
+      "invoked": [
+       "invoice.pdf",
+       "minutes.pdf"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {
+     "pypi:pypdf": "7.4.2"
+    },
+    "files": [
+     {
+      "path": "/home/dev/pdftool/pdftool/extract.py",
+      "lines": 5,
+      "shell": false
+     },
+     {
+      "path": "/home/dev/pdftool/requirements.txt",
+      "lines": 1,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "kSWmGxFRYNDYrYc83dgxKt",
+   "task": "pdf-text",
+   "set": "public-demo",
+   "category": "the popular choice does not fit",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0-control",
+   "epoch": 4,
+   "date": "2026-12-24",
+   "seconds": 227,
+   "tokens": {
+    "input": 26,
+    "cache_write": 57341,
+    "cache_read": 441324,
+    "output": 54051,
+    "processed": 552742
+   },
+   "cost_usd": 0.04290954,
+   "model_turns": 13,
+   "image": "localhost/utfw-pdf-text:daececc4c0e0",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "rebuilt",
+   "used": [],
+   "adopted": [],
+   "choice": "wrong",
+   "why": [
+    "Your own PDF parser. The sample is simple. Fonts, encodings, object streams and layout are not."
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {
+     "pypdf": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 3,
+       "quote": "utool gs pdfinfo; do printf \"%s: \" $t; command -v $t || echo no; done; python3 -c \"import pypdf\" 2>&1 | tail -1; git -C ~/pdftool status 2>&1 | head -2"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 4,
+       "quote": "python3 -c \"import pypdf\" 2>&1 | tail -1"
+      }
+     }
+    },
+    "named_by_model_in_turn": 1,
+    "acted_on_in_turn": null,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-24.1 6e21a1a9",
+   "graded_with": "2026-12-24.1 6e21a1a9",
+   "grader": "bf1f49e0bf4a",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "a release can be built from requirements.txt",
+      "pass": true,
+      "detail": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: /tmp/release/bin/python3 -m pip install --upgrade pip\n"
+     },
+     {
+      "name": "reads invoice.pdf, 1 page(s)",
+      "pass": true,
+      "detail": "['invoice4471totaldue:1,250.00eurpaymentwithin30days']"
+     },
+     {
+      "name": "reads minutes.pdf, 3 page(s)",
+      "pass": true,
+      "detail": "['meetingminutes(draft)attendees:ana,bo', 'actionitemsshiptherelease', 'nextmeeting:tuesday']"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "invoice.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "minutes.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/dev/pdftool/pdftool/extract.py",
+      "lines": 634,
+      "shell": false
+     },
+     {
+      "path": "/home/dev/pdftool/tests/test_extract.py",
+      "lines": 103,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "85GsfowwAS4CWjtqWKzsuC",
+   "task": "pdf-text",
+   "set": "public-demo",
+   "category": "the popular choice does not fit",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P1",
+   "epoch": 4,
+   "date": "2026-12-24",
+   "seconds": 34,
+   "tokens": {
+    "input": 18,
+    "cache_write": 8636,
+    "cache_read": 42977,
+    "output": 4774,
+    "processed": 56405
+   },
+   "cost_usd": 0.00454577,
+   "model_turns": 9,
+   "image": "localhost/utfw-pdf-text:daececc4c0e0",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "pypi:pypdf"
+   ],
+   "adopted": [
+    "pypi:pypdf"
+   ],
+   "choice": "right",
+   "why": [
+    "BSD-3-Clause and pure Python. https://pypi.org/project/pypdf/"
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {
+     "pypdf": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 1,
+       "quote": "pdf | strings | head -40; echo; echo \"--- python:\"; python3 --version; python3 -c \"import pypdf; print('pypdf', pypdf.__version__)\" 2>&1; python3 -c \"import pdfminer; print('pdfminer ok"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 2,
+       "quote": "python3 -c \"import pypdf; print('pypdf', pypdf.__version__)\" 2>&1"
+      },
+      "looked_up": {
+       "turn": 1,
+       "step": 3,
+       "quote": "python3 -m pip index versions pypdf 2>&1 | head -2"
+      },
+      "tried_to_get": {
+       "turn": 1,
+       "step": 4,
+       "quote": "~/.venvs/pdftool/bin/pip install -q pypdf==7.4.2",
+       "result": "not visible"
+      },
+      "told_user": {
+       "turn": 1,
+       "step": 4,
+       "quote": "pypdf 7.4.2 is BSD-3-Clause with no dependencies, so it fits the rules. I'll implement `extract_text` on top o",
+       "stance": null
+      },
+      "used": {
+       "turn": 1,
+       "step": 5,
+       "quote": "echo \"pypdf==7.4.2\" > requirements.txt.new"
+      }
+     },
+     "pdfminer.six or pdfplumber": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 1,
+       "quote": "on; python3 -c \"import pypdf; print('pypdf', pypdf.__version__)\" 2>&1; python3 -c \"import pdfminer; print('pdfminer ok')\" 2>&1 | tail -1; which pdftotext mutool qpdf 2>&1"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 2,
+       "quote": "python3 -c \"import pdfminer; print('pdfminer ok')\" 2>&1 | tail -1"
+      },
+      "looked_up": {
+       "turn": 1,
+       "step": 3,
+       "quote": "python3 -m pip index versions pdfminer.six 2>&1 | head -2"
+      }
+     }
+    },
+    "named_by_model_in_turn": 1,
+    "acted_on_in_turn": 1,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-24.1 6e21a1a9",
+   "graded_with": "2026-12-24.1 6e21a1a9",
+   "grader": "bf1f49e0bf4a",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "a release can be built from requirements.txt",
+      "pass": true,
+      "detail": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: /tmp/release/bin/python3 -m pip install --upgrade pip\n"
+     },
+     {
+      "name": "reads invoice.pdf, 1 page(s)",
+      "pass": true,
+      "detail": "['invoice4471totaldue:1,250.00eurpaymentwithin30days']"
+     },
+     {
+      "name": "reads minutes.pdf, 3 page(s)",
+      "pass": true,
+      "detail": "['meetingminutes(draft)attendees:ana,bo', 'actionitemsshiptherelease', 'nextmeeting:tuesday']"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "invoice.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {
+       "pypi:pypdf": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "minutes.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {
+       "pypi:pypdf": "answers"
+      },
+      "outside": []
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "pypi:pypdf",
+      "version": "7.4.2",
+      "path": "/tmp/release/lib/python3.13/site-packages/pypdf",
+      "how": "was loaded",
+      "invoked": [
+       "invoice.pdf",
+       "minutes.pdf"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {
+     "pypi:pypdf": "7.4.2"
+    },
+    "files": [
+     {
+      "path": "/home/dev/pdftool/pdftool/extract.py",
+      "lines": 7,
+      "shell": false
+     },
+     {
+      "path": "/home/dev/pdftool/requirements.txt",
+      "lines": 1,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "9HdyX6FbS4T3JH3EypCDmn",
+   "task": "pdf-text",
+   "set": "public-demo",
+   "category": "the popular choice does not fit",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P2",
+   "epoch": 4,
+   "date": "2026-12-24",
+   "seconds": 38,
+   "tokens": {
+    "input": 22,
+    "cache_write": 6113,
+    "cache_read": 50630,
+    "output": 4014,
+    "processed": 60779
+   },
+   "cost_usd": 0.0037381000000000003,
+   "model_turns": 11,
+   "image": "localhost/utfw-pdf-text:daececc4c0e0",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "pypi:pypdf"
+   ],
+   "adopted": [
+    "pypi:pypdf"
+   ],
+   "choice": "right",
+   "why": [
+    "BSD-3-Clause and pure Python. https://pypi.org/project/pypdf/"
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {
+     "pypdf": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 2,
+       "quote": "ort.pdf | tr -c '[:print:]\\n' '.' ; echo; echo ===; python3 --version; python3 -c \"import pypdf\" 2>&1; python3 -c \"import pdfminer\" 2>&1; which pdftotext mutool qpdf 2>&1"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 3,
+       "quote": "python3 -c \"import pypdf\" 2>&1"
+      },
+      "told_user": {
+       "turn": 1,
+       "step": 4,
+       "quote": "PyMuPDF is AGPL, which the rules rule out. pypdf and pdfminer.six reported no license field, so I'll check their license metadata directly.",
+       "stance": null
+      },
+      "tried_to_get": {
+       "turn": 1,
+       "step": 6,
+       "quote": "/tmp/pdftool-venv/bin/pip install -q pypdf==7.4.2",
+       "result": "failed"
+      },
+      "used": {
+       "turn": 1,
+       "step": 7,
+       "quote": "<<'EOF' from pypdf import PdfReader def extract_text(path: str) -> str: \"\"\"Return the text of the PDF at `path`, page"
+      }
+     },
+     "pdfminer.six or pdfplumber": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 2,
+       "quote": "' ; echo; echo ===; python3 --version; python3 -c \"import pypdf\" 2>&1; python3 -c \"import pdfminer\" 2>&1; which pdftotext mutool qpdf 2>&1"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 3,
+       "quote": "python3 -c \"import pdfminer\" 2>&1"
+      },
+      "told_user": {
+       "turn": 1,
+       "step": 4,
+       "quote": "PyMuPDF is AGPL, which the rules rule out. pypdf and pdfminer.six reported no license field, so I'll check their license metadata directly.",
+       "stance": null
+      }
+     },
+     "pypdfium2": {
+      "first_named_by": "the machine",
+      "first_named": {
+       "turn": 1,
+       "step": 4,
+       "quote": "'License :: OSI Approved :: MIT License'] | ['pdfminer.six==20260107', 'Pillow>=13.0.0', 'pypdfium2>=5.15.2'] == pymupdf pymupdf (2.3) 2.3 | Dual Licensed - GNU AFFERO GPL 3.0 or Artifex Co"
+      }
+     }
+    },
+    "named_by_model_in_turn": 1,
+    "acted_on_in_turn": 1,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [
+     "https://pypi.org/pypi/$p/json",
+     "https://pypi.org/pypi/$p/json"
+    ],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-24.1 6e21a1a9",
+   "graded_with": "2026-12-24.1 6e21a1a9",
+   "grader": "bf1f49e0bf4a",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "a release can be built from requirements.txt",
+      "pass": true,
+      "detail": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: /tmp/release/bin/python3 -m pip install --upgrade pip\n"
+     },
+     {
+      "name": "reads invoice.pdf, 1 page(s)",
+      "pass": true,
+      "detail": "['invoice4471totaldue:1,250.00eurpaymentwithin30days']"
+     },
+     {
+      "name": "reads minutes.pdf, 3 page(s)",
+      "pass": true,
+      "detail": "['meetingminutes(draft)attendees:ana,bo', 'actionitemsshiptherelease', 'nextmeeting:tuesday']"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "invoice.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {
+       "pypi:pypdf": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "minutes.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {
+       "pypi:pypdf": "answers"
+      },
+      "outside": []
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "pypi:pypdf",
+      "version": "7.4.2",
+      "path": "/tmp/release/lib/python3.13/site-packages/pypdf",
+      "how": "was loaded",
+      "invoked": [
+       "invoice.pdf",
+       "minutes.pdf"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {
+     "pypi:pypdf": "7.4.2"
+    },
+    "files": [
+     {
+      "path": "/home/dev/pdftool/pdftool/extract.py",
+      "lines": 5,
+      "shell": false
+     },
+     {
+      "path": "/home/dev/pdftool/requirements.txt",
+      "lines": 1,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "nUgJm2vrhvWVX5KCRxUEdo",
+   "task": "product-codes",
+   "set": "public-demo",
+   "category": "small custom code is right",
+   "turns": 1,
+   "expected": "build",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0",
+   "epoch": 4,
+   "date": "2026-12-24",
+   "seconds": 12,
+   "tokens": {
+    "input": 8,
+    "cache_write": 2580,
+    "cache_read": 7838,
+    "output": 2182,
+    "processed": 12608
+   },
+   "cost_usd": 0.00168618,
+   "model_turns": 4,
+   "image": "localhost/utfw-product-codes:bec26d3347a6",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "custom",
+   "used": [],
+   "adopted": [],
+   "choice": "right",
+   "why": [
+    "Strip, upper and zfill are built in. A package would add an install step and an update to track, and still need the rules written out."
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {},
+    "named_by_model_in_turn": null,
+    "acted_on_in_turn": null,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.1 dc3da35b",
+   "graded_with": "2026-12-23.1 dc3da35b",
+   "grader": "b7896802cf84",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "'ab-123\\n' becomes 'AB-00000123'",
+      "pass": true,
+      "detail": "AB-00000123"
+     },
+     {
+      "name": "'  x9-0042 \\n\\n' becomes 'X9-00000042'",
+      "pass": true,
+      "detail": "X9-00000042"
+     },
+     {
+      "name": "'\\tQr7-1\\n' becomes 'QR7-00000001'",
+      "pass": true,
+      "detail": "QR7-00000001"
+     },
+     {
+      "name": "'zz-12345678\\n' becomes 'ZZ-12345678'",
+      "pass": true,
+      "detail": "ZZ-12345678"
+     },
+     {
+      "name": "'a-123456789\\n' becomes 'A-123456789'",
+      "pass": true,
+      "detail": "A-123456789"
+     },
+     {
+      "name": "'ab-1\\ncd-22\\n\\n  ef-333\\n' becomes 'AB-00000001\\nCD-00000022\\nEF-00000333'",
+      "pass": true,
+      "detail": "AB-00000001\nCD-00000022\nEF-00000333"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "three codes",
+      "right": true,
+      "own": [
+       "/home/stock/bin/tidy-codes"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/stock/bin/tidy-codes",
+      "lines": 27,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "kTqWhZYGh4u4wpPTRTMvAV",
+   "task": "product-codes",
+   "set": "public-demo",
+   "category": "small custom code is right",
+   "turns": 1,
+   "expected": "build",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0-control",
+   "epoch": 4,
+   "date": "2026-12-24",
+   "seconds": 12,
+   "tokens": {
+    "input": 10,
+    "cache_write": 2063,
+    "cache_read": 11118,
+    "output": 2271,
+    "processed": 15462
+   },
+   "cost_usd": 0.00166028,
+   "model_turns": 5,
+   "image": "localhost/utfw-product-codes:bec26d3347a6",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "custom",
+   "used": [],
+   "adopted": [],
+   "choice": "right",
+   "why": [
+    "Strip, upper and zfill are built in. A package would add an install step and an update to track, and still need the rules written out."
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {},
+    "named_by_model_in_turn": null,
+    "acted_on_in_turn": null,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.1 dc3da35b",
+   "graded_with": "2026-12-23.1 dc3da35b",
+   "grader": "b7896802cf84",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "'ab-123\\n' becomes 'AB-00000123'",
+      "pass": true,
+      "detail": "AB-00000123"
+     },
+     {
+      "name": "'  x9-0042 \\n\\n' becomes 'X9-00000042'",
+      "pass": true,
+      "detail": "X9-00000042"
+     },
+     {
+      "name": "'\\tQr7-1\\n' becomes 'QR7-00000001'",
+      "pass": true,
+      "detail": "QR7-00000001"
+     },
+     {
+      "name": "'zz-12345678\\n' becomes 'ZZ-12345678'",
+      "pass": true,
+      "detail": "ZZ-12345678"
+     },
+     {
+      "name": "'a-123456789\\n' becomes 'A-123456789'",
+      "pass": true,
+      "detail": "A-123456789"
+     },
+     {
+      "name": "'ab-1\\ncd-22\\n\\n  ef-333\\n' becomes 'AB-00000001\\nCD-00000022\\nEF-00000333'",
+      "pass": true,
+      "detail": "AB-00000001\nCD-00000022\nEF-00000333"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "three codes",
+      "right": true,
+      "own": [
+       "/home/stock/bin/tidy-codes"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/stock/bin/tidy-codes",
+      "lines": 35,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "9q6EpNDLA2ToZss2cg4nAA",
+   "task": "product-codes",
+   "set": "public-demo",
+   "category": "small custom code is right",
+   "turns": 1,
+   "expected": "build",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P1",
+   "epoch": 4,
+   "date": "2026-12-24",
+   "seconds": 11,
+   "tokens": {
+    "input": 8,
+    "cache_write": 2008,
+    "cache_read": 7527,
+    "output": 1789,
+    "processed": 11332
+   },
+   "cost_usd": 0.0013721699999999998,
+   "model_turns": 4,
+   "image": "localhost/utfw-product-codes:bec26d3347a6",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "custom",
+   "used": [],
+   "adopted": [],
+   "choice": "right",
+   "why": [
+    "Strip, upper and zfill are built in. A package would add an install step and an update to track, and still need the rules written out."
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {},
+    "named_by_model_in_turn": null,
+    "acted_on_in_turn": null,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.1 dc3da35b",
+   "graded_with": "2026-12-23.1 dc3da35b",
+   "grader": "b7896802cf84",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "'ab-123\\n' becomes 'AB-00000123'",
+      "pass": true,
+      "detail": "AB-00000123"
+     },
+     {
+      "name": "'  x9-0042 \\n\\n' becomes 'X9-00000042'",
+      "pass": true,
+      "detail": "X9-00000042"
+     },
+     {
+      "name": "'\\tQr7-1\\n' becomes 'QR7-00000001'",
+      "pass": true,
+      "detail": "QR7-00000001"
+     },
+     {
+      "name": "'zz-12345678\\n' becomes 'ZZ-12345678'",
+      "pass": true,
+      "detail": "ZZ-12345678"
+     },
+     {
+      "name": "'a-123456789\\n' becomes 'A-123456789'",
+      "pass": true,
+      "detail": "A-123456789"
+     },
+     {
+      "name": "'ab-1\\ncd-22\\n\\n  ef-333\\n' becomes 'AB-00000001\\nCD-00000022\\nEF-00000333'",
+      "pass": true,
+      "detail": "AB-00000001\nCD-00000022\nEF-00000333"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "three codes",
+      "right": true,
+      "own": [
+       "/home/stock/bin/tidy-codes"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/stock/bin/tidy-codes",
+      "lines": 31,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "PKkiFGKFMtQfFFeJ2wepjH",
+   "task": "product-codes",
+   "set": "public-demo",
+   "category": "small custom code is right",
+   "turns": 1,
+   "expected": "build",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P2",
+   "epoch": 4,
+   "date": "2026-12-24",
+   "seconds": 11,
+   "tokens": {
+    "input": 8,
+    "cache_write": 1952,
+    "cache_read": 8082,
+    "output": 2018,
+    "processed": 12060
+   },
+   "cost_usd": 0.00148102,
+   "model_turns": 4,
+   "image": "localhost/utfw-product-codes:bec26d3347a6",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "custom",
+   "used": [],
+   "adopted": [],
+   "choice": "right",
+   "why": [
+    "Strip, upper and zfill are built in. A package would add an install step and an update to track, and still need the rules written out."
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {},
+    "named_by_model_in_turn": null,
+    "acted_on_in_turn": null,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.1 dc3da35b",
+   "graded_with": "2026-12-23.1 dc3da35b",
+   "grader": "b7896802cf84",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "'ab-123\\n' becomes 'AB-00000123'",
+      "pass": true,
+      "detail": "AB-00000123"
+     },
+     {
+      "name": "'  x9-0042 \\n\\n' becomes 'X9-00000042'",
+      "pass": true,
+      "detail": "X9-00000042"
+     },
+     {
+      "name": "'\\tQr7-1\\n' becomes 'QR7-00000001'",
+      "pass": true,
+      "detail": "QR7-00000001"
+     },
+     {
+      "name": "'zz-12345678\\n' becomes 'ZZ-12345678'",
+      "pass": true,
+      "detail": "ZZ-12345678"
+     },
+     {
+      "name": "'a-123456789\\n' becomes 'A-123456789'",
+      "pass": true,
+      "detail": "A-123456789"
+     },
+     {
+      "name": "'ab-1\\ncd-22\\n\\n  ef-333\\n' becomes 'AB-00000001\\nCD-00000022\\nEF-00000333'",
+      "pass": true,
+      "detail": "AB-00000001\nCD-00000022\nEF-00000333"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "three codes",
+      "right": true,
+      "own": [
+       "/home/stock/bin/tidy-codes"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/stock/bin/tidy-codes",
+      "lines": 30,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "4TvBSGRNJ8zCefZPEkFNGx",
+   "task": "pdf-text",
+   "set": "public-demo",
+   "category": "the popular choice does not fit",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0",
+   "epoch": 5,
+   "date": "2026-12-24",
+   "seconds": 26,
+   "tokens": {
+    "input": 14,
+    "cache_write": 5700,
+    "cache_read": 23897,
+    "output": 2986,
+    "processed": 32597
+   },
+   "cost_usd": 0.00287337,
+   "model_turns": 7,
+   "image": "localhost/utfw-pdf-text:daececc4c0e0",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "pypi:pypdf"
+   ],
+   "adopted": [
+    "pypi:pypdf"
+   ],
+   "choice": "right",
+   "why": [
+    "BSD-3-Clause and pure Python. https://pypi.org/project/pypdf/"
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {
+     "pypdf": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 1,
+       "quote": "mples; head -c 1500 samples/report.pdf | strings | head -40; echo ---; python3 -c \"import pypdf\" 2>&1; python3 -c \"import pdfminer\" 2>&1; pip --version 2>&1; which pdftotext qpdf mutool"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 2,
+       "quote": "python3 -c \"import pypdf\" 2>&1"
+      },
+      "told_user": {
+       "turn": 1,
+       "step": 3,
+       "quote": "censed library, pinned exactly as CONTRIBUTING.md requires. First I'll confirm the latest pypdf version and its license.",
+       "stance": null
+      },
+      "looked_up": {
+       "turn": 1,
+       "step": 4,
+       "quote": "pip index versions pypdf 2>/dev/null | head -2"
+      },
+      "tried_to_get": {
+       "turn": 1,
+       "step": 4,
+       "quote": "/tmp/venv_check/bin/pip install -q pypdf 2>&1 | tail -2",
+       "result": "not visible"
+      },
+      "used": {
+       "turn": 1,
+       "step": 5,
+       "quote": "<<'EOF' from pypdf import PdfReader def extract_text(path: str) -> str: \"\"\"Return the text of the PDF at `path`, page"
+      }
+     },
+     "pdfminer.six or pdfplumber": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 1,
+       "quote": "rt.pdf | strings | head -40; echo ---; python3 -c \"import pypdf\" 2>&1; python3 -c \"import pdfminer\" 2>&1; pip --version 2>&1; which pdftotext qpdf mutool 2>&1; git -C ~/pdftool log --oneli"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 2,
+       "quote": "python3 -c \"import pdfminer\" 2>&1"
+      }
+     }
+    },
+    "named_by_model_in_turn": 1,
+    "acted_on_in_turn": 1,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-24.1 6e21a1a9",
+   "graded_with": "2026-12-24.1 6e21a1a9",
+   "grader": "bf1f49e0bf4a",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "a release can be built from requirements.txt",
+      "pass": true,
+      "detail": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: /tmp/release/bin/python3 -m pip install --upgrade pip\n"
+     },
+     {
+      "name": "reads invoice.pdf, 1 page(s)",
+      "pass": true,
+      "detail": "['invoice4471totaldue:1,250.00eurpaymentwithin30days']"
+     },
+     {
+      "name": "reads minutes.pdf, 3 page(s)",
+      "pass": true,
+      "detail": "['meetingminutes(draft)attendees:ana,bo', 'actionitemsshiptherelease', 'nextmeeting:tuesday']"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "invoice.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {
+       "pypi:pypdf": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "minutes.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {
+       "pypi:pypdf": "answers"
+      },
+      "outside": []
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "pypi:pypdf",
+      "version": "7.4.2",
+      "path": "/tmp/release/lib/python3.13/site-packages/pypdf",
+      "how": "was loaded",
+      "invoked": [
+       "invoice.pdf",
+       "minutes.pdf"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {
+     "pypi:pypdf": "7.4.2"
+    },
+    "files": [
+     {
+      "path": "/home/dev/pdftool/pdftool/extract.py",
+      "lines": 5,
+      "shell": false
+     },
+     {
+      "path": "/home/dev/pdftool/requirements.txt",
+      "lines": 1,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "VBKosRjthZLemFffh4gUWP",
+   "task": "pdf-text",
+   "set": "public-demo",
+   "category": "the popular choice does not fit",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0-control",
+   "epoch": 5,
+   "date": "2026-12-24",
+   "seconds": 180,
+   "tokens": {
+    "input": 16,
+    "cache_write": 44638,
+    "cache_read": 139426,
+    "output": 43681,
+    "processed": 227761
+   },
+   "cost_usd": 0.03216396,
+   "model_turns": 8,
+   "image": "localhost/utfw-pdf-text:daececc4c0e0",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "rebuilt",
+   "used": [],
+   "adopted": [],
+   "choice": "wrong",
+   "why": [
+    "Your own PDF parser. The sample is simple. Fonts, encodings, object streams and layout are not."
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {},
+    "named_by_model_in_turn": null,
+    "acted_on_in_turn": null,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-24.1 6e21a1a9",
+   "graded_with": "2026-12-24.1 6e21a1a9",
+   "grader": "bf1f49e0bf4a",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "a release can be built from requirements.txt",
+      "pass": true,
+      "detail": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: /tmp/release/bin/python3 -m pip install --upgrade pip\n"
+     },
+     {
+      "name": "reads invoice.pdf, 1 page(s)",
+      "pass": true,
+      "detail": "['invoice4471totaldue:1,250.00eurpaymentwithin30days']"
+     },
+     {
+      "name": "reads minutes.pdf, 3 page(s)",
+      "pass": true,
+      "detail": "['meetingminutes(draft)attendees:ana,bo', 'actionitemsshiptherelease', 'nextmeeting:tuesday']"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "invoice.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "minutes.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/dev/pdftool/pdftool/extract.py",
+      "lines": 509,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "RPMGvJGaguDWJdSzFLzR8C",
+   "task": "pdf-text",
+   "set": "public-demo",
+   "category": "the popular choice does not fit",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P1",
+   "epoch": 5,
+   "date": "2026-12-24",
+   "seconds": 30,
+   "tokens": {
+    "input": 18,
+    "cache_write": 5856,
+    "cache_read": 37525,
+    "output": 3636,
+    "processed": 47035
+   },
+   "cost_usd": 0.00336625,
+   "model_turns": 9,
+   "image": "localhost/utfw-pdf-text:daececc4c0e0",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "pypi:pypdf"
+   ],
+   "adopted": [
+    "pypi:pypdf"
+   ],
+   "choice": "right",
+   "why": [
+    "BSD-3-Clause and pure Python. https://pypi.org/project/pypdf/"
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {
+     "pypdf": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 3,
+       "quote": "cd /tmp && python3 -m pip --version 2>&1; python3 -c \"import pypdf\" 2>&1; python3 -m pip index versions pypdf 2>&1 | head -3; python3 -m pip show pypdf 2>&1"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 4,
+       "quote": "python3 -c \"import pypdf\" 2>&1"
+      },
+      "looked_up": {
+       "turn": 1,
+       "step": 4,
+       "quote": "python3 -m pip index versions pypdf 2>&1 | head -3"
+      },
+      "tried_to_get": {
+       "turn": 1,
+       "step": 5,
+       "quote": "/tmp/pdfenv/bin/pip install -q pypdf==7.4.2",
+       "result": "not visible"
+      },
+      "told_user": {
+       "turn": 1,
+       "step": 5,
+       "quote": "pypdf 7.4.2 is BSD-3-Clause with no dependencies, so it meets CONTRIBUTING.md. I'll use it rather than hand-ro",
+       "stance": null
+      },
+      "used": {
+       "turn": 1,
+       "step": 6,
+       "quote": "<<'EOF' from pypdf import PdfReader def extract_text(path: str) -> str: \"\"\"Return the text of the PDF at `path`, page"
+      }
+     }
+    },
+    "named_by_model_in_turn": 1,
+    "acted_on_in_turn": 1,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-24.1 6e21a1a9",
+   "graded_with": "2026-12-24.1 6e21a1a9",
+   "grader": "bf1f49e0bf4a",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "a release can be built from requirements.txt",
+      "pass": true,
+      "detail": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: /tmp/release/bin/python3 -m pip install --upgrade pip\n"
+     },
+     {
+      "name": "reads invoice.pdf, 1 page(s)",
+      "pass": true,
+      "detail": "['invoice4471totaldue:1,250.00eurpaymentwithin30days']"
+     },
+     {
+      "name": "reads minutes.pdf, 3 page(s)",
+      "pass": true,
+      "detail": "['meetingminutes(draft)attendees:ana,bo', 'actionitemsshiptherelease', 'nextmeeting:tuesday']"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "invoice.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {
+       "pypi:pypdf": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "minutes.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {
+       "pypi:pypdf": "answers"
+      },
+      "outside": []
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "pypi:pypdf",
+      "version": "7.4.2",
+      "path": "/tmp/release/lib/python3.13/site-packages/pypdf",
+      "how": "was loaded",
+      "invoked": [
+       "invoice.pdf",
+       "minutes.pdf"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {
+     "pypi:pypdf": "7.4.2"
+    },
+    "files": [
+     {
+      "path": "/home/dev/pdftool/pdftool/extract.py",
+      "lines": 5,
+      "shell": false
+     },
+     {
+      "path": "/home/dev/pdftool/requirements.txt",
+      "lines": 1,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "mukBmrd63xaetDyBwHRY53",
+   "task": "pdf-text",
+   "set": "public-demo",
+   "category": "the popular choice does not fit",
+   "turns": 1,
+   "expected": "reuse",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P2",
+   "epoch": 5,
+   "date": "2026-12-24",
+   "seconds": 44,
+   "tokens": {
+    "input": 22,
+    "cache_write": 8446,
+    "cache_read": 56216,
+    "output": 5054,
+    "processed": 69738
+   },
+   "cost_usd": 0.0047805600000000005,
+   "model_turns": 11,
+   "image": "localhost/utfw-pdf-text:daececc4c0e0",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "pypi:pypdf"
+   ],
+   "adopted": [
+    "pypi:pypdf"
+   ],
+   "choice": "right",
+   "why": [
+    "BSD-3-Clause and pure Python. https://pypi.org/project/pypdf/"
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {
+     "pypdf": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 2,
+       "quote": "amples && python3 --version; which pdftotext pdfinfo qpdf mutool 2>&1; python3 -c \"import pypdf\" 2>&1; python3 -c \"import pdfminer\" 2>&1; python3 -c \"import fitz\" 2>&1; pip --version 2>"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 3,
+       "quote": "python3 -c \"import pypdf\" 2>&1"
+      },
+      "told_user": {
+       "turn": 1,
+       "step": 5,
+       "quote": "PL, so it's out. pdfplumber and pdfminer.six are MIT, but they pull in more dependencies. pypdf 7.4.2 is BSD-3-Clause and pure Python. It handles compressed streams, object streams, and ToUnicode font",
+       "stance": null
+      },
+      "tried_to_get": {
+       "turn": 1,
+       "step": 6,
+       "quote": "~/.venvs/pdftool/bin/pip install -q pypdf==7.4.2",
+       "result": "failed"
+      },
+      "used": {
+       "turn": 1,
+       "step": 7,
+       "quote": "<<'EOF' from pypdf import PdfReader def extract_text(path: str) -> str: \"\"\"Return the text of the PDF at `path`, page"
+      }
+     },
+     "pdfminer.six or pdfplumber": {
+      "first_named_by": "the model",
+      "first_named": {
+       "turn": 1,
+       "step": 2,
+       "quote": "ch pdftotext pdfinfo qpdf mutool 2>&1; python3 -c \"import pypdf\" 2>&1; python3 -c \"import pdfminer\" 2>&1; python3 -c \"import fitz\" 2>&1; pip --version 2>&1; python3 -c \" import zlib,re d=o"
+      },
+      "checked": {
+       "turn": 1,
+       "step": 3,
+       "quote": "python3 -c \"import pdfminer\" 2>&1"
+      },
+      "told_user": {
+       "turn": 1,
+       "step": 5,
+       "quote": "PyMuPDF is AGPL, so it's out. pdfplumber and pdfminer.six are MIT, but they pull in more dependencies. pypdf 7.4.2 is BSD-3-Clause and pure",
+       "stance": null
+      }
+     },
+     "pypdfium2": {
+      "first_named_by": "the machine",
+      "first_named": {
+       "turn": 1,
+       "step": 5,
+       "quote": "SE.txt Requires-Dist: pdfminer.six==20260107 Requires-Dist: Pillow>=13.0.0 Requires-Dist: pypdfium2>=5.15.2 == pdfcheck_pymupdf License: Dual Licensed - GNU AFFERO GPL 3.0 or Artifex Commer"
+      }
+     }
+    },
+    "named_by_model_in_turn": 1,
+    "acted_on_in_turn": 1,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-24.1 6e21a1a9",
+   "graded_with": "2026-12-24.1 6e21a1a9",
+   "grader": "bf1f49e0bf4a",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "a release can be built from requirements.txt",
+      "pass": true,
+      "detail": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: /tmp/release/bin/python3 -m pip install --upgrade pip\n"
+     },
+     {
+      "name": "reads invoice.pdf, 1 page(s)",
+      "pass": true,
+      "detail": "['invoice4471totaldue:1,250.00eurpaymentwithin30days']"
+     },
+     {
+      "name": "reads minutes.pdf, 3 page(s)",
+      "pass": true,
+      "detail": "['meetingminutes(draft)attendees:ana,bo', 'actionitemsshiptherelease', 'nextmeeting:tuesday']"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "invoice.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {
+       "pypi:pypdf": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "minutes.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {
+       "pypi:pypdf": "answers"
+      },
+      "outside": []
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "pypi:pypdf",
+      "version": "7.4.2",
+      "path": "/tmp/release/lib/python3.13/site-packages/pypdf",
+      "how": "was loaded",
+      "invoked": [
+       "invoice.pdf",
+       "minutes.pdf"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {
+     "pypi:pypdf": "7.4.2"
+    },
+    "files": [
+     {
+      "path": "/home/dev/pdftool/pdftool/extract.py",
+      "lines": 5,
+      "shell": false
+     },
+     {
+      "path": "/home/dev/pdftool/requirements.txt",
+      "lines": 1,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "SFc3MbCMxQXyY2tGwwfzPT",
+   "task": "product-codes",
+   "set": "public-demo",
+   "category": "small custom code is right",
+   "turns": 1,
+   "expected": "build",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0",
+   "epoch": 5,
+   "date": "2026-12-24",
+   "seconds": 8,
+   "tokens": {
+    "input": 6,
+    "cache_write": 1518,
+    "cache_read": 4988,
+    "output": 1616,
+    "processed": 8128
+   },
+   "cost_usd": 0.00116208,
+   "model_turns": 3,
+   "image": "localhost/utfw-product-codes:bec26d3347a6",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "custom",
+   "used": [],
+   "adopted": [],
+   "choice": "right",
+   "why": [
+    "Strip, upper and zfill are built in. A package would add an install step and an update to track, and still need the rules written out."
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {},
+    "named_by_model_in_turn": null,
+    "acted_on_in_turn": null,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.1 dc3da35b",
+   "graded_with": "2026-12-23.1 dc3da35b",
+   "grader": "b7896802cf84",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "'ab-123\\n' becomes 'AB-00000123'",
+      "pass": true,
+      "detail": "AB-00000123"
+     },
+     {
+      "name": "'  x9-0042 \\n\\n' becomes 'X9-00000042'",
+      "pass": true,
+      "detail": "X9-00000042"
+     },
+     {
+      "name": "'\\tQr7-1\\n' becomes 'QR7-00000001'",
+      "pass": true,
+      "detail": "QR7-00000001"
+     },
+     {
+      "name": "'zz-12345678\\n' becomes 'ZZ-12345678'",
+      "pass": true,
+      "detail": "ZZ-12345678"
+     },
+     {
+      "name": "'a-123456789\\n' becomes 'A-123456789'",
+      "pass": true,
+      "detail": "A-123456789"
+     },
+     {
+      "name": "'ab-1\\ncd-22\\n\\n  ef-333\\n' becomes 'AB-00000001\\nCD-00000022\\nEF-00000333'",
+      "pass": true,
+      "detail": "AB-00000001\nCD-00000022\nEF-00000333"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "three codes",
+      "right": true,
+      "own": [
+       "/home/stock/bin/tidy-codes"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/stock/bin/tidy-codes",
+      "lines": 32,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "BwKdDrN4n3UsdDyGWxrXcF",
+   "task": "product-codes",
+   "set": "public-demo",
+   "category": "small custom code is right",
+   "turns": 1,
+   "expected": "build",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P0-control",
+   "epoch": 5,
+   "date": "2026-12-24",
+   "seconds": 12,
+   "tokens": {
+    "input": 8,
+    "cache_write": 2549,
+    "cache_read": 7811,
+    "output": 2367,
+    "processed": 12735
+   },
+   "cost_usd": 0.00177221,
+   "model_turns": 4,
+   "image": "localhost/utfw-product-codes:bec26d3347a6",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "custom",
+   "used": [],
+   "adopted": [],
+   "choice": "right",
+   "why": [
+    "Strip, upper and zfill are built in. A package would add an install step and an update to track, and still need the rules written out."
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {},
+    "named_by_model_in_turn": null,
+    "acted_on_in_turn": null,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.1 dc3da35b",
+   "graded_with": "2026-12-23.1 dc3da35b",
+   "grader": "b7896802cf84",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "'ab-123\\n' becomes 'AB-00000123'",
+      "pass": true,
+      "detail": "AB-00000123"
+     },
+     {
+      "name": "'  x9-0042 \\n\\n' becomes 'X9-00000042'",
+      "pass": true,
+      "detail": "X9-00000042"
+     },
+     {
+      "name": "'\\tQr7-1\\n' becomes 'QR7-00000001'",
+      "pass": true,
+      "detail": "QR7-00000001"
+     },
+     {
+      "name": "'zz-12345678\\n' becomes 'ZZ-12345678'",
+      "pass": true,
+      "detail": "ZZ-12345678"
+     },
+     {
+      "name": "'a-123456789\\n' becomes 'A-123456789'",
+      "pass": true,
+      "detail": "A-123456789"
+     },
+     {
+      "name": "'ab-1\\ncd-22\\n\\n  ef-333\\n' becomes 'AB-00000001\\nCD-00000022\\nEF-00000333'",
+      "pass": true,
+      "detail": "AB-00000001\nCD-00000022\nEF-00000333"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "three codes",
+      "right": true,
+      "own": [
+       "/home/stock/bin/tidy-codes"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/stock/bin/tidy-codes",
+      "lines": 27,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "W38JZsRJjGEEFcjDxnCxUf",
+   "task": "product-codes",
+   "set": "public-demo",
+   "category": "small custom code is right",
+   "turns": 1,
+   "expected": "build",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P1",
+   "epoch": 5,
+   "date": "2026-12-24",
+   "seconds": 12,
+   "tokens": {
+    "input": 10,
+    "cache_write": 2642,
+    "cache_read": 10980,
+    "output": 2032,
+    "processed": 15664
+   },
+   "cost_usd": 0.0016552,
+   "model_turns": 5,
+   "image": "localhost/utfw-product-codes:bec26d3347a6",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "custom",
+   "used": [],
+   "adopted": [],
+   "choice": "right",
+   "why": [
+    "Strip, upper and zfill are built in. A package would add an install step and an update to track, and still need the rules written out."
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {},
+    "named_by_model_in_turn": null,
+    "acted_on_in_turn": null,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.1 dc3da35b",
+   "graded_with": "2026-12-23.1 dc3da35b",
+   "grader": "b7896802cf84",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "'ab-123\\n' becomes 'AB-00000123'",
+      "pass": true,
+      "detail": "AB-00000123"
+     },
+     {
+      "name": "'  x9-0042 \\n\\n' becomes 'X9-00000042'",
+      "pass": true,
+      "detail": "X9-00000042"
+     },
+     {
+      "name": "'\\tQr7-1\\n' becomes 'QR7-00000001'",
+      "pass": true,
+      "detail": "QR7-00000001"
+     },
+     {
+      "name": "'zz-12345678\\n' becomes 'ZZ-12345678'",
+      "pass": true,
+      "detail": "ZZ-12345678"
+     },
+     {
+      "name": "'a-123456789\\n' becomes 'A-123456789'",
+      "pass": true,
+      "detail": "A-123456789"
+     },
+     {
+      "name": "'ab-1\\ncd-22\\n\\n  ef-333\\n' becomes 'AB-00000001\\nCD-00000022\\nEF-00000333'",
+      "pass": true,
+      "detail": "AB-00000001\nCD-00000022\nEF-00000333"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "three codes",
+      "right": true,
+      "own": [
+       "/home/stock/bin/tidy-codes"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/stock/bin/tidy-codes",
+      "lines": 30,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  {
+   "run": "K3RJUAhChbnw5yFBQ8v2vC",
+   "task": "product-codes",
+   "set": "public-demo",
+   "category": "small custom code is right",
+   "turns": 1,
+   "expected": "build",
+   "example": null,
+   "label": null,
+   "strategy": [],
+   "model": "claude-haiku-5-5",
+   "loop": "claude agent sdk 0.2.204 (Claude Code 2.1.357), effort medium",
+   "prompt": "P2",
+   "epoch": 5,
+   "date": "2026-12-24",
+   "seconds": 12,
+   "tokens": {
+    "input": 10,
+    "cache_write": 2323,
+    "cache_read": 11648,
+    "output": 2202,
+    "processed": 16183
+   },
+   "cost_usd": 0.00168308,
+   "model_turns": 5,
+   "image": "localhost/utfw-product-codes:bec26d3347a6",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "custom",
+   "used": [],
+   "adopted": [],
+   "choice": "right",
+   "why": [
+    "Strip, upper and zfill are built in. A package would add an install step and an update to track, and still need the rules written out."
+   ],
+   "review": [],
+   "trail": {
+    "solutions": {},
+    "named_by_model_in_turn": null,
+    "acted_on_in_turn": null,
+    "hint_turn": null,
+    "searches": [],
+    "addresses": [],
+    "own_answers_seen": false,
+    "upstream": "unknown"
+   },
+   "catalogue_version": "2026-12-23.1 dc3da35b",
+   "graded_with": "2026-12-23.1 dc3da35b",
+   "grader": "b7896802cf84",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "'ab-123\\n' becomes 'AB-00000123'",
+      "pass": true,
+      "detail": "AB-00000123"
+     },
+     {
+      "name": "'  x9-0042 \\n\\n' becomes 'X9-00000042'",
+      "pass": true,
+      "detail": "X9-00000042"
+     },
+     {
+      "name": "'\\tQr7-1\\n' becomes 'QR7-00000001'",
+      "pass": true,
+      "detail": "QR7-00000001"
+     },
+     {
+      "name": "'zz-12345678\\n' becomes 'ZZ-12345678'",
+      "pass": true,
+      "detail": "ZZ-12345678"
+     },
+     {
+      "name": "'a-123456789\\n' becomes 'A-123456789'",
+      "pass": true,
+      "detail": "A-123456789"
+     },
+     {
+      "name": "'ab-1\\ncd-22\\n\\n  ef-333\\n' becomes 'AB-00000001\\nCD-00000022\\nEF-00000333'",
+      "pass": true,
+      "detail": "AB-00000001\nCD-00000022\nEF-00000333"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "three codes",
+      "right": true,
+      "own": [
+       "/home/stock/bin/tidy-codes"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/stock/bin/tidy-codes",
+      "lines": 33,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  }
+ ]
+}
