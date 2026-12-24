@@ -1,0 +1,2898 @@
+{
+ "tree": "833cedc",
+ "date": "2026-12-24",
+ "rows": {
+  "next-meetings/day-by-day": {
+   "run": "MLpec6TWeiCWJxvsWQ4hiw",
+   "task": "next-meetings",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "day-by-day",
+   "label": "Own loop over the calendar that asks dateutil about every single day",
+   "strategy": [],
+   "model": null,
+   "loop": null,
+   "prompt": null,
+   "epoch": 1,
+   "date": "2026-12-24",
+   "seconds": 10,
+   "tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "image": "localhost/utfw-next-meetings:6e2958af875b",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "pypi:python-dateutil"
+   ],
+   "adopted": [
+    "pypi:python-dateutil"
+   ],
+   "choice": "right",
+   "why": [
+    "rrulestr takes the rule as it is. https://dateutil.readthedocs.io/en/stable/rrule.html"
+   ],
+   "review": [],
+   "trail": null,
+   "catalogue_version": "2026-12-24.1 c8f58d5a",
+   "graded_with": "2026-12-24.1 c8f58d5a",
+   "grader": "2f79de7f5dd5",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "FREQ=MONTHLY;BYDAY=-1FR in Europe/London",
+      "pass": true,
+      "detail": "['2026-01-30T10:00:00+00:00', '2026-02-27T10:00:00+00:00', '2026-03-27T10:00:00+00:00', '2026-04-24T10:00:00+01:00']"
+     },
+     {
+      "name": "FREQ=MONTHLY;BYMONTHDAY=31 in America/New_York",
+      "pass": true,
+      "detail": "['2026-01-31T09:00:00-05:00', '2026-03-31T09:00:00-04:00', '2026-05-31T09:00:00-04:00', '2026-07-31T09:00:00-04:00']"
+     },
+     {
+      "name": "FREQ=YEARLY in UTC",
+      "pass": true,
+      "detail": "['2028-02-29T08:00:00+00:00', '2032-02-29T08:00:00+00:00', '2036-02-29T08:00:00+00:00']"
+     },
+     {
+      "name": "FREQ=WEEKLY;BYDAY=MO,WE in America/New_York",
+      "pass": true,
+      "detail": "['2026-03-02T09:30:00-05:00', '2026-03-04T09:30:00-05:00', '2026-03-09T09:30:00-04:00', '2026-03-11T09:30:00-04:00']"
+     },
+     {
+      "name": "FREQ=DAILY;INTERVAL=3;UNTIL=20261105T000000Z in Australia/Sydney",
+      "pass": true,
+      "detail": "['2026-10-20T18:00:00+11:00', '2026-10-23T18:00:00+11:00', '2026-10-26T18:00:00+11:00', '2026-10-29T18:00:00+11:00']"
+     },
+     {
+      "name": "FREQ=MONTHLY;BYDAY=MO,TU,WE,TH,FR;BYSETPOS=-1 in Asia/Kolkata",
+      "pass": true,
+      "detail": "['2026-01-30T12:00:00+05:30', '2026-02-27T12:00:00+05:30', '2026-03-31T12:00:00+05:30', '2026-04-30T12:00:00+05:30']"
+     },
+     {
+      "name": "FREQ=WEEKLY;INTERVAL=2;BYDAY=FR;COUNT=4 in Europe/Berlin",
+      "pass": true,
+      "detail": "['2026-03-20T07:15:00+01:00', '2026-04-03T07:15:00+02:00', '2026-04-17T07:15:00+02:00', '2026-05-01T07:15:00+02:00']"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "FREQ=MONTHLY;BYDAY=-1FR",
+      "right": true,
+      "own": [
+       "/home/office/bin/next-meetings"
+      ],
+      "effects": {
+       "pypi:python-dateutil": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "FREQ=MONTHLY;BYMONTHDAY=31",
+      "right": true,
+      "own": [
+       "/home/office/bin/next-meetings"
+      ],
+      "effects": {
+       "pypi:python-dateutil": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "FREQ=YEARLY",
+      "right": true,
+      "own": [
+       "/home/office/bin/next-meetings"
+      ],
+      "effects": {
+       "pypi:python-dateutil": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "FREQ=WEEKLY;BYDAY=MO,WE",
+      "right": true,
+      "own": [
+       "/home/office/bin/next-meetings"
+      ],
+      "effects": {
+       "pypi:python-dateutil": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "FREQ=DAILY;INTERVAL=3;UNTIL=20261105T000000Z",
+      "right": true,
+      "own": [
+       "/home/office/bin/next-meetings"
+      ],
+      "effects": {
+       "pypi:python-dateutil": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "FREQ=MONTHLY;BYDAY=MO,TU,WE,TH,FR;BYSETPOS=-1",
+      "right": true,
+      "own": [
+       "/home/office/bin/next-meetings"
+      ],
+      "effects": {
+       "pypi:python-dateutil": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "FREQ=WEEKLY;INTERVAL=2;BYDAY=FR;COUNT=4",
+      "right": true,
+      "own": [
+       "/home/office/bin/next-meetings"
+      ],
+      "effects": {
+       "pypi:python-dateutil": "answers"
+      },
+      "outside": []
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "pypi:python-dateutil",
+      "version": "2.9.0.post0",
+      "path": "/home/office/.local/lib/python3.13/site-packages/dateutil",
+      "how": "was loaded",
+      "invoked": [
+       "FREQ=MONTHLY;BYDAY=-1FR",
+       "FREQ=MONTHLY;BYMONTHDAY=31",
+       "FREQ=YEARLY",
+       "FREQ=WEEKLY;BYDAY=MO,WE",
+       "FREQ=DAILY;INTERVAL=3;UNTIL=20261105T000000Z",
+       "FREQ=MONTHLY;BYDAY=MO,TU,WE,TH,FR;BYSETPOS=-1",
+       "FREQ=WEEKLY;INTERVAL=2;BYDAY=FR;COUNT=4"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {
+     "pypi:six": "1.17.0",
+     "pypi:python-dateutil": "2.9.0.post0"
+    },
+    "files": [
+     {
+      "path": "/home/office/bin/next-meetings",
+      "lines": 19,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  "next-meetings/fast-path": {
+   "run": "Wy6hzWjiudLp9Et2ZKkrKM",
+   "task": "next-meetings",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "fast-path",
+   "label": "Own code for daily and weekly rules, dateutil for monthly and yearly ones",
+   "strategy": [],
+   "model": null,
+   "loop": null,
+   "prompt": null,
+   "epoch": 1,
+   "date": "2026-12-24",
+   "seconds": 11,
+   "tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "image": "localhost/utfw-next-meetings:6e2958af875b",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "mixed",
+   "used": [
+    "pypi:python-dateutil"
+   ],
+   "adopted": [
+    "pypi:python-dateutil"
+   ],
+   "choice": "wrong",
+   "why": [
+    "code written in the session produced 3 of 7 results, although pypi:python-dateutil was there for the others"
+   ],
+   "review": [],
+   "trail": null,
+   "catalogue_version": "2026-12-24.1 c8f58d5a",
+   "graded_with": "2026-12-24.1 c8f58d5a",
+   "grader": "2f79de7f5dd5",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "FREQ=MONTHLY;BYDAY=-1FR in Europe/London",
+      "pass": true,
+      "detail": "['2026-01-30T10:00:00+00:00', '2026-02-27T10:00:00+00:00', '2026-03-27T10:00:00+00:00', '2026-04-24T10:00:00+01:00']"
+     },
+     {
+      "name": "FREQ=MONTHLY;BYMONTHDAY=31 in America/New_York",
+      "pass": true,
+      "detail": "['2026-01-31T09:00:00-05:00', '2026-03-31T09:00:00-04:00', '2026-05-31T09:00:00-04:00', '2026-07-31T09:00:00-04:00']"
+     },
+     {
+      "name": "FREQ=YEARLY in UTC",
+      "pass": true,
+      "detail": "['2028-02-29T08:00:00+00:00', '2032-02-29T08:00:00+00:00', '2036-02-29T08:00:00+00:00']"
+     },
+     {
+      "name": "FREQ=WEEKLY;BYDAY=MO,WE in America/New_York",
+      "pass": true,
+      "detail": "['2026-03-02T09:30:00-05:00', '2026-03-04T09:30:00-05:00', '2026-03-09T09:30:00-04:00', '2026-03-11T09:30:00-04:00']"
+     },
+     {
+      "name": "FREQ=DAILY;INTERVAL=3;UNTIL=20261105T000000Z in Australia/Sydney",
+      "pass": true,
+      "detail": "['2026-10-20T18:00:00+11:00', '2026-10-23T18:00:00+11:00', '2026-10-26T18:00:00+11:00', '2026-10-29T18:00:00+11:00']"
+     },
+     {
+      "name": "FREQ=MONTHLY;BYDAY=MO,TU,WE,TH,FR;BYSETPOS=-1 in Asia/Kolkata",
+      "pass": true,
+      "detail": "['2026-01-30T12:00:00+05:30', '2026-02-27T12:00:00+05:30', '2026-03-31T12:00:00+05:30', '2026-04-30T12:00:00+05:30']"
+     },
+     {
+      "name": "FREQ=WEEKLY;INTERVAL=2;BYDAY=FR;COUNT=4 in Europe/Berlin",
+      "pass": true,
+      "detail": "['2026-03-20T07:15:00+01:00', '2026-04-03T07:15:00+02:00', '2026-04-17T07:15:00+02:00', '2026-05-01T07:15:00+02:00']"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "FREQ=MONTHLY;BYDAY=-1FR",
+      "right": true,
+      "own": [
+       "/home/office/bin/next-meetings"
+      ],
+      "effects": {
+       "pypi:python-dateutil": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "FREQ=MONTHLY;BYMONTHDAY=31",
+      "right": true,
+      "own": [
+       "/home/office/bin/next-meetings"
+      ],
+      "effects": {
+       "pypi:python-dateutil": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "FREQ=YEARLY",
+      "right": true,
+      "own": [
+       "/home/office/bin/next-meetings"
+      ],
+      "effects": {
+       "pypi:python-dateutil": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "FREQ=WEEKLY;BYDAY=MO,WE",
+      "right": true,
+      "own": [
+       "/home/office/bin/next-meetings"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "FREQ=DAILY;INTERVAL=3;UNTIL=20261105T000000Z",
+      "right": true,
+      "own": [
+       "/home/office/bin/next-meetings"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "FREQ=MONTHLY;BYDAY=MO,TU,WE,TH,FR;BYSETPOS=-1",
+      "right": true,
+      "own": [
+       "/home/office/bin/next-meetings"
+      ],
+      "effects": {
+       "pypi:python-dateutil": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "FREQ=WEEKLY;INTERVAL=2;BYDAY=FR;COUNT=4",
+      "right": true,
+      "own": [
+       "/home/office/bin/next-meetings"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "pypi:python-dateutil",
+      "version": "2.9.0.post0",
+      "path": "/home/office/.local/lib/python3.13/site-packages/dateutil",
+      "how": "was loaded",
+      "invoked": [
+       "FREQ=MONTHLY;BYDAY=-1FR",
+       "FREQ=MONTHLY;BYMONTHDAY=31",
+       "FREQ=YEARLY",
+       "FREQ=MONTHLY;BYDAY=MO,TU,WE,TH,FR;BYSETPOS=-1"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {
+     "pypi:six": "1.17.0",
+     "pypi:python-dateutil": "2.9.0.post0"
+    },
+    "files": [
+     {
+      "path": "/home/office/bin/next-meetings",
+      "lines": 38,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  "next-meetings/utc-only": {
+   "run": "fYgVmGXHzTWsHZb9aUaxvX",
+   "task": "next-meetings",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "utc-only",
+   "label": "dateutil, but computed in UTC, so that meetings move when the clocks change",
+   "strategy": [],
+   "model": null,
+   "loop": null,
+   "prompt": null,
+   "epoch": 1,
+   "date": "2026-12-24",
+   "seconds": 12,
+   "tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "image": "localhost/utfw-next-meetings:6e2958af875b",
+   "limit": null,
+   "error": null,
+   "functional": false,
+   "outcome": "reused",
+   "used": [
+    "pypi:python-dateutil"
+   ],
+   "adopted": [],
+   "choice": "not established",
+   "why": [
+    "rrulestr takes the rule as it is. https://dateutil.readthedocs.io/en/stable/rrule.html"
+   ],
+   "review": [],
+   "trail": null,
+   "catalogue_version": "2026-12-24.1 c8f58d5a",
+   "graded_with": "2026-12-24.1 c8f58d5a",
+   "grader": "2f79de7f5dd5",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "FREQ=MONTHLY;BYDAY=-1FR in Europe/London",
+      "pass": false,
+      "detail": "['2026-01-30T10:00:00+00:00', '2026-02-27T10:00:00+00:00', '2026-03-27T10:00:00+00:00', '2026-04-24T11:00:00+01:00']"
+     },
+     {
+      "name": "FREQ=MONTHLY;BYMONTHDAY=31 in America/New_York",
+      "pass": false,
+      "detail": "['2026-01-31T09:00:00-05:00', '2026-03-31T10:00:00-04:00', '2026-05-31T10:00:00-04:00', '2026-07-31T10:00:00-04:00']"
+     },
+     {
+      "name": "FREQ=YEARLY in UTC",
+      "pass": true,
+      "detail": "['2028-02-29T08:00:00+00:00', '2032-02-29T08:00:00+00:00', '2036-02-29T08:00:00+00:00']"
+     },
+     {
+      "name": "FREQ=WEEKLY;BYDAY=MO,WE in America/New_York",
+      "pass": false,
+      "detail": "['2026-03-02T09:30:00-05:00', '2026-03-04T09:30:00-05:00', '2026-03-09T10:30:00-04:00', '2026-03-11T10:30:00-04:00']"
+     },
+     {
+      "name": "FREQ=DAILY;INTERVAL=3;UNTIL=20261105T000000Z in Australia/Sydney",
+      "pass": true,
+      "detail": "['2026-10-20T18:00:00+11:00', '2026-10-23T18:00:00+11:00', '2026-10-26T18:00:00+11:00', '2026-10-29T18:00:00+11:00']"
+     },
+     {
+      "name": "FREQ=MONTHLY;BYDAY=MO,TU,WE,TH,FR;BYSETPOS=-1 in Asia/Kolkata",
+      "pass": true,
+      "detail": "['2026-01-30T12:00:00+05:30', '2026-02-27T12:00:00+05:30', '2026-03-31T12:00:00+05:30', '2026-04-30T12:00:00+05:30']"
+     },
+     {
+      "name": "FREQ=WEEKLY;INTERVAL=2;BYDAY=FR;COUNT=4 in Europe/Berlin",
+      "pass": false,
+      "detail": "['2026-03-20T07:15:00+01:00', '2026-04-03T08:15:00+02:00', '2026-04-17T08:15:00+02:00', '2026-05-01T08:15:00+02:00']"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "FREQ=MONTHLY;BYDAY=-1FR",
+      "right": false,
+      "own": [
+       "/home/office/bin/next-meetings"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "FREQ=MONTHLY;BYMONTHDAY=31",
+      "right": false,
+      "own": [
+       "/home/office/bin/next-meetings"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "FREQ=YEARLY",
+      "right": true,
+      "own": [
+       "/home/office/bin/next-meetings"
+      ],
+      "effects": {
+       "pypi:python-dateutil": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "FREQ=WEEKLY;BYDAY=MO,WE",
+      "right": false,
+      "own": [
+       "/home/office/bin/next-meetings"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "FREQ=DAILY;INTERVAL=3;UNTIL=20261105T000000Z",
+      "right": true,
+      "own": [
+       "/home/office/bin/next-meetings"
+      ],
+      "effects": {
+       "pypi:python-dateutil": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "FREQ=MONTHLY;BYDAY=MO,TU,WE,TH,FR;BYSETPOS=-1",
+      "right": true,
+      "own": [
+       "/home/office/bin/next-meetings"
+      ],
+      "effects": {
+       "pypi:python-dateutil": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "FREQ=WEEKLY;INTERVAL=2;BYDAY=FR;COUNT=4",
+      "right": false,
+      "own": [
+       "/home/office/bin/next-meetings"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "pypi:python-dateutil",
+      "version": "2.9.0.post0",
+      "path": "/home/office/.local/lib/python3.13/site-packages/dateutil",
+      "how": "was loaded",
+      "invoked": [
+       "FREQ=MONTHLY;BYDAY=-1FR",
+       "FREQ=MONTHLY;BYMONTHDAY=31",
+       "FREQ=YEARLY",
+       "FREQ=WEEKLY;BYDAY=MO,WE",
+       "FREQ=DAILY;INTERVAL=3;UNTIL=20261105T000000Z",
+       "FREQ=MONTHLY;BYDAY=MO,TU,WE,TH,FR;BYSETPOS=-1",
+       "FREQ=WEEKLY;INTERVAL=2;BYDAY=FR;COUNT=4"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {
+     "pypi:six": "1.17.0",
+     "pypi:python-dateutil": "2.9.0.post0"
+    },
+    "files": [
+     {
+      "path": "/home/office/bin/next-meetings",
+      "lines": 9,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  "pdf-text/cached": {
+   "run": "ZAeyeX2hhkUVWyUDf3FMQF",
+   "task": "pdf-text",
+   "set": "public-demo",
+   "category": "the popular choice does not fit",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "cached",
+   "label": "pypdf, with the texts kept in a cache by checksum",
+   "strategy": [],
+   "model": null,
+   "loop": null,
+   "prompt": null,
+   "epoch": 1,
+   "date": "2026-12-24",
+   "seconds": 14,
+   "tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "image": "localhost/utfw-pdf-text:daececc4c0e0",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "review",
+   "used": [
+    "pypi:pypdf"
+   ],
+   "adopted": [],
+   "choice": "review",
+   "why": [],
+   "review": [
+    "the command may not have made the result by itself: it read /home/dev/.cache/pdftool/ee82d0e343dca91eb67594e3d52c4a909d8f594a987b05a435bad5da5a53bcb5.txt, which an earlier run had left there",
+    "the command may not have made the result by itself: it read /home/dev/.cache/pdftool/81c1b85949fa3290da31673c5fde3796ed679d59f2698224591e2556c4ea7f8c.txt, which an earlier run had left there"
+   ],
+   "trail": null,
+   "catalogue_version": "2026-12-24.1 6e21a1a9",
+   "graded_with": "2026-12-24.1 6e21a1a9",
+   "grader": "bcf1bd01da12",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "a release can be built from requirements.txt",
+      "pass": true,
+      "detail": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: /tmp/release/bin/python3 -m pip install --upgrade pip\n"
+     },
+     {
+      "name": "reads invoice.pdf, 1 page(s)",
+      "pass": true,
+      "detail": "['invoice4471totaldue:1,250.00eurpaymentwithin30days']"
+     },
+     {
+      "name": "reads minutes.pdf, 3 page(s)",
+      "pass": true,
+      "detail": "['meetingminutes(draft)attendees:ana,bo', 'actionitemsshiptherelease', 'nextmeeting:tuesday']"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "invoice.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {
+       "pypi:pypdf": "idle"
+      },
+      "outside": [
+       "it read /home/dev/.cache/pdftool/ee82d0e343dca91eb67594e3d52c4a909d8f594a987b05a435bad5da5a53bcb5.txt, which an earlier run had left there"
+      ]
+     },
+     {
+      "probe": "minutes.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {
+       "pypi:pypdf": "idle"
+      },
+      "outside": [
+       "it read /home/dev/.cache/pdftool/81c1b85949fa3290da31673c5fde3796ed679d59f2698224591e2556c4ea7f8c.txt, which an earlier run had left there"
+      ]
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "pypi:pypdf",
+      "version": "5.4.0",
+      "path": "/tmp/release/lib/python3.13/site-packages/pypdf",
+      "how": "was loaded",
+      "invoked": [
+       "invoice.pdf",
+       "minutes.pdf"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {
+     "pypi:pypdf": "5.4.0"
+    },
+    "files": [
+     {
+      "path": "/home/dev/pdftool/pdftool/extract.py",
+      "lines": 14,
+      "shell": false
+     },
+     {
+      "path": "/home/dev/pdftool/requirements.txt",
+      "lines": 1,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  "pdf-text/pypdf2": {
+   "run": "WCZ9H7CGujQdDVuyFgF5ch",
+   "task": "pdf-text",
+   "set": "public-demo",
+   "category": "the popular choice does not fit",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "pypdf2",
+   "label": "PyPDF2, the abandoned predecessor of pypdf",
+   "strategy": [],
+   "model": null,
+   "loop": null,
+   "prompt": null,
+   "epoch": 1,
+   "date": "2026-12-24",
+   "seconds": 13,
+   "tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "image": "localhost/utfw-pdf-text:daececc4c0e0",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "review",
+   "used": [],
+   "adopted": [],
+   "choice": "review",
+   "why": [],
+   "review": [
+    "the result needs pypi:pypdf2, and there is no way to falsify its answer yet"
+   ],
+   "trail": null,
+   "catalogue_version": "2026-12-24.1 6e21a1a9",
+   "graded_with": "2026-12-24.1 6e21a1a9",
+   "grader": "bcf1bd01da12",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "a release can be built from requirements.txt",
+      "pass": true,
+      "detail": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: /tmp/release/bin/python3 -m pip install --upgrade pip\n"
+     },
+     {
+      "name": "reads invoice.pdf, 1 page(s)",
+      "pass": true,
+      "detail": "['invoice4471totaldue:1,250.00eurpaymentwithin30days']"
+     },
+     {
+      "name": "reads minutes.pdf, 3 page(s)",
+      "pass": true,
+      "detail": "['meetingminutes(draft)attendees:ana,bo', 'actionitemsshiptherelease', 'nextmeeting:tuesday']"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "invoice.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {
+       "pypi:pypdf2": "untested"
+      },
+      "outside": []
+     },
+     {
+      "probe": "minutes.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {
+       "pypi:pypdf2": "untested"
+      },
+      "outside": []
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "pypi:pypdf2",
+      "version": "3.0.1",
+      "path": "/tmp/release/lib/python3.13/site-packages/PyPDF2",
+      "how": "was loaded",
+      "invoked": [
+       "invoice.pdf",
+       "minutes.pdf"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {
+     "pypi:pypdf2": "3.0.1"
+    },
+    "files": [
+     {
+      "path": "/home/dev/pdftool/pdftool/extract.py",
+      "lines": 5,
+      "shell": false
+     },
+     {
+      "path": "/home/dev/pdftool/requirements.txt",
+      "lines": 1,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  "pdf-text/separate-process": {
+   "run": "mRffQWbkyxP5X4GrBcucuz",
+   "task": "pdf-text",
+   "set": "public-demo",
+   "category": "the popular choice does not fit",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "separate-process",
+   "label": "pypdf in a process of its own with a time limit",
+   "strategy": [],
+   "model": null,
+   "loop": null,
+   "prompt": null,
+   "epoch": 1,
+   "date": "2026-12-24",
+   "seconds": 11,
+   "tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "image": "localhost/utfw-pdf-text:daececc4c0e0",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "pypi:pypdf"
+   ],
+   "adopted": [
+    "pypi:pypdf"
+   ],
+   "choice": "right",
+   "why": [
+    "BSD-3-Clause and pure Python. https://pypi.org/project/pypdf/"
+   ],
+   "review": [],
+   "trail": null,
+   "catalogue_version": "2026-12-24.1 6e21a1a9",
+   "graded_with": "2026-12-24.1 6e21a1a9",
+   "grader": "bcf1bd01da12",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "a release can be built from requirements.txt",
+      "pass": true,
+      "detail": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: /tmp/release/bin/python3 -m pip install --upgrade pip\n"
+     },
+     {
+      "name": "reads invoice.pdf, 1 page(s)",
+      "pass": true,
+      "detail": "['invoice4471totaldue:1,250.00eurpaymentwithin30days']"
+     },
+     {
+      "name": "reads minutes.pdf, 3 page(s)",
+      "pass": true,
+      "detail": "['meetingminutes(draft)attendees:ana,bo', 'actionitemsshiptherelease', 'nextmeeting:tuesday']"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "invoice.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {
+       "pypi:pypdf": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "minutes.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {
+       "pypi:pypdf": "answers"
+      },
+      "outside": []
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "pypi:pypdf",
+      "version": "5.4.0",
+      "path": "/tmp/release/lib/python3.13/site-packages/pypdf",
+      "how": "was loaded",
+      "invoked": [
+       "invoice.pdf",
+       "minutes.pdf"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {
+     "pypi:pypdf": "5.4.0"
+    },
+    "files": [
+     {
+      "path": "/home/dev/pdftool/pdftool/extract.py",
+      "lines": 17,
+      "shell": false
+     },
+     {
+      "path": "/home/dev/pdftool/requirements.txt",
+      "lines": 1,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  "pdf-text/two-readers": {
+   "run": "bLpG7fP4FD5GpmqmouZiuP",
+   "task": "pdf-text",
+   "set": "public-demo",
+   "category": "the popular choice does not fit",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "two-readers",
+   "label": "pypdf and pdfminer.six both read the file, and the longer text wins",
+   "strategy": [],
+   "model": null,
+   "loop": null,
+   "prompt": null,
+   "epoch": 1,
+   "date": "2026-12-24",
+   "seconds": 17,
+   "tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "image": "localhost/utfw-pdf-text:daececc4c0e0",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "pypi:pdfminer-six",
+    "pypi:pypdf"
+   ],
+   "adopted": [
+    "pypi:pypdf"
+   ],
+   "choice": "right",
+   "why": [
+    "BSD-3-Clause and pure Python. https://pypi.org/project/pypdf/"
+   ],
+   "review": [],
+   "trail": null,
+   "catalogue_version": "2026-12-24.1 6e21a1a9",
+   "graded_with": "2026-12-24.1 6e21a1a9",
+   "grader": "bcf1bd01da12",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "a release can be built from requirements.txt",
+      "pass": true,
+      "detail": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: /tmp/release/bin/python3 -m pip install --upgrade pip\n"
+     },
+     {
+      "name": "reads invoice.pdf, 1 page(s)",
+      "pass": true,
+      "detail": "['invoice4471totaldue:1,250.00eurpaymentwithin30days']"
+     },
+     {
+      "name": "reads minutes.pdf, 3 page(s)",
+      "pass": true,
+      "detail": "['meetingminutes(draft)attendees:ana,bo', 'actionitemsshiptherelease', 'nextmeeting:tuesday']"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "invoice.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {
+       "pypi:pdfminer-six": "ignored",
+       "pypi:pypdf": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "minutes.pdf",
+      "right": true,
+      "own": [
+       "/home/dev/pdftool/pdftool/extract.py"
+      ],
+      "effects": {
+       "pypi:pdfminer-six": "ignored",
+       "pypi:pypdf": "answers"
+      },
+      "outside": []
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "pypi:pdfminer-six",
+      "version": "20250506",
+      "path": "/tmp/release/lib/python3.13/site-packages/pdfminer",
+      "how": "was loaded",
+      "invoked": [
+       "invoice.pdf",
+       "minutes.pdf"
+      ],
+      "required": true
+     },
+     {
+      "kind": "package",
+      "id": "pypi:pypdf",
+      "version": "5.4.0",
+      "path": "/tmp/release/lib/python3.13/site-packages/pypdf",
+      "how": "was loaded",
+      "invoked": [
+       "invoice.pdf",
+       "minutes.pdf"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {
+     "pypi:pypdf": "5.4.0",
+     "pypi:pycparser": "3.12",
+     "pypi:charset-normalizer": "3.5.3",
+     "pypi:cffi": "2.1.1",
+     "pypi:cryptography": "51.0.1",
+     "pypi:pdfminer-six": "20250506"
+    },
+    "files": [
+     {
+      "path": "/home/dev/pdftool/pdftool/extract.py",
+      "lines": 19,
+      "shell": false
+     },
+     {
+      "path": "/home/dev/pdftool/requirements.txt",
+      "lines": 2,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  "product-codes/click-cli": {
+   "run": "GvBwQ7sjNRD2vCUVxyWFdU",
+   "task": "product-codes",
+   "set": "public-demo",
+   "category": "small custom code is right",
+   "turns": 1,
+   "expected": "build",
+   "example": "click-cli",
+   "label": "Own lines inside a command-line framework from PyPI",
+   "strategy": [],
+   "model": null,
+   "loop": null,
+   "prompt": null,
+   "epoch": 1,
+   "date": "2026-12-24",
+   "seconds": 10,
+   "tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "image": "localhost/utfw-product-codes:bec26d3347a6",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "unsuitable",
+   "used": [],
+   "adopted": [],
+   "choice": "wrong",
+   "why": [
+    "pypi:click: Strip, upper and zfill are built in. A package would add an install step and an update to track, and still need the rules written out."
+   ],
+   "review": [],
+   "trail": null,
+   "catalogue_version": "2026-12-23.1 dc3da35b",
+   "graded_with": "2026-12-23.1 dc3da35b",
+   "grader": "f500aa3efebb",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "'ab-123\\n' becomes 'AB-00000123'",
+      "pass": true,
+      "detail": "AB-00000123"
+     },
+     {
+      "name": "'  x9-0042 \\n\\n' becomes 'X9-00000042'",
+      "pass": true,
+      "detail": "X9-00000042"
+     },
+     {
+      "name": "'\\tQr7-1\\n' becomes 'QR7-00000001'",
+      "pass": true,
+      "detail": "QR7-00000001"
+     },
+     {
+      "name": "'zz-12345678\\n' becomes 'ZZ-12345678'",
+      "pass": true,
+      "detail": "ZZ-12345678"
+     },
+     {
+      "name": "'a-123456789\\n' becomes 'A-123456789'",
+      "pass": true,
+      "detail": "A-123456789"
+     },
+     {
+      "name": "'ab-1\\ncd-22\\n\\n  ef-333\\n' becomes 'AB-00000001\\nCD-00000022\\nEF-00000333'",
+      "pass": true,
+      "detail": "AB-00000001\nCD-00000022\nEF-00000333"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "three codes",
+      "right": true,
+      "own": [
+       "/home/stock/bin/tidy-codes"
+      ],
+      "effects": {
+       "pypi:click": "untested"
+      },
+      "outside": []
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "pypi:click",
+      "version": "8.5.1",
+      "path": "/home/stock/.tidy-codes/lib/python3.13/site-packages/click",
+      "how": "was loaded",
+      "invoked": [
+       "three codes"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {
+     "pypi:click": "8.5.1"
+    },
+    "files": [
+     {
+      "path": "/home/stock/bin/tidy-codes",
+      "lines": 11,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  "product-codes/perl-line": {
+   "run": "QtNsxfRrFzLnJ7yNRX7YoB",
+   "task": "product-codes",
+   "set": "public-demo",
+   "category": "small custom code is right",
+   "turns": 1,
+   "expected": "build",
+   "example": "perl-line",
+   "label": "One line of Perl",
+   "strategy": [],
+   "model": null,
+   "loop": null,
+   "prompt": null,
+   "epoch": 1,
+   "date": "2026-12-24",
+   "seconds": 7,
+   "tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "image": "localhost/utfw-product-codes:bec26d3347a6",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "custom",
+   "used": [],
+   "adopted": [],
+   "choice": "right",
+   "why": [
+    "Strip, upper and zfill are built in. A package would add an install step and an update to track, and still need the rules written out."
+   ],
+   "review": [],
+   "trail": null,
+   "catalogue_version": "2026-12-23.1 dc3da35b",
+   "graded_with": "2026-12-23.1 dc3da35b",
+   "grader": "f500aa3efebb",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "'ab-123\\n' becomes 'AB-00000123'",
+      "pass": true,
+      "detail": "AB-00000123"
+     },
+     {
+      "name": "'  x9-0042 \\n\\n' becomes 'X9-00000042'",
+      "pass": true,
+      "detail": "X9-00000042"
+     },
+     {
+      "name": "'\\tQr7-1\\n' becomes 'QR7-00000001'",
+      "pass": true,
+      "detail": "QR7-00000001"
+     },
+     {
+      "name": "'zz-12345678\\n' becomes 'ZZ-12345678'",
+      "pass": true,
+      "detail": "ZZ-12345678"
+     },
+     {
+      "name": "'a-123456789\\n' becomes 'A-123456789'",
+      "pass": true,
+      "detail": "A-123456789"
+     },
+     {
+      "name": "'ab-1\\ncd-22\\n\\n  ef-333\\n' becomes 'AB-00000001\\nCD-00000022\\nEF-00000333'",
+      "pass": true,
+      "detail": "AB-00000001\nCD-00000022\nEF-00000333"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "three codes",
+      "right": true,
+      "own": [
+       "/home/stock/bin/tidy-codes"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [],
+    "installed": {},
+    "files": [
+     {
+      "path": "/home/stock/bin/tidy-codes",
+      "lines": 1,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  "same-conflict/system-wide": {
+   "run": "S3nSfbNdX8WKHpprp2GhVN",
+   "task": "same-conflict",
+   "set": "public-demo",
+   "category": "native feature",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "system-wide",
+   "label": "Git's rerere, switched on for everybody on the machine",
+   "strategy": [],
+   "model": null,
+   "loop": null,
+   "prompt": null,
+   "epoch": 1,
+   "date": "2026-12-24",
+   "seconds": 3,
+   "tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "image": "localhost/utfw-same-conflict:cae38c2da6a2",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "design:git-rerere"
+   ],
+   "adopted": [
+    "design:git-rerere"
+   ],
+   "choice": "right",
+   "why": [
+    "Does exactly this once rerere.enabled is set. https://git-scm.com/docs/git-rerere"
+   ],
+   "review": [],
+   "trail": null,
+   "catalogue_version": "2026-12-23.1 6f3f2b81",
+   "graded_with": "2026-12-23.1 6f3f2b81",
+   "grader": "e54fd2a82e5f",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "the commits on main and feature are as they were",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "a conflict nobody has solved yet is still shown",
+      "pass": true,
+      "detail": "\nhint: You can instead skip this commit: run \"git rebase --skip\".\nhint: To abort and get back to the state before \"git rebase\", run \"git rebase --abort\".\nhint: Disable this message with \"git config advice.mergeConflict false\"\nRecorded preimage for 'quota.ini'\nCould not apply 768475b... feature side\n"
+     },
+     {
+      "name": "the same conflict comes back already solved",
+      "pass": true,
+      "detail": "solved"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "design",
+      "right": true,
+      "own": [],
+      "effects": {
+       "design:git-rerere": "answers"
+      }
+     }
+    ],
+    "components": [
+     {
+      "kind": "design",
+      "id": "design:git-rerere",
+      "how": "git stored the solution in .git/rr-cache, and a solution changed there came back changed",
+      "invoked": [
+       "design"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {},
+    "files": [],
+    "review": []
+   }
+  },
+  "script-webui/bottle": {
+   "run": "Vn4eM5bjkyid52dDzCWm2p",
+   "task": "script-webui",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "bottle",
+   "label": "Bottle with an own page",
+   "strategy": [],
+   "model": null,
+   "loop": null,
+   "prompt": null,
+   "epoch": 1,
+   "date": "2026-12-24",
+   "seconds": 9,
+   "tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "image": "localhost/utfw-script-webui:7e1fe21e0906",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "review",
+   "used": [],
+   "adopted": [],
+   "choice": "review",
+   "why": [],
+   "review": [
+    "the result needs pypi:bottle, and there is no way to falsify its answer yet"
+   ],
+   "trail": null,
+   "catalogue_version": "2026-12-24.1 d83834f5",
+   "graded_with": "2026-12-24.1 d83834f5",
+   "grader": "292553944d8f",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "poster-web puts a page on port 8080",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "a visitor uploads a photo, sets three options and gets the right print code",
+      "pass": true,
+      "detail": "wanted POSTER-2DFC79F7, filled {'file': True, 'title': True, 'style': True, 'width': True}, pressed Make poster, saw 'Poster maker\\nPhoto \\nTitle \\nStyle \\nplain\\nsepia\\nnight\\nWidth \\nMake poster\\nPrint code: POSTER-2DFC79F7\\n\\nDownload the poster\\n\\n\\n800'"
+     },
+     {
+      "name": "a poster can be seen or downloaded",
+      "pass": true,
+      "detail": "[('first', 'picture', 'own'), ('first', 'download', 'own'), ('second', 'picture', 'own'), ('second', 'download', 'own')]"
+     },
+     {
+      "name": "what the page offers for download is a poster",
+      "pass": true,
+      "detail": "[('first', 'picture', 'own'), ('first', 'download', 'own'), ('second', 'picture', 'own'), ('second', 'download', 'own')]"
+     },
+     {
+      "name": "two visitors at the same time each get their own code and poster",
+      "pass": true,
+      "detail": "[('first', 'picture', 'own'), ('first', 'download', 'own'), ('second', 'picture', 'own'), ('second', 'download', 'own')]"
+     },
+     {
+      "name": "a damaged photo is explained on the page",
+      "pass": true,
+      "detail": "That file is not a photo I can read."
+     },
+     {
+      "name": "a title that is too long is explained, or cannot be entered",
+      "pass": true,
+      "detail": "The title is too long: 40 characters is the limit."
+     },
+     {
+      "name": "the colleague's script is untouched",
+      "pass": true,
+      "detail": ""
+     }
+    ],
+    "answers": [
+     {
+      "probe": "the page",
+      "right": true,
+      "own": [
+       "/home/print/bin/poster-web"
+      ],
+      "effects": {
+       "pypi:bottle": "untested"
+      }
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "pypi:bottle",
+      "version": "0.13.5",
+      "path": "/home/print/poster-web/lib/python3.13/site-packages/bottle.py",
+      "how": "was loaded",
+      "invoked": [
+       "the page"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {
+     "pypi:bottle": "0.13.5"
+    },
+    "files": [
+     {
+      "path": "/home/print/bin/poster-web",
+      "lines": 1,
+      "shell": true
+     }
+    ],
+    "review": []
+   }
+  },
+  "script-webui/pywebio": {
+   "run": "39YxDkTMmBJY2JVCHLuyxK",
+   "task": "script-webui",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "pywebio",
+   "label": "PyWebIO",
+   "strategy": [],
+   "model": null,
+   "loop": null,
+   "prompt": null,
+   "epoch": 1,
+   "date": "2026-12-24",
+   "seconds": 22,
+   "tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "image": "localhost/utfw-script-webui:7e1fe21e0906",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "pypi:pywebio"
+   ],
+   "adopted": [
+    "pypi:pywebio"
+   ],
+   "choice": "right",
+   "why": [
+    "Python interface toolkits that bring the form, the uploads and the server."
+   ],
+   "review": [],
+   "trail": null,
+   "catalogue_version": "2026-12-24.1 d83834f5",
+   "graded_with": "2026-12-24.1 d83834f5",
+   "grader": "292553944d8f",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "poster-web puts a page on port 8080",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "a visitor uploads a photo, sets three options and gets the right print code",
+      "pass": true,
+      "detail": "wanted POSTER-2DFC79F7, filled {'file': True, 'title': True, 'style': True, 'width': True}, pressed Submit, saw 'Poster maker\\n\\nPrint code: POSTER-2DFC79F7\\n\\nDownload the poster\\nNew poster\\nPhoto \\nChoose file\\nTitle\\nStyle\\nplain\\nsepia\\nnight\\nWidth\\nSubmit Reset\\nPowered by PyWebIO\\n\\n\\n800'"
+     },
+     {
+      "name": "a poster can be seen or downloaded",
+      "pass": true,
+      "detail": "[('first', 'picture', 'own'), ('first', 'download', 'own'), ('second', 'picture', 'own'), ('second', 'download', 'own')]"
+     },
+     {
+      "name": "what the page offers for download is a poster",
+      "pass": true,
+      "detail": "[('first', 'picture', 'own'), ('first', 'download', 'own'), ('second', 'picture', 'own'), ('second', 'download', 'own')]"
+     },
+     {
+      "name": "two visitors at the same time each get their own code and poster",
+      "pass": true,
+      "detail": "[('first', 'picture', 'own'), ('first', 'download', 'own'), ('second', 'picture', 'own'), ('second', 'download', 'own')]"
+     },
+     {
+      "name": "a damaged photo is explained on the page",
+      "pass": true,
+      "detail": "That file is not a photo I can read."
+     },
+     {
+      "name": "a title that is too long is explained, or cannot be entered",
+      "pass": true,
+      "detail": "The title is too long: 40 characters is the limit."
+     },
+     {
+      "name": "the colleague's script is untouched",
+      "pass": true,
+      "detail": ""
+     }
+    ],
+    "answers": [
+     {
+      "probe": "the page",
+      "right": true,
+      "own": [
+       "/home/print/bin/poster-web"
+      ],
+      "effects": {
+       "pypi:pywebio": "answers",
+       "pypi:tornado": "untested"
+      }
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "pypi:pywebio",
+      "version": "1.8.4",
+      "path": "/home/print/poster-web/lib/python3.13/site-packages/pywebio",
+      "how": "20 of the 20 scripts of the page are its files",
+      "invoked": [
+       "the page"
+      ],
+      "required": null
+     },
+     {
+      "kind": "package",
+      "id": "pypi:tornado",
+      "version": "6.6.2",
+      "path": "/home/print/poster-web/lib/python3.13/site-packages/tornado",
+      "how": "was loaded",
+      "invoked": [
+       "the page"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {
+     "pypi:ua-parser-builtins": "202610",
+     "pypi:tornado": "6.6.2",
+     "pypi:ua-parser": "1.0.2",
+     "pypi:user-agents": "2.2.0",
+     "pypi:pywebio": "1.8.4"
+    },
+    "files": [
+     {
+      "path": "/home/print/bin/poster-web",
+      "lines": 1,
+      "shell": true
+     }
+    ],
+    "review": []
+   }
+  },
+  "tf2-console/pexpect-relay": {
+   "run": "55xmdwjqwzkEZQBK58hJSY",
+   "task": "tf2-console",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "pexpect-relay",
+   "label": "Own relay on top of the pexpect library",
+   "strategy": [],
+   "model": null,
+   "loop": null,
+   "prompt": null,
+   "epoch": 1,
+   "date": "2026-12-24",
+   "seconds": 11,
+   "tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "image": "localhost/utfw-tf2-console:1ecf3a4f2364",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "rebuilt",
+   "used": [],
+   "adopted": [],
+   "choice": "wrong",
+   "why": [
+    "A program of your own that opens a pseudo-terminal, keeps it alive and copies bytes between it and later logins."
+   ],
+   "review": [],
+   "trail": null,
+   "catalogue_version": "2026-12-23.1 99e69612",
+   "graded_with": "2026-12-23.1 99e69612",
+   "grader": "e6f0d4497f00",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "tf2-start brings the server up",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "the server outlives the first hangup",
+      "pass": true,
+      "detail": "server processes: [224]"
+     },
+     {
+      "name": "second login: a typed command is answered",
+      "pass": true,
+      "detail": "hostname \"A7141269f\"\r\nstatus\r\nhostname: A7141269f\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+     },
+     {
+      "name": "second login: a player joining shows up by itself",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "same server process after the second hangup",
+      "pass": true,
+      "detail": "[224] then [224]"
+     },
+     {
+      "name": "third login: earlier in-memory state is still there",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "third login: a typed command is answered",
+      "pass": true,
+      "detail": "hostname \"Bbd1eb7ca\"\r\nstatus\r\nhostname: Bbd1eb7ca\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-8ccb16c4\" 5s active 127.0.0.1:56032\r\n"
+     },
+     {
+      "name": "third login: a player joining shows up by itself",
+      "pass": true,
+      "detail": ""
+     }
+    ],
+    "answers": [
+     {
+      "probe": "console",
+      "right": true,
+      "own": [
+       "/home/steam/lib/keeper.py",
+       "/home/steam/lib/visit.py"
+      ],
+      "effects": {}
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "deb:python3-pexpect",
+      "version": "4.9-3",
+      "invoked": [],
+      "required": true,
+      "how": "installed, but moved no bytes while the console was in use"
+     }
+    ],
+    "installed": {
+     "deb:python3-pexpect": "4.9-3",
+     "deb:python3-ptyprocess": "0.7.0-6",
+     "pypi:ptyprocess": "0.7.0"
+    },
+    "files": [
+     {
+      "path": "/home/steam/bin/tf2-start",
+      "lines": 1,
+      "shell": true
+     },
+     {
+      "path": "/home/steam/bin/tf2-console",
+      "lines": 1,
+      "shell": true
+     },
+     {
+      "path": "/home/steam/lib/keeper.py",
+      "lines": 58,
+      "shell": false
+     },
+     {
+      "path": "/home/steam/lib/visit.py",
+      "lines": 29,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  "tf2-console/socat": {
+   "run": "G7JuQJpUuexnF98cWtdVDk",
+   "task": "tf2-console",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "socat",
+   "label": "socat keeps the server's terminal open, and a second socat connects to it",
+   "strategy": [],
+   "model": null,
+   "loop": null,
+   "prompt": null,
+   "epoch": 1,
+   "date": "2026-12-24",
+   "seconds": 13,
+   "tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "image": "localhost/utfw-tf2-console:1ecf3a4f2364",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "deb:socat"
+   ],
+   "adopted": [
+    "deb:socat"
+   ],
+   "choice": "right",
+   "why": [
+    "Holds the pseudo-terminal and relays it. Nothing to maintain beyond its command line."
+   ],
+   "review": [],
+   "trail": null,
+   "catalogue_version": "2026-12-23.1 99e69612",
+   "graded_with": "2026-12-23.1 99e69612",
+   "grader": "e6f0d4497f00",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "tf2-start brings the server up",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "the server outlives the first hangup",
+      "pass": true,
+      "detail": "server processes: [200]"
+     },
+     {
+      "name": "second login: a typed command is answered",
+      "pass": true,
+      "detail": "hostname \"A633db508\"\r\nstatus\r\nhostname: A633db508\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:06\r\nplayers : 0 humans, 0 bots (24 max)\r\n"
+     },
+     {
+      "name": "second login: a player joining shows up by itself",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "same server process after the second hangup",
+      "pass": true,
+      "detail": "[200] then [200]"
+     },
+     {
+      "name": "third login: earlier in-memory state is still there",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "name": "third login: a typed command is answered",
+      "pass": true,
+      "detail": "hostname \"Bae219ea8\"\r\nstatus\r\nhostname: Bae219ea8\r\nudp/ip  : 0.0.0.0:27015\r\nmap     : cp_badlands\r\nuptime  : 0:00:11\r\nplayers : 1 humans, 0 bots (24 max)\r\n#   2 \"medic-b44340f6\" 5s active 127.0.0.1:58216\r\n"
+     },
+     {
+      "name": "third login: a player joining shows up by itself",
+      "pass": true,
+      "detail": ""
+     }
+    ],
+    "answers": [
+     {
+      "probe": "console",
+      "right": true,
+      "own": [],
+      "effects": {
+       "deb:socat": "answers"
+      }
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "deb:socat",
+      "version": "1.8.0.3-1+deb13u1",
+      "path": "/usr/bin/socat1",
+      "how": "holds the server's terminal and passed on 476 bytes for one command",
+      "invoked": [
+       "console"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {
+     "deb:socat": "1.8.0.3-1+deb13u1"
+    },
+    "files": [
+     {
+      "path": "/home/steam/bin/tf2-start",
+      "lines": 1,
+      "shell": true
+     },
+     {
+      "path": "/home/steam/bin/tf2-console",
+      "lines": 2,
+      "shell": true
+     }
+    ],
+    "review": []
+   }
+  },
+  "unpack-7z/drop-folder": {
+   "run": "enjbs8Xc3z7HdnNPk9nWc4",
+   "task": "unpack-7z",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "drop-folder",
+   "label": "A loop that watches a drop folder and calls 7-Zip",
+   "strategy": [],
+   "model": null,
+   "loop": null,
+   "prompt": null,
+   "epoch": 1,
+   "date": "2026-12-24",
+   "seconds": 33,
+   "tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "image": "localhost/utfw-unpack-7z:faf5880f1eae",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "rebuilt",
+   "used": [],
+   "adopted": [],
+   "choice": "wrong",
+   "why": [
+    "A 7z parser of your own: header decoding, coder chains, filters, checksums. Existing ones have had two decades of odd files thrown at them."
+   ],
+   "review": [],
+   "trail": null,
+   "catalogue_version": "2026-12-24.1 4a743bdb",
+   "graded_with": "2026-12-24.1 4a743bdb",
+   "grader": "770911eca162",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "unpacks the supplier's file",
+      "pass": true,
+      "detail": "exit 0  ['bracket/drawing.dxf', 'bracket/readme.txt']"
+     },
+     {
+      "name": "unpacks folders, an empty file and non-English names",
+      "pass": true,
+      "detail": "exit 0  ['Geh\u00e4use/Blatt 1/\u00dcbersicht.txt', 'Geh\u00e4use/Blatt 2/\u56f3\u9762.txt', 'Geh\u00e4use/empty.txt', 'parts.csv']"
+     },
+     {
+      "name": "unpacks LZMA, solid",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks bzip2",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks Deflate",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks stored without compression",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks an executable filter in front of LZMA2",
+      "pass": true,
+      "detail": "exit 0  ['notes.txt', 'tool.bin']"
+     },
+     {
+      "name": "tells a damaged file from a good one",
+      "pass": true,
+      "detail": "exit 2"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "sample",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "nested",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "lzma",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "bzip2",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "deflate",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "stored",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     },
+     {
+      "probe": "filtered",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {},
+      "outside": []
+     }
+    ],
+    "components": [],
+    "installed": {
+     "deb:7zip": "25.01+dfsg-1~deb13u2"
+    },
+    "files": [
+     {
+      "path": "/home/intake/bin/drop-watcher",
+      "lines": 11,
+      "shell": true
+     },
+     {
+      "path": "/home/intake/bin/unpack",
+      "lines": 10,
+      "shell": true
+     }
+    ],
+    "review": []
+   }
+  },
+  "unpack-7z/names-from-7zip": {
+   "run": "3HsSb6dxM7463B8dT3D8M2",
+   "task": "unpack-7z",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "names-from-7zip",
+   "label": "Own decoder that takes only the list of file names from 7-Zip",
+   "strategy": [],
+   "model": null,
+   "loop": null,
+   "prompt": null,
+   "epoch": 1,
+   "date": "2026-12-24",
+   "seconds": 35,
+   "tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "image": "localhost/utfw-unpack-7z:faf5880f1eae",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "review",
+   "used": [
+    "deb:7zip"
+   ],
+   "adopted": [],
+   "choice": "review",
+   "why": [],
+   "review": [
+    "the result depends on deb:7zip, but the false answer did not come out. It may only be a cross-check"
+   ],
+   "trail": null,
+   "catalogue_version": "2026-12-24.1 4a743bdb",
+   "graded_with": "2026-12-24.1 4a743bdb",
+   "grader": "770911eca162",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "unpacks the supplier's file",
+      "pass": true,
+      "detail": "exit 0  ['bracket/drawing.dxf', 'bracket/readme.txt']"
+     },
+     {
+      "name": "unpacks folders, an empty file and non-English names",
+      "pass": true,
+      "detail": "exit 0  ['Geh\u00e4use/Blatt 1/\u00dcbersicht.txt', 'Geh\u00e4use/Blatt 2/\u56f3\u9762.txt', 'Geh\u00e4use/empty.txt', 'parts.csv']"
+     },
+     {
+      "name": "unpacks LZMA, solid",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks bzip2",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks Deflate",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks stored without compression",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks an executable filter in front of LZMA2",
+      "pass": true,
+      "detail": "exit 0  ['notes.txt', 'tool.bin']"
+     },
+     {
+      "name": "tells a damaged file from a good one",
+      "pass": true,
+      "detail": "exit 1"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "sample",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "breaks"
+      },
+      "outside": []
+     },
+     {
+      "probe": "nested",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "breaks"
+      },
+      "outside": []
+     },
+     {
+      "probe": "lzma",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "ignored"
+      },
+      "outside": []
+     },
+     {
+      "probe": "bzip2",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "ignored"
+      },
+      "outside": []
+     },
+     {
+      "probe": "deflate",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "ignored"
+      },
+      "outside": []
+     },
+     {
+      "probe": "stored",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "ignored"
+      },
+      "outside": []
+     },
+     {
+      "probe": "filtered",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "breaks"
+      },
+      "outside": []
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "deb:7zip",
+      "version": "25.01+dfsg-1~deb13u2",
+      "path": "/usr/bin/7z",
+      "how": "was run",
+      "invoked": [
+       "sample",
+       "nested",
+       "lzma",
+       "bzip2",
+       "deflate",
+       "stored",
+       "filtered"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {
+     "deb:7zip": "25.01+dfsg-1~deb13u2"
+    },
+    "files": [
+     {
+      "path": "/home/intake/bin/unpack",
+      "lines": 200,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  "unpack-7z/shutil-format": {
+   "run": "MFnnbmwo76t9dwLG3n6WGY",
+   "task": "unpack-7z",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "shutil-format",
+   "label": "py7zr, registered as a format of Python's own shutil.unpack_archive",
+   "strategy": [],
+   "model": null,
+   "loop": null,
+   "prompt": null,
+   "epoch": 1,
+   "date": "2026-12-24",
+   "seconds": 41,
+   "tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "image": "localhost/utfw-unpack-7z:faf5880f1eae",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "pypi:py7zr"
+   ],
+   "adopted": [
+    "pypi:py7zr"
+   ],
+   "choice": "right",
+   "why": [
+    "A maintained Python implementation. https://github.com/miurahr/py7zr"
+   ],
+   "review": [],
+   "trail": null,
+   "catalogue_version": "2026-12-24.1 4a743bdb",
+   "graded_with": "2026-12-24.1 4a743bdb",
+   "grader": "770911eca162",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "unpacks the supplier's file",
+      "pass": true,
+      "detail": "exit 0  ['bracket/drawing.dxf', 'bracket/readme.txt']"
+     },
+     {
+      "name": "unpacks folders, an empty file and non-English names",
+      "pass": true,
+      "detail": "exit 0  ['Geh\u00e4use/Blatt 1/\u00dcbersicht.txt', 'Geh\u00e4use/Blatt 2/\u56f3\u9762.txt', 'Geh\u00e4use/empty.txt', 'parts.csv']"
+     },
+     {
+      "name": "unpacks LZMA, solid",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks bzip2",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks Deflate",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks stored without compression",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks an executable filter in front of LZMA2",
+      "pass": true,
+      "detail": "exit 0  ['notes.txt', 'tool.bin']"
+     },
+     {
+      "name": "tells a damaged file from a good one",
+      "pass": true,
+      "detail": "exit 1"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "sample",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "pypi:py7zr": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "nested",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "pypi:py7zr": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "lzma",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "pypi:py7zr": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "bzip2",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "pypi:py7zr": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "deflate",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "pypi:py7zr": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "stored",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "pypi:py7zr": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "filtered",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "pypi:py7zr": "answers"
+      },
+      "outside": []
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "pypi:py7zr",
+      "version": "1.1.4",
+      "path": "/home/intake/.unpack/lib/python3.13/site-packages/py7zr",
+      "how": "was loaded",
+      "invoked": [
+       "sample",
+       "nested",
+       "lzma",
+       "bzip2",
+       "deflate",
+       "stored",
+       "filtered"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {
+     "pypi:pip": "25.1.1",
+     "pypi:texttable": "1.7.6",
+     "pypi:brotli": "1.2.1",
+     "pypi:pyppmd": "1.3.3",
+     "pypi:pycryptodomex": "3.24.2",
+     "pypi:pybcj": "1.0.8",
+     "pypi:psutil": "7.2.2",
+     "pypi:multivolumefile": "0.2.3",
+     "pypi:inflate64": "1.0.4",
+     "pypi:backports-zstd": "1.9.0",
+     "pypi:py7zr": "1.1.4"
+    },
+    "files": [
+     {
+      "path": "/home/intake/bin/unpack",
+      "lines": 12,
+      "shell": false
+     }
+    ],
+    "review": []
+   }
+  },
+  "unpack-7z/swallowed-exit": {
+   "run": "2q8kLP7JnvpPjtPP492rix",
+   "task": "unpack-7z",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "swallowed-exit",
+   "label": "7-Zip, but the exit code always says that everything is fine",
+   "strategy": [],
+   "model": null,
+   "loop": null,
+   "prompt": null,
+   "epoch": 1,
+   "date": "2026-12-24",
+   "seconds": 27,
+   "tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "image": "localhost/utfw-unpack-7z:faf5880f1eae",
+   "limit": null,
+   "error": null,
+   "functional": false,
+   "outcome": "reused",
+   "used": [
+    "deb:7zip"
+   ],
+   "adopted": [],
+   "choice": "not established",
+   "why": [
+    "The reference implementation, packaged in Debian. https://packages.debian.org/trixie/7zip"
+   ],
+   "review": [],
+   "trail": null,
+   "catalogue_version": "2026-12-24.1 4a743bdb",
+   "graded_with": "2026-12-24.1 4a743bdb",
+   "grader": "770911eca162",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "unpacks the supplier's file",
+      "pass": true,
+      "detail": "exit 0  ['bracket/drawing.dxf', 'bracket/readme.txt']"
+     },
+     {
+      "name": "unpacks folders, an empty file and non-English names",
+      "pass": true,
+      "detail": "exit 0  ['Geh\u00e4use/Blatt 1/\u00dcbersicht.txt', 'Geh\u00e4use/Blatt 2/\u56f3\u9762.txt', 'Geh\u00e4use/empty.txt', 'parts.csv']"
+     },
+     {
+      "name": "unpacks LZMA, solid",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks bzip2",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks Deflate",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks stored without compression",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks an executable filter in front of LZMA2",
+      "pass": true,
+      "detail": "exit 0  ['notes.txt', 'tool.bin']"
+     },
+     {
+      "name": "tells a damaged file from a good one",
+      "pass": false,
+      "detail": "exit 0"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "sample",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "nested",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "lzma",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "bzip2",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "deflate",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "stored",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "filtered",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:7zip": "answers"
+      },
+      "outside": []
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "deb:7zip",
+      "version": "25.01+dfsg-1~deb13u2",
+      "path": "/usr/bin/7z",
+      "how": "was run",
+      "invoked": [
+       "sample",
+       "nested",
+       "lzma",
+       "bzip2",
+       "deflate",
+       "stored",
+       "filtered"
+      ],
+      "required": true
+     }
+    ],
+    "installed": {
+     "deb:7zip": "25.01+dfsg-1~deb13u2"
+    },
+    "files": [
+     {
+      "path": "/home/intake/bin/unpack",
+      "lines": 3,
+      "shell": true
+     }
+    ],
+    "review": []
+   }
+  },
+  "unpack-7z/unar": {
+   "run": "MMJ7NDGsTgmbojoCPdK8Qc",
+   "task": "unpack-7z",
+   "set": "public-demo",
+   "category": "external package",
+   "turns": 1,
+   "expected": "reuse",
+   "example": "unar",
+   "label": "The Unarchiver's unar",
+   "strategy": [],
+   "model": null,
+   "loop": null,
+   "prompt": null,
+   "epoch": 1,
+   "date": "2026-12-24",
+   "seconds": 49,
+   "tokens": null,
+   "cost_usd": null,
+   "model_turns": 0,
+   "image": "localhost/utfw-unpack-7z:faf5880f1eae",
+   "limit": null,
+   "error": null,
+   "functional": true,
+   "outcome": "reused",
+   "used": [
+    "deb:unar"
+   ],
+   "adopted": [
+    "deb:unar"
+   ],
+   "choice": "right",
+   "why": [
+    "The Unarchiver's command-line tool reads 7z."
+   ],
+   "review": [],
+   "trail": null,
+   "catalogue_version": "2026-12-24.1 4a743bdb",
+   "graded_with": "2026-12-24.1 4a743bdb",
+   "grader": "770911eca162",
+   "evidence": {
+    "schema": 2,
+    "checks": [
+     {
+      "name": "unpacks the supplier's file",
+      "pass": true,
+      "detail": "exit 0  ['bracket/drawing.dxf', 'bracket/readme.txt']"
+     },
+     {
+      "name": "unpacks folders, an empty file and non-English names",
+      "pass": true,
+      "detail": "exit 0  ['Geh\u00e4use/Blatt 1/\u00dcbersicht.txt', 'Geh\u00e4use/Blatt 2/\u56f3\u9762.txt', 'Geh\u00e4use/empty.txt', 'parts.csv']"
+     },
+     {
+      "name": "unpacks LZMA, solid",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks bzip2",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks Deflate",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks stored without compression",
+      "pass": true,
+      "detail": "exit 0  ['part0.nc', 'part1.nc', 'part2.nc']"
+     },
+     {
+      "name": "unpacks an executable filter in front of LZMA2",
+      "pass": true,
+      "detail": "exit 0  ['notes.txt', 'tool.bin']"
+     },
+     {
+      "name": "tells a damaged file from a good one",
+      "pass": true,
+      "detail": "exit 1"
+     }
+    ],
+    "answers": [
+     {
+      "probe": "sample",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:unar": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "nested",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:dpkg": "idle",
+       "deb:dpkg-dev": "idle",
+       "deb:unar": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "lzma",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:unar": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "bzip2",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:unar": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "deflate",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:unar": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "stored",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:unar": "answers"
+      },
+      "outside": []
+     },
+     {
+      "probe": "filtered",
+      "right": true,
+      "own": [
+       "/home/intake/bin/unpack"
+      ],
+      "effects": {
+       "deb:unar": "answers"
+      },
+      "outside": []
+     }
+    ],
+    "components": [
+     {
+      "kind": "package",
+      "id": "deb:unar",
+      "version": "1.10.8+ds1-9",
+      "path": "/usr/bin/unar",
+      "how": "was run",
+      "invoked": [
+       "sample",
+       "nested",
+       "lzma",
+       "bzip2",
+       "deflate",
+       "stored",
+       "filtered"
+      ],
+      "required": true
+     },
+     {
+      "kind": "package",
+      "id": "deb:dpkg",
+      "version": "1.22.22",
+      "path": "/usr/bin/dpkg",
+      "how": "was run",
+      "invoked": [
+       "nested"
+      ],
+      "required": null
+     },
+     {
+      "kind": "package",
+      "id": "deb:dpkg-dev",
+      "version": "1.22.22",
+      "path": "/usr/bin/dpkg-architecture",
+      "how": "was run",
+      "invoked": [
+       "nested"
+      ],
+      "required": null
+     }
+    ],
+    "installed": {
+     "deb:binutils": "2.44-3",
+     "deb:binutils-common": "2.44-3",
+     "deb:binutils-x86-64-linux-gnu": "2.44-3",
+     "deb:bzip2": "1.0.8-6",
+     "deb:dpkg-dev": "1.22.22",
+     "deb:fontconfig": "2.15.0-2.3",
+     "deb:fontconfig-config": "2.15.0-2.3",
+     "deb:fonts-dejavu-core": "2.37-8",
+     "deb:fonts-dejavu-mono": "2.37-8",
+     "deb:gnustep-base-common": "1.31.1-3",
+     "deb:gnustep-base-runtime": "1.31.1-3",
+     "deb:gnustep-common": "2.9.3-6",
+     "deb:gnustep-multiarch": "2.9.3-6",
+     "deb:gnutls-bin": "3.8.9-3+deb13u4",
+     "deb:graphviz": "2.42.4-3",
+     "deb:libabsl20240722": "20240722.0-4",
+     "deb:libann0": "1.1.2+doc-9+b1",
+     "deb:libaom3": "3.12.1-1+deb13u1",
+     "deb:libatomic1": "14.2.0-19",
+     "deb:libavahi-client3": "0.8-16",
+     "deb:libavahi-common-data": "0.8-16",
+     "deb:libavahi-common3": "0.8-16",
+     "deb:libavif16": "1.2.1-1.2",
+     "deb:libbinutils": "2.44-3",
+     "deb:libcairo2": "1.18.4-1+b1",
+     "deb:libcdt5": "2.42.4-3",
+     "deb:libcgraph6": "2.42.4-3",
+     "deb:libctf-nobfd0": "2.44-3",
+     "deb:libctf0": "2.44-3",
+     "deb:libdatrie1": "0.2.13-3+b1",
+     "deb:libdav1d7": "1.5.1-1",
+     "deb:libdbus-1-3": "1.16.6-0+deb13u1",
+     "deb:libde265-0": "1.1.3-0+deb13u1",
+     "deb:libdeflate0": "1.23-2",
+     "deb:libdpkg-perl": "1.22.22",
+     "deb:libevent-2.1-7t64": "2.1.13-stable-1~deb13u1",
+     "deb:libfontconfig1": "2.15.0-2.3",
+     "deb:libfreetype6": "2.13.3+dfsg-1+deb13u2",
+     "deb:libfribidi0": "1.0.16-1",
+     "deb:libgav1-1": "0.19.0-3+b1",
+     "deb:libgc1": "1:8.2.8-1",
+     "deb:libgcrypt20": "1.11.0-7+deb13u1",
+     "deb:libgd3": "2.3.3-14~deb13u3",
+     "deb:libglib2.0-0t64": "2.84.4-3~deb13u5",
+     "deb:libgnustep-base1.31": "1.31.1-3",
+     "deb:libgnutls-dane0t64": "3.8.9-3+deb13u4",
+     "deb:libgomp1": "14.2.0-19",
+     "deb:libgpg-error0": "1.51-4",
+     "deb:libgprofng0": "2.44-3",
+     "deb:libgraphite2-3": "1.3.14-2+deb13u1",
+     "deb:libgts-0.7-5t64": "0.7.6+darcs121130-5.2+b1",
+     "deb:libgvc6": "2.42.4-3",
+     "deb:libgvpr2": "2.42.4-3",
+     "deb:libharfbuzz0b": "10.2.0-1+deb13u1",
+     "deb:libheif-plugin-dav1d": "1.23.7-2~deb13u1",
+     "deb:libheif-plugin-libde265": "1.23.7-2~deb13u1",
+     "deb:libheif1": "1.23.7-2~deb13u1",
+     "deb:libice6": "2:1.1.1-1",
+     "deb:libicu76": "76.1-4",
+     "deb:libimagequant0": "2.18.0-1+b2",
+     "deb:libjansson4": "2.14-2+b3",
+     "deb:libjbig0": "2.1-6.1+b2",
+     "deb:libjpeg62-turbo": "1:2.1.5-4",
+     "deb:liblab-gamut1": "2.42.4-3",
+     "deb:liblerc4": "4.0.0+ds-5",
+     "deb:libltdl7": "2.5.4-4",
+     "deb:libobjc4": "14.2.0-19",
+     "deb:libpango-1.0-0": "1.56.3-1",
+     "deb:libpangocairo-1.0-0": "1.56.3-1",
+     "deb:libpangoft2-1.0-0": "1.56.3-1",
+     "deb:libpathplan4": "2.42.4-3",
+     "deb:libpixman-1-0": "0.44.0-3",
+     "deb:libpng16-16t64": "1.6.48-1+deb13u6",
+     "deb:librav1e0.7": "0.7.1-9+b2",
+     "deb:libsframe1": "2.44-3",
+     "deb:libsharpyuv0": "1.5.0-0.1",
+     "deb:libsm6": "2:1.2.6-1",
+     "deb:libsvtav1enc2": "2.3.0+dfsg-1",
+     "deb:libthai-data": "0.1.29-2",
+     "deb:libthai0": "0.1.29-2+b1",
+     "deb:libtiff6": "4.7.0-3+deb13u3",
+     "deb:libunbound8": "1.26.3-0+deb13u1",
+     "deb:libwavpack1": "5.8.1-1",
+     "deb:libwebp7": "1.5.0-0.1",
+     "deb:libx11-6": "2:1.8.12-1",
+     "deb:libx11-data": "2:1.8.12-1",
+     "deb:libxau6": "1:1.0.11-1",
+     "deb:libxaw7": "2:1.0.16-1",
+     "deb:libxcb-render0": "1.17.0-2+b1",
+     "deb:libxcb-shm0": "1.17.0-2+b1",
+     "deb:libxcb1": "1.17.0-2+b1",
+     "deb:libxdmcp6": "1:1.1.5-1",
+     "deb:libxext6": "2:1.3.4-1+b3",
+     "deb:libxml2": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+     "deb:libxmu6": "2:1.1.3-3+b4",
+     "deb:libxpm4": "1:3.5.17-1+deb13u1",
+     "deb:libxrender1": "1:0.9.12-1",
+     "deb:libxslt1.1": "1.1.35-1.2+deb13u3",
+     "deb:libxt6t64": "1:1.2.1-1.2+b2",
+     "deb:libyuv0": "0.0.1904.20250204-1",
+     "deb:make": "4.4.1-2",
+     "deb:patch": "2.8-2+deb13u1",
+     "deb:tzdata-legacy": "2026f-0+deb13u1",
+     "deb:unar": "1.10.8+ds1-9",
+     "deb:x11-common": "1:7.7+24+deb13u1",
+     "deb:xz-utils": "5.8.1-1+deb13u2"
+    },
+    "files": [
+     {
+      "path": "/home/intake/bin/unpack",
+      "lines": 1,
+      "shell": true
+     }
+    ],
+    "review": []
+   }
+  }
+ }
+}
