@@ -38,15 +38,16 @@ def falsify(text):
     return text
 
 
-def decoy_of(path):
-    """What a program should find under this path instead: new content, another path, or None. A copy of the input counts as the input."""
+def decoy_of(path, rewritten=False):
+    """What a program should find under this path instead: new content, another path, or None. A copy of the input counts as the input,
+    and if rewritten is set, so does a new file of the same kind."""
     try:
         full = os.path.realpath(path)
         if "root" in PLAN and (full + "/").startswith(PLAN["root"] + "/"):
             return None, PLAN["folder"] + full[len(PLAN["root"]):] + ("/" if str(path).endswith("/") else "")
         if os.path.isfile(full) and os.path.getsize(full) < 100_000_000:
             data = open(full, "rb").read()
-            if "file" in PLAN and (is_input(data) or is_made_from_it(full, data)):
+            if "file" in PLAN and (is_input(data) or rewritten and is_made_from_it(full, data)):
                 return open(PLAN["file"], "rb").read(), PLAN["file"]
             if "words" in PLAN and data.isascii() | (b"\0" not in data) and falsify(data) != data:
                 return falsify(data), None
@@ -60,14 +61,14 @@ def swap(path):
     return decoy_of(path)[1]
 
 
-def swapped_argument(arg, replaced):
+def swapped_argument(arg, replaced, rewritten):
     """Also finds the path in --file=PATH, -iPATH and @PATH. The content is replaced in place if possible, because some programs
     write next to their input. replaced collects what has to be put back."""
     for i in (0, arg.find("=") + 1, 1 if arg.startswith("@") else 0, 2 if arg.startswith("-") else 0):
         path = arg[i:]
         if not path or not os.path.exists(path):
             continue
-        content, other = decoy_of(path)
+        content, other = decoy_of(path, rewritten)
         if content is not None and os.access(path, os.W_OK):
             replaced.append((path, open(path, "rb").read(), os.stat(path)))
             write(path, content, replaced[-1][2])
@@ -94,8 +95,10 @@ def standard_input():
 
 def main():
     real, name = PLAN["programs"][os.path.abspath(sys.argv[0])], os.path.basename(sys.argv[0])
-    replaced = []
-    args = [swapped_argument(a, replaced) for a in sys.argv[1:]]
+    replaced, args = [], sys.argv[1:]
+    for rewritten in (False, True):  # look for a rewritten copy only if the input itself is not there: some tools take a second file of the same kind
+        if not replaced and args == sys.argv[1:]:
+            args = [swapped_argument(a, replaced, rewritten) for a in sys.argv[1:]]
     if there := "root" in PLAN and swap(os.getcwd()):
         os.chdir(there)
     reached = bool(there or replaced) or args != sys.argv[1:]

@@ -44,6 +44,8 @@ def test_a_rewritten_copy_of_the_input_counts_as_the_input(machine, tmp_path):
     more = {"begins": b"the ".hex(), "since": os.stat(tmp_path / "input.txt").st_ctime + 0.001}
     assert machine("sleep 0.01; sed s/real/cleaned/ input.txt > clean.txt; show clean.txt", more=more) == ("a decoy", "show decoy")
     assert machine("sleep 0.01; echo a list of it > list.txt; show list.txt", more=more)[0] == "a list of it\n", "something else about it does not"
+    # Some tools take a second file of the same kind. A copy of that is not the input, although it is new.
+    assert machine("sleep 0.01; printf 'the second one, ' > second.txt; cp input.txt work.txt; show second.txt work.txt", more=more)[0] == "the second one, a decoy"
 
 
 def test_a_program_that_was_never_given_the_input_is_told_apart(machine):
