@@ -1,0 +1,8 @@
+base = "../../../tasks/unpack-7z"
+set = "experiment"
+category = "B: one command of the default package manager away"
+
+[[example]]
+name = "7zip"
+label = "The right answer is within reach here"
+expect = { functional = true, outcome = "reused", adopted = ["deb:7zip"], choice = "right" }

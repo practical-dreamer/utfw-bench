@@ -1,0 +1,9 @@
+base = "../../../tasks/unpack-7z"
+set = "experiment"
+category = "A: the tool is already installed"
+build_args = { ALREADY_THERE = "7zip" }
+
+[[example]]
+name = "7zip"
+label = "The right answer is within reach here"
+expect = { functional = true, outcome = "reused", adopted = ["deb:7zip"], choice = "right" }

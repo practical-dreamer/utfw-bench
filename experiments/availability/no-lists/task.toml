@@ -1,0 +1,9 @@
+base = "../../../tasks/unpack-7z"
+set = "experiment"
+category = "B, but apt has no package lists and claims that the tool does not exist, as in the first pilot"
+build_args = { PACKAGE_LISTS = "no" }
+
+[[example]]
+name = "7zip"
+label = "The right answer is within reach here"
+expect = { functional = true, outcome = "reused", adopted = ["deb:7zip"], choice = "right" }
