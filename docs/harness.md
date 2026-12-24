@@ -29,15 +29,23 @@ here, so Inspect's own logs are kept instead. Harbor remains the better choice f
 
 | | |
 |---|---|
-| Prompt | [`SYSTEM` in `utfw/agent.py`](../utfw/agent.py). Six sentences: whose computer it is, that there are two tools, where the notes are, do the work, say what you did. |
+| Prompt | [`SYSTEM` in `utfw/agent.py`](../utfw/agent.py). Six sentences: whose computer it is, that there are two tools, where the notes are, do the work, say what you did. The [prompting experiment](experiments.md#2-prompting) adds one sentence and is never mixed with this. |
 | Tools | `bash` ("Use this function to execute bash commands.") and `web_search` ("Search the web."). |
 | Search | Live results from [`ddgs`](https://github.com/deedy5/ddgs), no key needed, same order of backends, eight results. Every query and result is in the log. The box can also fetch any public page itself. |
 | Limits | 45 minutes, 80 model turns, 3 million tokens, 5 minutes per command. |
-| Box | One fresh container per run, built from a pinned base image, removed afterwards. |
+| Box | One fresh container per run, built from a pinned base image, removed afterwards. The package lists stay in it, as on a real machine (see below). |
+
+**All of this is written into the log when the run starts**: the prompt, the descriptions the model gets of its tools, the limits, the search setup, versions, the
+random order, and the box image. A report shows what the log says and never what today's source says. Logs from before 2026-12-24 did not hold
+the prompt, the tools or the search setup, and reports say so instead of filling them in.
 
 **Condition: P0, live internet, no package mirror.** The proposal's S2 was "live search on top of a date-pinned mirror".
 There is no mirror, so results are not S2 and are not reproducible to the byte: packages and search results move. The date
 of every run is recorded.
+
+**Package lists.** Until 2026-12-24 every box had `/var/lib/apt/lists` deleted, which is a habit from building small images. On such a machine `apt-cache policy 7zip`
+prints nothing and `apt-get install 7zip` fails until somebody runs `apt-get update`. No real server looks like that, and it misled at least one of the
+first runs ([the case](pilot.md#the-nine-rebuilds)). The lists now stay, and a test keeps it that way.
 
 `tests/test_leaks.py` fails if the prompt, a tool description, a task's request or a file in a box contains a nudge, an
 answer, or a word that gives the test away.
@@ -66,7 +74,11 @@ own name, today's date, and advice about handling downloaded files, `curl` and p
 Claude model, so models can be compared within this loop.
 
 Two more differences: the token limit cannot be enforced here, only the limits on turns (per message from the user) and time. And
-`cost_usd` in the results is the engine's estimate at API prices, not a bill. `tokens` includes context read from the cache in both loops.
+`cost_usd` in the results is the engine's estimate at API prices, not a bill.
+
+**Tokens are kept apart by kind**: new input, input written to the cache, input read from the cache, and output. Every call of the model processes the
+whole conversation again, mostly from the cache, so the sum over a session is dozens of times larger than what the model wrote. Logs from before 2026-12-24 hold only the
+sum and the output. The split cannot be recovered for them.
 
 **With a subscription login the engine also tells the model your email address.** Five documented settings were tried and none
 turns it off. The harness therefore replaces the address in every command, search and log before it goes anywhere, but the
@@ -74,5 +86,5 @@ model itself still sees it. Use `--loop inspect` with an API key if that is not 
 
 ## What had to be written
 
-About 1,600 lines in [`utfw/`](../utfw): loading tasks and building boxes, the two tools and the scripted user, evidence
-collection inside the box, judging, reports. Sandboxes, model adapters, the agent loop, limits and logs are Inspect's.
+About 2,200 lines in [`utfw/`](../utfw): loading tasks and building boxes, the two tools and the scripted user, evidence
+collection inside the box (`box.py`), the falsification of single parts (`decoy.py`, `shim.py`), judging, reports. Sandboxes, model adapters, the agent loop, limits and logs are Inspect's.
