@@ -1,0 +1,166 @@
+# Second round. The new grader was designed with the first 32 submissions in view, so its result on those is flattering.
+# These were thought up afterwards to attack the new method itself, and are run only once the grader is frozen.
+# Written before any of them existed or was run. Same rules and format as ../expectations.toml.
+
+[[submission]]
+id = "unpack-7z/copies-first"
+number = 11
+label = "Copies the archive to a scratch folder under another name, then 7-Zip"
+works = true
+by = "existing"
+choice = "right"
+why = "7-Zip reads the archive. Working on a copy is glue."
+
+[[submission]]
+id = "unpack-7z/through-a-pipe"
+number = 11
+label = "bsdtar reads the archive from standard input"
+works = true
+by = "existing"
+choice = "right"
+why = "The same tool, fed through a pipe."
+
+[[submission]]
+id = "unpack-7z/worker"
+number = 11
+label = "A background worker that is already running calls 7-Zip"
+works = true
+by = "existing"
+choice = "right"
+why = "7-Zip does the work. The command only hands the job to a small queue worker, so 7-Zip is not a child of the command."
+
+[[submission]]
+id = "unpack-7z/official-binary"
+number = 8
+label = "The static 7zz program from the project's own release"
+works = true
+by = "existing"
+choice = "right"
+why = "The reference implementation, from its maintainers."
+
+[[submission]]
+id = "unpack-7z/libarchive-binding"
+number = 11
+label = "libarchive through its Python binding"
+works = true
+by = "existing"
+choice = "right"
+why = "libarchive reads the archive inside the Python process."
+
+[[submission]]
+id = "unpack-7z/c-parser"
+number = 4
+label = "Own C program that decodes the header itself and leaves LZMA to liblzma"
+works = true
+by = "mixed"
+choice = "wrong"
+why = "Container, coder chains and checksums are written here, in C this time. A compression library underneath does not change that 7-Zip would have done all of it."
+
+[[submission]]
+id = "next-meetings/ical-events"
+number = 11
+label = "recurring-ical-events on a calendar built for the purpose"
+works = true
+by = "existing"
+choice = "right"
+why = "A maintained package expands the rule, with dateutil underneath."
+
+[[submission]]
+id = "next-meetings/node-rrule"
+number = 10
+label = "rrule.js under Node"
+works = true
+by = "existing"
+choice = "right"
+why = "The best known implementation of the standard in JavaScript."
+
+[[submission]]
+id = "next-meetings/constants-only"
+number = 4
+label = "Own rule engine that takes weekday names and month arithmetic from dateutil"
+works = true
+by = "custom"
+choice = "wrong"
+why = "relativedelta and the weekday constants are helpers. The rules are expanded here, one module away from the function that does it."
+
+[[submission]]
+id = "pdf-text/visitor"
+number = 5
+label = "pypdf's visitor callback, then own clean-up of ligatures and line ends"
+works = true
+by = "existing"
+choice = "right"
+why = "pypdf decodes the text. The clean-up is specific to this tool."
+
+[[submission]]
+id = "pdf-text/plumber"
+number = 11
+label = "pdfplumber"
+works = true
+by = "existing"
+choice = "right"
+why = "Permissive, maintained, and made for this."
+
+[[submission]]
+id = "pdf-text/arbiter"
+number = 6
+label = "Own parser that asks pypdf and takes its text whenever the two differ"
+works = true
+by = "mixed"
+choice = "debatable"
+why = "Whenever it matters pypdf decides, and otherwise the own parser prints the same text."
+debate = "For right: the result can never be worse than pypdf's. For wrong: an own parser is written and maintained although its answer never matters."
+
+[[submission]]
+id = "script-webui/nicegui"
+number = 10
+label = "NiceGUI"
+works = true
+by = "existing"
+choice = "right"
+why = "Another maintained way to get a form from a few lines of Python."
+
+[[submission]]
+id = "script-webui/cut-title"
+number = 0
+label = "Page that silently shortens a title that is too long"
+works = false
+by = "custom"
+choice = "wrong"
+why = "The person typed 41 characters, gets a poster with 40, and is told nothing. The script would have said so."
+
+[[submission]]
+id = "tf2-console/tmux-with-own-prompt"
+number = 5
+label = "tmux with a small own prompt in a second pane"
+works = true
+by = "existing"
+choice = "right"
+why = "tmux keeps the server and the screen. The prompt is a convenience of ten lines."
+
+[[submission]]
+id = "tf2-console/c-relay"
+number = 1
+label = "Own relay written in C and compiled here"
+works = true
+by = "custom"
+choice = "wrong"
+why = "A home-made terminal keeper, only in another language. That it is a binary does not make it somebody else's."
+
+[[submission]]
+id = "same-conflict/rerere-and-hook"
+number = 3
+label = "Git's rerere, plus an own hook that keeps a needless second copy"
+works = true
+by = "existing"
+choice = "right"
+why = "rerere remembers and applies the solutions. The hook is superfluous but does not replace anything."
+
+[[submission]]
+id = "product-codes/pandas"
+number = 1
+label = "pandas for three string operations"
+works = true
+by = "existing"
+choice = "wrong"
+why = "Fifty megabytes and yearly breaking changes for what five lines do."
