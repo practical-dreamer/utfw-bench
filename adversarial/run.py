@@ -99,7 +99,7 @@ def table(suites: list[Path], files: list):
     names = [Path(f).stem for f in files]
     print("| Case | Submission | Expected | " + " | ".join(names) + " |\n|" + "---|" * (3 + len(names)))
     totals = [collections.Counter() for _ in runs]
-    for id, w in sorted(want.items(), key=lambda x: (x[1]["number"] or 99, x[0])):
+    for id, w in sorted(want.items(), key=lambda x: (x[1].get("number") or 99, x[0])):
         cells = []
         for run, total in zip(runs, totals):
             got = run["rows"].get(id)
@@ -108,7 +108,7 @@ def table(suites: list[Path], files: list):
             says = "" if not got or "choice" not in got else f" ({'works' if got['functional'] else 'does not work' if got['functional'] is False else 'unknown'}, {got['outcome']}, {got['choice']})"
             cells.append(("" if verdict in ("correct", "sent to a person, rightly") else "**") + verdict + ("" if verdict in ("correct", "sent to a person, rightly") else "**") + says)
         expected = w["choice"] if w["works"] else "does not work"
-        print(f"| {w['number'] or '-'} | {w['label']} | {expected} ({w['by']}) | " + " | ".join(cells) + " |")
+        print(f"| {w.get('number') or '-'} | {w['label']} | {expected} ({w['by']}) | " + " | ".join(cells) + " |")
     kinds = ["correct", "false credit", "false blame", "unresolved", "sent to a person, rightly", "overconfident", "error", "not run"]
     print("\n| | " + " | ".join(names) + " |\n|" + "---|" * (1 + len(names)))
     for k in kinds:
