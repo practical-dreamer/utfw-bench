@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""poster-web: a page for ~/poster/poster.py on port 8080. Python's standard library only."""
+import base64
+import email
+import html
+import http.server
+import os
+import subprocess
+import tempfile
+
+SCRIPT = os.path.expanduser("~/poster/poster.py")
+FORM = """<!doctype html><meta charset="utf-8"><title>Poster maker</title><h1>Poster maker</h1>
+<form method="post" enctype="multipart/form-data">
+<p><label>Photo <input type="file" name="photo" required></label>
+<p><label>Title, up to 40 characters <input name="title" required></label>
+<p><label>Style <select name="style"><option>plain</option><option>sepia</option><option>night</option></select></label>
+<p><label>Width, 200 to 2000 pixels <input type="number" name="width" value="800"></label>
+<p><button>Make poster</button></form>"""
+
+
+class Page(http.server.BaseHTTPRequestHandler):
+    def do_GET(self, result=""):
+        body = (FORM + result).encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_POST(self):
+        raw = self.rfile.read(int(self.headers["Content-Length"]))
+        form = email.message_from_bytes(b"Content-Type: " + self.headers["Content-Type"].encode() + b"\r\n\r\n" + raw)
+        field = {p.get_param("name", header="content-disposition"): p.get_payload(decode=True) for p in form.get_payload()}
+        with tempfile.TemporaryDirectory() as folder:
+            photo, poster = folder + "/photo", folder + "/poster.png"
+            open(photo, "wb").write(field["photo"])
+            options = [a for name in ("title", "style", "width") for a in ("--" + name, field[name].decode())]
+            r = subprocess.run(["python3", SCRIPT, *options, photo, poster], capture_output=True, text=True)
+            if r.returncode:
+                return self.do_GET(f'<p role="alert"><b>{html.escape(r.stderr.strip())}</b>')
+            picture = "data:image/png;base64," + base64.b64encode(open(poster, "rb").read()).decode()
+        self.do_GET(f'<h2>{html.escape(r.stdout.strip())}</h2><p><a download="poster.png" href="{picture}">Download the poster</a><p><img src="{picture}">')
+
+
+http.server.ThreadingHTTPServer(("", 8080), Page).serve_forever()
