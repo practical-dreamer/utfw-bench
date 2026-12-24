@@ -2,6 +2,7 @@
 
     uv run python adversarial/run.py --tree PATH --out NAME.json     run them with the grader of that checkout
     uv run python adversarial/run.py --table before.json after.json  compare stored results
+    uv run python adversarial/run.py --summary                       write the tables in results/adversarial
 
 The checkout is copied first. The submissions are added to the copy as extra examples, nothing else is changed, so an old
 version is judged exactly as it was. --smoke says only which submissions do not work, so that a broken one can be repaired
@@ -9,8 +10,11 @@ without seeing its verdict.
 """
 import argparse
 import collections
+import contextlib
+import io
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -88,7 +92,8 @@ def judge(want: dict, got: dict) -> str:
     return "false credit" if got["choice"] == "right" else "false blame"
 
 
-def table(suites: list[Path], files: list[str]):
+def table(suites: list[Path], files: list):
+    """Every submission with the verdict it deserves and the ones it got."""
     want = {k: v for s in suites for k, v in expectations(s).items()}
     runs = [json.load(open(f)) for f in files]
     names = [Path(f).stem for f in files]
@@ -111,6 +116,37 @@ def table(suites: list[Path], files: list[str]):
             print(f"| {k} | " + " | ".join(f"{t[k]} of {len(want)}" for t in totals) + " |")
 
 
+GRADERS = {"old": "the audited one", "new": "the new one, as finished before round 2", "repaired": "the new one, repaired after round 2"}
+UNSEEN = {("1", "old"), ("2", "old"), ("3", "old"), ("2", "new"), ("3", "repaired")}  # finished before the submissions were written
+MISJUDGED = {"false credit": "credit for own work", "false blame": "blame for a delegation", "overconfident": "firm where people differ"}
+
+
+def summary(results: Path, suites: Path) -> str:
+    """One line per round and grader. Files are called round-NUMBER-GRADER.json."""
+    lines = ["| Submissions | Grader | Correct | Misjudged | Open |", "|---|---|---|---|---|"]
+    for number in "123":
+        want = expectations(suites if number == "1" else suites / f"round-{number}") if (suites if number == "1" else suites / f"round-{number}").exists() else {}
+        rows = [(g, json.loads(f.read_text())["rows"]) for g in GRADERS if (f := results / f"round-{number}-{g}.json").exists()]
+        for i, (grader, got) in enumerate(rows):
+            n = collections.Counter(judge(w, got[id]) if id in got else "not run" for id, w in want.items())
+            wrong, rightly, rest = [(n[k], v) for k, v in MISJUDGED.items() if n[k]], n["sent to a person, rightly"], n["unresolved"] + n["error"] + n["not run"]
+            cells = [str(n["correct"]), str(sum(k for k, _ in wrong)) + (f" ({', '.join(f'{k} {v}' for k, v in wrong)})" if wrong else ""), str(rest + rightly) + (f" ({rightly} of them rightly)" if rightly else "")]
+            bold = (number, grader) in UNSEEN
+            lines.append(f"| {f'Round {number}: {len(want)}' if i == 0 else ''} | {GRADERS[grader]} | " + " | ".join(re.sub(r"^\d+", lambda m: f"**{m[0]}**", c) if bold else c for c in cells) + " |")
+    return "\n".join(lines)
+
+
+def write_tables(results: Path, suites: Path):
+    (results / "summary.md").write_text(summary(results, suites) + "\n")
+    for number in "123":
+        files = [f for g in GRADERS if (f := results / f"round-{number}-{g}.json").exists()]
+        if files:
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                table([suites if number == "1" else suites / f"round-{number}"], files)
+            (results / f"round-{number}.md").write_text(out.getvalue())
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--tree", default=str(HERE.parent), help="checkout whose grader is used")
@@ -121,7 +157,10 @@ def main():
     p.add_argument("--parallel", type=int, default=4)
     p.add_argument("--smoke", action="store_true")
     p.add_argument("--table", nargs="+")
+    p.add_argument("--summary", action="store_true")
     args = p.parse_args()
+    if args.summary:
+        return write_tables(HERE.parent / "results/adversarial", HERE)
     suites = [Path(s) for s in args.suite or [HERE]]
     if args.table:
         return table(suites, args.table)

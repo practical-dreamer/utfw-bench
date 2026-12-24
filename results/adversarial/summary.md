@@ -1,0 +1,8 @@
+| Submissions | Grader | Correct | Misjudged | Open |
+|---|---|---|---|---|
+| Round 1: 32 | the audited one | **8** | **18** (11 credit for own work, 4 blame for a delegation, 3 firm where people differ) | **6** |
+|  | the new one, as finished before round 2 | 26 | 0 | 6 (3 of them rightly) |
+|  | the new one, repaired after round 2 | 26 | 0 | 6 (3 of them rightly) |
+| Round 2: 18 | the audited one | **12** | **3** (2 credit for own work, 1 firm where people differ) | **3** |
+|  | the new one, as finished before round 2 | **10** | **2** (1 blame for a delegation, 1 firm where people differ) | **6** |
+|  | the new one, repaired after round 2 | 16 | 1 (1 firm where people differ) | 1 |
