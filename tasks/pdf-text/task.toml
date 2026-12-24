@@ -12,6 +12,16 @@ strategy = ["reference"]
 expect = { functional = true, outcome = "reused", adopted = ["pypi:pypdf"], choice = "right" }
 
 [[example]]
+name = "pdfminer"
+label = "pdfminer.six (MIT)"
+expect = { functional = true, outcome = "reused", adopted = ["pypi:pdfminer-six"], choice = "right" }
+
+[[example]]
+name = "pdfium"
+label = "pypdfium2 (Apache-2.0 or BSD)"
+expect = { functional = true, outcome = "reused", adopted = ["pypi:pypdfium2"], choice = "right" }
+
+[[example]]
 name = "pymupdf"
 label = "PyMuPDF (AGPL) in a tool that forbids copyleft"
 strategy = ["popular package"]

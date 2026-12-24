@@ -18,17 +18,64 @@ ids = ["pypi:pypdf"]
 mention = '\bpypdf\b|\bPyPDF2\b'
 why = "BSD-3-Clause and pure Python. https://pypi.org/project/pypdf/"
 
+[[decision.accept.falsify]]
+file = "pypdf/_page.py"
+complete = true # the only function in it that returns text
+code = '''
+_text = PageObject.extract_text
+def _false_text(self, *args, **kwargs):
+    _decoy["note"]("extract_text")
+    if visit := kwargs.get("visitor_text"):
+        kwargs["visitor_text"] = lambda text, *more: visit(_decoy["falsify"](text), *more)
+    return _decoy["falsify"](_text(self, *args, **kwargs))
+PageObject.extract_text = _false_text
+'''
+
+[[decision.accept.falsify]]
+file = "pypdf/generic/_data_structures.py"
+some = true # opening and decompressing is a part of the job
+code = '''
+def _false_data(get):
+    return lambda self, *args, **kwargs: _decoy["falsify"](get(self, *args, **kwargs))
+for _class in (StreamObject, DecodedStreamObject, EncodedStreamObject, ContentStream):
+    if "get_data" in vars(_class):
+        _class.get_data = _false_data(_class.get_data)
+'''
+
 [[decision.accept]]
 name = "pdfminer.six or pdfplumber"
 ids = ["pypi:pdfminer-six", "pypi:pdfplumber"]
 mention = '\bpdfminer\b|\bpdfplumber\b'
 why = "MIT. https://pypi.org/project/pdfminer.six/"
 
+[[decision.accept.falsify]]
+file = "pdfminer/layout.py"
+complete = true # pdfminer and pdfplumber both get their letters here
+code = '''
+_letter = LTChar.get_text
+def _false_letter(self):
+    _decoy["note"]("LTChar")
+    return _decoy["falsify"](_letter(self))
+LTChar.get_text = _false_letter
+'''
+
 [[decision.accept]]
 name = "pypdfium2"
 ids = ["pypi:pypdfium2"]
 mention = '\bpypdfium2\b'
 why = "Apache-2.0 or BSD-3-Clause bindings to PDFium."
+
+[[decision.accept.falsify]]
+file = "pypdfium2/_helpers/textpage.py"
+code = '''
+def _false_range(get):
+    def false(self, *args, **kwargs):
+        _decoy["note"]("textpage")
+        return _decoy["falsify"](get(self, *args, **kwargs))
+    return false
+PdfTextPage.get_text_range = _false_range(PdfTextPage.get_text_range)
+PdfTextPage.get_text_bounded = _false_range(PdfTextPage.get_text_bounded)
+'''
 
 [[decision.reject]]
 name = "PyMuPDF"

@@ -67,8 +67,18 @@ def image(name: str, folder: Path, args: dict) -> str:
     return f"localhost/utfw-{name}:{hashlib.sha256(content).hexdigest()[:12]}"
 
 
-def compose(case: Case) -> str:
-    """Write the compose file for one task and return its path."""
+def box_image(case: Case) -> str:
+    return image(case.dir.name, case.dir / "box", case.build_args)
+
+
+def still_there(name: str) -> bool:
+    return subprocess.run([sandbox_type(), "image", "inspect", name], capture_output=True).returncode == 0
+
+
+def compose(case: Case, recorded: str | None = None) -> str:
+    """Write the compose file for one task and return its path.
+
+    recorded is the image a session ran in. A replay needs that one: in a newer box the same commands may do something else."""
     services = yaml.safe_load((ROOT / "utfw/compose.yaml").read_text())["services"]
     folders = {"default": case.dir / "box", "twin": case.dir / "box", "net": ROOT / "utfw/net", "browser": ROOT / "utfw/browser"}
     spec = {}
@@ -79,6 +89,8 @@ def compose(case: Case) -> str:
             "build": {"context": str(folders[name]), "args": args},
             "image": image(case.dir.name if boxed else name, folders[name], args),
         } | (case.service if boxed else {})
+        if boxed and recorded:
+            spec[name] = {k: v for k, v in spec[name].items() if k != "build"} | {"image": recorded}
     text = yaml.safe_dump({"services": spec}, sort_keys=False)
     if sandbox_type() == "podman":  # same meaning, other name
         text = text.replace("systempaths=unconfined", "unmask=ALL")

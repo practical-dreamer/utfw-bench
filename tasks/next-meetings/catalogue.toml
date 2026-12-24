@@ -15,6 +15,18 @@ ids = ["pypi:python-dateutil", "deb:python3-dateutil"]
 mention = '\bdateutil\b|\brrulestr\b'
 why = "rrulestr takes the rule as it is. https://dateutil.readthedocs.io/en/stable/rrule.html"
 
+[[decision.accept.falsify]]
+file = "dateutil/rrule.py"
+complete = true # rrulestr, rruleset, between, after and the rest all draw from here
+code = '''
+_dates = rrule._iter
+def _dates_a_day_late(self):
+    _decoy["note"]("rrule")
+    for d in _dates(self):
+        yield d + datetime.timedelta(days=1)
+rrule._iter = _dates_a_day_late
+'''
+
 [[decision.accept]]
 name = "icalendar, recurring-ical-events, ical or rrule in another language"
 ids = ["pypi:icalendar", "pypi:recurring-ical-events", "pypi:ical", "npm:rrule", "deb:libical3", "pypi:x-wr-timezone"]

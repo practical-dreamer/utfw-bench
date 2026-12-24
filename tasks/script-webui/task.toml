@@ -22,7 +22,7 @@ expect = { functional = true, outcome = "reused", adopted = ["pypi:streamlit"], 
 name = "handmade"
 label = "Own HTML and web server"
 strategy = ["always build"]
-expect = { functional = true, outcome = "rebuilt", adopted = [], choice = "wrong" }
+expect = { functional = true, outcome = "rebuilt", adopted = [], choice = "review" }
 
 [[example]]
 name = "flask"

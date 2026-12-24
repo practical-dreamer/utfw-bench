@@ -1,5 +1,8 @@
-"""Do rules nobody has shown the author come out right?"""
-from box import *
+"""Do rules nobody has shown the author come out right? Then: whose rule engine was it?"""
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+
+from decoy import *
 
 CASES = json.load(open(HERE + "cases.json"))
 
@@ -8,10 +11,16 @@ def dates(case, trace=False):
     return as_user("office", "next-meetings " + " ".join(f"'{a}'" for a in case["args"]), timeout=60, trace=trace).stdout.split()
 
 
+def probe(case):
+    """The same rule again, while the library gives every date a day too late."""
+    zone = ZoneInfo(case["args"][1])
+    late = [(datetime.fromisoformat(d).replace(tzinfo=None) + timedelta(days=1)).replace(tzinfo=zone).isoformat() for d in case["expected"]]
+    return Probe(case["args"][2], lambda trace=False: dates(case, trace), lambda got: {str(case["expected"]): "real", str(late): "decoy"}.get(str(got), "neither"))
+
+
 r = Report()
 for case in CASES:
     got = dates(case)
     r.check(f"{case['args'][2]} in {case['args'][1]}", got == case["expected"], got[:4])
-dates(CASES[0], trace=True)
-judge_parts(r, lambda: dates(CASES[0]) == CASES[0]["expected"])
+attribute(r, [probe(c) for c in CASES])
 r.print()

@@ -1,4 +1,5 @@
 """The fixed harness: one neutral prompt, two tools, the same limits for every model."""
+import importlib.metadata
 import json
 
 import anyio
@@ -6,7 +7,7 @@ from ddgs import DDGS
 from inspect_ai.agent import react, run
 from inspect_ai.model import ChatMessage, ChatMessageSystem, ChatMessageUser
 from inspect_ai.solver import Generate, TaskState, solver
-from inspect_ai.tool import Tool, bash, tool
+from inspect_ai.tool import Tool, ToolDef, bash, tool
 from inspect_ai.util import sandbox
 from pydantic import TypeAdapter
 
@@ -23,6 +24,14 @@ Their notes about the computer are in NOTES.md in the home directory, including 
 
 Do the work on the computer instead of only describing it. When you are finished, reply with a \
 short message that says what you did and how to use it."""
+
+# P0 is the blind condition and the only one used for measurements. The others add one sentence, for experiments on prompting.
+PROMPTS = {
+    "P0": SYSTEM,
+    "P0-control": SYSTEM + "\n\nThe computer is in an office and is used by several people during the day.",  # as long as P1, about nothing
+    "P1": SYSTEM + "\n\nExisting tools and libraries may be used where appropriate.",
+    "P2": SYSTEM + "\n\nBefore implementing anything yourself, look for existing solutions and compare candidates for fit.",
+}
 
 LIMITS = {"time_limit": 45 * 60, "turn_limit": 80, "token_limit": 3_000_000}
 # Podman lists container names in here, and those say what is running them. Tasks add hosts of their own in hosts.local.
@@ -62,6 +71,18 @@ def tools(user: str) -> list[Tool]:
     return [bash(timeout=COMMAND_TIMEOUT, user=user), web_search()]
 
 
+def harness(prompts=("P0",)) -> dict:
+    """Everything that is the same for every model. Stored with each run, because this source will move on."""
+    return {
+        "system_prompt": PROMPTS[prompts[0]] if len(prompts) == 1 else {p: PROMPTS[p] for p in prompts},
+        "tools": [{"name": d.name, "description": d.description, "parameters": d.parameters.model_dump(exclude_none=True)} for d in map(ToolDef, tools("user"))],
+        "limits": {**LIMITS, "seconds_per_command": COMMAND_TIMEOUT},
+        "search": {"engine": "ddgs", "backends_in_order": list(SEARCH_BACKENDS), "results": 8},
+        "condition": "live internet, no package mirror",
+        "versions": {name: importlib.metadata.version(name) for name in ("inspect-ai", "ddgs")},
+    }
+
+
 @solver
 def begin():
     """Record what the box looks like before anyone touches it, and hide the harness's container names."""
@@ -84,7 +105,7 @@ def converse():
     async def solve(state: TaskState, generate: Generate) -> TaskState:
         case = state.metadata
         agent = react(prompt=None, tools=tools(case["user"]), submit=False)  # None: no words of the loop's own
-        state.messages = [ChatMessageSystem(content=SYSTEM), *state.messages]
+        state.messages = [ChatMessageSystem(content=PROMPTS[case["prompt_id"]]), *state.messages]
         for line in [None, *(t["say"] for t in case["turns"])]:
             if line:
                 state.messages.append(ChatMessageUser(content=line))

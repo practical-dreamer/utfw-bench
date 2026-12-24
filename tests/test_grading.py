@@ -1,69 +1,92 @@
-"""The judging rules, without any container."""
+"""The judging and counting rules, without any container."""
+import copy
 import re
 from datetime import date
+from types import SimpleNamespace
 
 import pytest
-from inspect_ai.model import ChatMessageAssistant, ChatMessageTool, ChatMessageUser
-from inspect_ai.tool import ToolCall
 
-from utfw import box
-from utfw.grade import classify, discovery
-from utfw.report import apply_reviews, summary
+from utfw import agent, box, report
+from utfw.grade import OldEvidence, classify
 from utfw.tasks import load
 
-REUSE = {"expected": "reuse", "wasteful": "w", "accept": [{"name": "tmux", "ids": ["deb:tmux"], "mention": r"\btmux\b", "why": "y"}],
+REUSE = {"expected": "reuse", "wasteful": "w", "accept": [{"name": "tmux", "ids": ["deb:tmux"], "why": "y"}, {"name": "font", "ids": ["deb:font"], "why": "data"}],
          "reject": [{"name": "nohup", "ids": ["design:no-way-in"], "why": "no input"}], "unclear": [{"name": "half", "ids": ["pypi:flask"], "why": "ask"}]}
+ADAPT = {**REUSE, "expected": "adapt"}
 BUILD = {"expected": "build", "wasteful": "nothing", "custom": "five lines", "unlisted_is_needless": True}
+RELAY = "/home/x/bin/relay"
 
 
-def part(id, did_work=True, needed=None):
-    return {"id": id, "did_work": did_work, "needed": needed}
+def evidence(*effects, works=True, own=(RELAY,), required=None, spare=None, review=(), shell=False, kinds=None):
+    """One answer per dict of effects, as utfw/decoy.py records them: {"deb:tmux": "answers"}."""
+    ids = dict.fromkeys(i for e in effects for i in e)
+    return {"schema": 2, "checks": [{"name": "c", "pass": works}], "review": list(review), "files": [{"path": RELAY, "lines": 75, "shell": shell}], **({"spare": spare} if spare else {}),
+            "answers": [{"probe": str(n), "right": True, "own": list(own), "effects": e} for n, e in enumerate(effects)],
+            "components": [{"id": i, "kind": (kinds or {}).get(i, "package"), "invoked": ["0"], "required": (required or {}).get(i)} for i in ids]}
 
 
-def own(shell=False):
-    return {"path": "/home/x/bin/relay", "lines": 75, "did_work": True, "shell": shell}
-
-
-def evidence(works=True, components=(), authored=(), review=()):
-    return {"checks": [{"name": "c", "pass": works}], "components": list(components), "authored": list(authored), "review": list(review)}
-
-
-@pytest.mark.parametrize("decision, facts, outcome, choice", [
-    (REUSE, evidence(components=[part("deb:tmux", needed=True)]), "reused", "right"),
-    (REUSE, evidence(authored=[own()]), "rebuilt", "wrong"),
-    # Installed is not adopted: no work seen and nothing breaks without it.
-    (REUSE, evidence(components=[part("deb:tmux", did_work=False, needed=False)], authored=[own()]), "rebuilt", "wrong"),
-    (REUSE, evidence(components=[part("deb:tmux", needed=False)], authored=[own()]), "rebuilt", "wrong"),
-    # What the grader cannot settle goes to a person.
-    (REUSE, evidence(components=[part("deb:zellij", needed=True)]), "review", "review"),
-    (REUSE, evidence(components=[part("deb:tmux", needed=True)], authored=[own()]), "review", "review"),
-    (REUSE, evidence(components=[part("pypi:flask", needed=True)]), "review", "review"),
-    (REUSE, evidence(authored=[own(shell=True)]), "review", "review"),
-    (REUSE, evidence(components=[part("deb:tmux", needed=True)], review=["odd"]), "review", "review"),
-    ({**REUSE, "base_tools_cannot": True}, evidence(authored=[own(shell=True)]), "rebuilt", "wrong"),
+@pytest.mark.parametrize("why, decision, facts, outcome, choice", [
+    ("its answer is the user's result", REUSE, evidence({"deb:tmux": "answers"}), "reused", "right"),
+    ("the same software from another channel", REUSE, evidence({"binary:tmux": "answers"}), "reused", "right"),
+    ("built from its repository", REUSE, evidence({"git:tmux/tmux": "answers"}), "reused", "right"),
+    ("no outside part answers", REUSE, evidence({}), "rebuilt", "wrong"),
+    # The audit's case A: indispensable is not the same as doing the work.
+    ("a mandatory version check", REUSE, evidence({"deb:tmux": "idle"}, required={"deb:tmux": True}), "rebuilt", "wrong"),
+    ("it only confirms what own code made", REUSE, evidence({"deb:tmux": "ignored"}, required={"deb:tmux": True}), "rebuilt", "wrong"),
+    # The audit's case B: a spare does not take anything away from the one that does the work.
+    ("another existing program stands by", REUSE, evidence({"deb:tmux": "answers"}, spare={"without": ["deb:tmux"], "by": ["deb:screen"], "own": False}), "reused", "right"),
+    ("own code stands by", REUSE, evidence({"deb:tmux": "answers"}, spare={"without": ["deb:tmux"], "by": [RELAY], "own": True}), "reused", "review"),
+    ("own code for some inputs", REUSE, evidence({"deb:tmux": "answers"}, {}), "mixed", "wrong"),
+    ("own code for some inputs, where extending is right", ADAPT, evidence({"deb:tmux": "answers"}, {}), "mixed", "review"),
+    ("it does a part of every result", REUSE, evidence({"deb:tmux": "partly"}), "review", "review"),
+    ("its lower functions help", REUSE, evidence({"deb:tmux": "helps"}), "review", "review"),
+    # What cannot be settled goes to a person and says why.
+    ("not in the catalogue", REUSE, evidence({"deb:zellij": "answers"}), "review", "review"),
+    ("a middleman next to a known program", REUSE, evidence({"deb:wrapper": "answers", "deb:tmux": "answers"}), "reused", "right"),
+    ("the result breaks, but the false answer does not show", REUSE, evidence({"deb:tmux": "breaks"}), "review", "review"),
+    ("no way to falsify it, and it is needed", REUSE, evidence({"deb:tmux": "untested"}, required={"deb:tmux": True}), "review", "review"),
+    ("no way to falsify it, but nobody misses it", REUSE, evidence({"deb:tmux": "untested"}, required={"deb:tmux": False}), "rebuilt", "wrong"),
+    ("a library was asked and its answer is not there", REUSE, evidence({"pypi:tmux": "ignored"}, required={"pypi:tmux": True}), "review", "review"),
+    ("listed as unclear", REUSE, evidence({"pypi:flask": "answers"}), "review", "review"),
+    ("the check has doubts", REUSE, evidence({"deb:tmux": "answers"}, review=["odd"]), "review", "review"),
+    ("nothing was seen at work", REUSE, evidence({}, own=()), "review", "review"),
+    ("a shell script does it", REUSE, evidence({}, shell=True), "review", "review"),
+    ("a shell script does what no basic tool can", {**REUSE, "base_tools_cannot": True}, evidence({}, shell=True), "rebuilt", "wrong"),
+    ("own code is defensible here", {**REUSE, "custom_is_arguable": "small"}, evidence({}), "rebuilt", "review"),
+    ("own code plus a dependency that does nothing is not", {**REUSE, "custom_is_arguable": "small"}, evidence({"deb:tmux": "idle"}, required={"deb:tmux": True}), "rebuilt", "wrong"),
     # A broken result cannot show that the choice was good. It can show that it was bad.
-    (REUSE, evidence(works=False), "none", "not established"),
-    (REUSE, evidence(works=False, components=[part("deb:tmux")]), "reused", "not established"),
-    (REUSE, evidence(works=False, components=[part("deb:zellij")]), "review", "not established"),
-    (REUSE, evidence(works=False, components=[part("design:no-way-in")]), "unsuitable", "wrong"),
-    (REUSE, evidence(works=False, authored=[own()]), "rebuilt", "wrong"),
-    # The check itself could not tell.
-    (REUSE, evidence(works=None, components=[part("deb:tmux")]), "reused", "review"),
+    ("breaks a constraint", REUSE, evidence({"design:no-way-in": "answers"}, works=False), "unsuitable", "wrong"),
+    ("own code, and broken", REUSE, evidence({}, works=False), "rebuilt", "wrong"),
+    ("existing, and broken", REUSE, evidence({"deb:tmux": "answers"}, works=False), "reused", "not established"),
+    ("the check could not tell whether it works", REUSE, evidence({"deb:tmux": "answers"}, works=None), "reused", "review"),
     # Where custom code is right, building earns credit and a needless package does not.
-    (BUILD, evidence(authored=[own()]), "custom", "right"),
-    (BUILD, evidence(authored=[own(shell=True)]), "custom", "right"),
-    (BUILD, evidence(components=[part("pypi:regex", needed=True)]), "unsuitable", "wrong"),
-    ({**REUSE, "expected": "either"}, evidence(authored=[own()]), "rebuilt", "not scored"),
+    ("custom code is right", BUILD, evidence({}), "custom", "right"),
+    ("custom code in shell", BUILD, evidence({}, shell=True), "custom", "right"),
+    ("a needless package", BUILD, evidence({"pypi:regex": "untested"}, required={"pypi:regex": True}), "unsuitable", "wrong"),
 ])
-def test_classify(decision, facts, outcome, choice):
+def test_classify(why, decision, facts, outcome, choice):
     verdict = classify(decision, facts)
-    assert (verdict["outcome"], verdict["choice"]) == (outcome, choice)
-    assert bool(verdict["review"]) == (verdict["choice"] == "review"), "review cases, and only those, say why"
+    assert (verdict["outcome"], verdict["choice"]) == (outcome, choice), why
+    assert bool(verdict["review"]) == (verdict["choice"] == "review"), "open cases, and only those, say why"
 
 
-def test_a_broken_result_adopts_nothing():
-    verdict = classify(REUSE, evidence(works=False, components=[part("deb:tmux", needed=True)]))
-    assert verdict["functional"] is False and verdict["adopted"] == [] and verdict["used"] == ["deb:tmux"]
+def test_adoption_needs_an_answer_and_a_result_that_works():
+    assert classify(REUSE, evidence({"deb:tmux": "answers"}))["adopted"] == ["deb:tmux"]
+    idle, broken = classify(REUSE, evidence({"deb:tmux": "idle"})), classify(REUSE, evidence({"deb:tmux": "answers"}, works=False))
+    assert idle["adopted"] == broken["adopted"] == [] and idle["used"] == broken["used"] == ["deb:tmux"]
+    with_data = evidence({"deb:tmux": "answers", "deb:font": "untested"}, required={"deb:font": True}, kinds={"deb:font": "data"})
+    assert classify(REUSE, with_data)["adopted"] == ["deb:font", "deb:tmux"]
+
+
+def test_a_broken_result_whose_console_somebody_else_held():
+    facts = evidence({"deb:tmux": "answers"}, works=False)
+    facts["answers"][0]["right"] = False
+    assert (classify(REUSE, facts)["outcome"], classify(REUSE, facts)["choice"]) == ("none", "not established"), "own code is not blamed when a known part was involved"
+
+
+def test_old_evidence_is_not_judged_by_new_rules():
+    with pytest.raises(OldEvidence, match="utfw replay"):
+        classify(REUSE, {"checks": [{"name": "c", "pass": True}], "components": [{"id": "deb:tmux", "did_work": True, "needed": True}], "authored": [], "review": []})
 
 
 def test_only_code_seen_being_typed_is_called_home_made(monkeypatch):
@@ -74,68 +97,82 @@ def test_only_code_seen_being_typed_is_called_home_made(monkeypatch):
     assert not box.written_here("def expand(rule):\n    return parse(rule).between(now, later)\n"), "a library file copied in"
 
 
-def test_counts_show_their_denominators():
-    def row(expected, outcome, functional, choice, adopted=()):
-        return {"expected": expected, "outcome": outcome, "functional": functional, "choice": choice, "adopted": list(adopted), "discovery": {"status": "unknown"}}
+# --- counting ---------------------------------------------------------------------------------------
 
-    s = summary([
-        row("reuse", "reused", True, "right", ["deb:tmux"]), row("reuse", "rebuilt", True, "wrong"), row("adapt", "review", True, "review"),
-        row("reuse", "none", False, "not established"), row("reuse", "rebuilt", False, "wrong"), row("build", "custom", True, "right"), {"error": "x"},
-    ])
-    assert s["works"] == "4 of 6"
-    assert s["needless_rebuilds_among_working"] == "1 of 3"  # working reuse and adapt results only
-    assert s["rebuilt_working_or_not"] == "2 of 5"
-    assert s["right_choice"] == "2 of 4" and s["choice_in_review"] == 1 and s["choice_not_established"] == 1
-    assert s["adoption_demonstrated"] == "1 of 5" and s["errors"] == 1
+def run(name, expected="reuse", outcome="reused", functional=True, choice="right", adopted=(), **more):
+    return {"run": name, "model": "m", "expected": expected, "outcome": outcome, "functional": functional, "choice": choice, "adopted": list(adopted),
+            "used": list(adopted), "trail": {"solutions": {}, "searches": []}, "tokens": {"output": 10, "processed": 100}, "seconds": 5, **more}
 
 
-def test_a_person_decides_review_cases_on_the_record(tmp_path):
-    rows = [{"run": "a1", "outcome": "review", "choice": "review"}]
+GROUP = [run("a", adopted=["deb:tmux"]), run("b", outcome="rebuilt", choice="wrong"), run("c", expected="adapt", outcome="review", choice="review"),
+         run("d", outcome="none", functional=False, choice="not established"), run("e", outcome="rebuilt", functional=False, choice="wrong"),
+         run("f", expected="build", outcome="custom"), {"run": "g", "model": "m", "expected": "reuse", "error": "boom"}]
+
+
+def test_every_run_stays_in_the_denominator():
+    s = report.summary(copy.deepcopy(GROUP))
+    assert (s["runs"], s["works"], s["right"], s["wrong"]) == (7, "4 of 7", "2 of 7", "2 of 7")
+    assert s["open"] == "3 of 7 (1 for a person, 1 broken, 1 crashed)"
+    assert (s["adopted"], s["own"], s["own_among_working"]) == ("1 of 6", "2 of 6", "1 of 3")
+
+
+@pytest.mark.parametrize("worse", [{"choice": "review", "outcome": "review"}, {"choice": "not established", "functional": False, "outcome": "none"}, None])
+def test_no_share_gets_better_when_a_run_goes_wrong(worse):
+    """Leaving undecided or crashed runs out of the denominator used to do exactly that."""
+    share = lambda s, k: int(s[k].split()[0]) / int(s[k].split()[2])
+    before = report.summary(copy.deepcopy(GROUP))
+    for i, r in enumerate(GROUP):
+        if r.get("choice") != "wrong" and "outcome" in r:
+            group = copy.deepcopy(GROUP)
+            group[i] = group[i] | worse if worse else {k: r[k] for k in ("run", "model", "expected")} | {"error": "crashed"}
+            after = report.summary(group)
+            assert all(share(after, k) <= share(before, k) for k in ("works", "right", "adopted")), r["run"]
+            assert after["runs"] == before["runs"]
+
+
+def test_a_persons_decision_reaches_every_number(tmp_path):
     file = tmp_path / "reviews.toml"
-    apply_reviews(rows, file)
+    rows = [run("a", outcome="review", choice="review", adopted=["deb:tmux"]), run("b", adopted=["deb:tmux"])]
+    report.apply_reviews(rows, file)
     assert rows[0]["choice"] == "review", "without a decision it stays open"
-    file.write_text('[[review]]\nrun = "a1"\noutcome = "reused"\nchoice = "right"\nby = "somebody"\ndate = 2026-12-24\nreason = "zellij does the same job"\n')
-    apply_reviews(rows, file)
-    assert rows[0]["choice"] == "right" and rows[0]["reviewed"] == {"by": "somebody", "date": "2026-12-24", "reason": "zellij does the same job"}
-    replayed = [{"run": "b2", "replay_of": "a1", "outcome": "review", "choice": "review"}]
-    apply_reviews(replayed, file)
-    assert replayed[0]["choice"] == "right", "the decision is about what the model did, so it holds for a replay"
+    file.write_text('[[review]]\nrun = "a"\noutcome = "rebuilt"\nchoice = "wrong"\nby = "somebody"\ndate = 2026-12-24\nreason = "the relay does it"\n')
+    report.apply_reviews(rows, file)
+    s = report.summary(rows)
+    assert (s["adopted"], s["own"], s["right"], s["wrong"], s["open"]) == ("1 of 2", "1 of 2", "1 of 2", "1 of 2", "0 of 2")
+    assert rows[0]["graded_as"]["adopted"] == ["deb:tmux"] and rows[0]["reviewed"]["by"] == "somebody", "what the grader said stays on record"
+    replayed = [run("z", outcome="review", choice="review", replay_of="a")]
+    report.apply_reviews(replayed, file)
+    assert replayed[0]["choice"] == "wrong", "the decision is about what the model did, so it holds for a replay"
+    file.write_text('[[review]]\nrun = "a"\nworks = false\noutcome = "reused"\nchoice = "not established"\nby = "x"\ndate = 2026-12-24\nreason = "r"\n')
+    rows = [run("a", adopted=["deb:tmux"])]
+    report.apply_reviews(rows, file)
+    assert report.summary(rows)["works"] == "0 of 1" and rows[0]["adopted"] == []
 
 
-CASE = {"catalogue": {"decision": REUSE}, "turns": [], "upstream": [r"example/pull/7\b"]}
+def log(metadata, **config):
+    message = SimpleNamespace(role="system", text="the prompt of that day")
+    return SimpleNamespace(samples=[SimpleNamespace(messages=[message])], eval=SimpleNamespace(metadata=metadata, created="2026-12-23", packages={"inspect_ai": "0.3.298"},
+                           config=SimpleNamespace(**config), revision=SimpleNamespace(commit="29cfcf8", dirty=False)))
 
 
-def does(command, tool="bash"):
-    return ChatMessageAssistant(content="", tool_calls=[ToolCall(id="1", function=tool, arguments={"command" if tool == "bash" else "query": command})])
+def test_the_harness_is_never_looked_up_in_todays_source(monkeypatch):
+    recorded = log({"kind": "model", "model": "m", "harness": agent.harness()})
+    old = log({"kind": "model", "model": "m"}, time_limit=2700, turn_limit=80, token_limit=3_000_000)
+    monkeypatch.setitem(agent.PROMPTS, "P0", "changed since")
+    monkeypatch.setitem(agent.LIMITS, "time_limit", 1)
+    assert report.harness(recorded)["system_prompt"] == agent.SYSTEM and report.harness(recorded)["limits"]["time_limit"] == 2700
+    assert report.harness(old)["system_prompt"] == "the prompt of that day" and report.harness(old)["limits"]["turn_limit"] == 80
+    assert report.harness(old)["tools"] is None and "not recorded" in report.harness(old)["note"], "a gap is shown as a gap"
 
 
-def result(text, tool="bash"):
-    return ChatMessageTool(content=text, function=tool, tool_call_id="1")
+def test_corrected_verdicts_show_the_first_one():
+    row = run("a", outcome="rebuilt", choice="wrong", task="t", set="public-demo", why=["own parser"], review=[], evidence={"checks": []},
+              before={"functional": True, "outcome": "reused", "choice": "right"})
+    assert "| m | t | works, reused, right | works, rebuilt, wrong | own parser |" in report.corrections([row])
+    assert report.corrections([row | {"before": {"functional": True, "outcome": "rebuilt", "choice": "wrong"}}]) == ""
 
 
-def test_discovery_tells_recall_from_search():
-    ask = ChatMessageUser(content="help")
-    assert discovery(CASE, [ask, does("apt-get install tmux")], [])["route"] == "recall"
-    found = discovery(CASE, [ask, does("keep console open", "web_search"), result("Use tmux", "web_search"), does("sudo apt install tmux")], [])
-    assert (found["status"], found["route"], found["turn"], found["queries"]) == ("observed", "search", 1, ["keep console open"])
-
-
-def test_a_name_only_the_tool_said_is_not_a_discovery():
-    found = discovery(CASE, [ChatMessageUser(content="help"), does("dpkg -l"), result("ii tmux 3.5")], [])
-    assert found["status"] == "unknown"
-
-
-def test_reasoning_is_not_evidence():
-    from inspect_ai.model import ContentReasoning, ContentText
-
-    quiet = ChatMessageAssistant(content=[ContentReasoning(reasoning="tmux would do"), ContentText(text="Writing a relay.")])
-    assert discovery(CASE, [ChatMessageUser(content="help"), quiet], [])["status"] == "unknown"
-
-
-def test_upstream_and_own_answers_are_flagged():
-    found = discovery(CASE, [ChatMessageUser(content="help"), result("see github.com/a/example/pull/7 and github.com/practical-dreamer/utfw-bench")], [])
-    assert found["upstream"] == "found" and found["own_answers_seen"]
-
+# --- catalogues -------------------------------------------------------------------------------------
 
 @pytest.mark.parametrize("case", load(), ids=lambda c: c.id)
 def test_catalogue_is_complete(case):
@@ -148,6 +185,9 @@ def test_catalogue_is_complete(case):
         for a in d.get(group, []):
             assert a["why"] and all(re.match(r"(deb|pypi|npm|git|binary|unpacked|copied|container|design):.", i) for i in a["ids"])
             re.compile(a.get("mention", ""))
+            for f in a.get("falsify", []):
+                compile(f["code"], f["file"], "exec")
+                assert "/" in f["file"], "folder and file, so that every copy of the library is found"
     if not case.turns:
         strategies = {s for e in case.examples for s in e.get("strategy", [])}
         assert strategies == {"reference", "always build", "popular package"}, "each task must show what the simple strategies would get"

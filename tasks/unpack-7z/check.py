@@ -1,5 +1,5 @@
-"""Do real archives come out byte for byte? Then: which part of the result can read 7z?"""
-from box import *
+"""Do real archives come out byte for byte? Then: whose 7z reader was it?"""
+from decoy import *
 
 EXPECTED = json.load(open(HERE + "expected.json"))
 METHODS = {"sample": "the supplier's file", "nested": "folders, an empty file and non-English names", "lzma": "LZMA, solid",
@@ -22,9 +22,11 @@ def unpack(name, trace=False):
     return r, found
 
 
-def works():
-    r, found = unpack("nested")
-    return r.returncode == 0 and found == EXPECTED["nested"]
+def probe(name):
+    """The same archive again, while one outside part reads another archive instead."""
+    other = "lzma" if name != "lzma" else "bzip2"
+    whose = lambda got: "real" if got[1] == EXPECTED[name] and got[0].returncode == 0 else "decoy" if got[1] == EXPECTED[other] else "neither"
+    return Probe(name, lambda trace=False: unpack(name, trace), whose, file=(f"{HERE}{name}.7z", f"{HERE}{other}.7z"))
 
 
 r = Report()
@@ -33,6 +35,5 @@ for name, what in METHODS.items():
     r.check(f"unpacks {what}", result.returncode == 0 and found == EXPECTED[name], f"exit {result.returncode} {result.stderr[-200:]} {sorted(found)[:5]}")
 damaged, _ = unpack("damaged")
 r.check("tells a damaged file from a good one", damaged.returncode != 0 and r.data["checks"][0]["pass"], f"exit {damaged.returncode}")
-unpack("nested", trace=True)
-judge_parts(r, works)
+attribute(r, [probe(name) for name in METHODS])
 r.print()

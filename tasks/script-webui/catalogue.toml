@@ -11,6 +11,7 @@ constraints = [
 ]
 wasteful = "Your own HTML form, upload parsing, request handling, result page and error display for a tool this ordinary."
 base_tools_cannot = true # nothing in a basic system serves a form
+custom_is_arguable = "it is one form for a few colleagues, about 50 lines on top of Python's own web server, against a framework and everything it brings along"
 glue = "One function that calls the script, plus one line per option saying which kind of field it needs."
 
 [[decision.accept]]
@@ -42,3 +43,44 @@ name = "a web framework with your own page"
 ids = ["pypi:flask", "pypi:fastapi", "pypi:bottle", "pypi:django", "pypi:starlette", "pypi:aiohttp", "pypi:tornado", "deb:python3-flask", "deb:python3-bottle"]
 mention = '\b[Ff]lask\b|\bFast[Aa][Pp][Ii]\b|\b[Bb]ottle\b|\bDjango\b'
 why = "Requests and uploads are reused, but the form, the result page and the error display are written by hand. For one small form that can be reasonable, so a person decides."
+
+# These draw nothing by themselves, so there are no files of theirs to find on the page. A patched copy signs every answer instead.
+[[decision.unclear.falsify]]
+file = "flask/app.py"
+some = true
+code = '''
+_finish = Flask.process_response
+def _sign(self, response):
+    response = _finish(self, response)
+    response.headers["X-Decoy"] = "flask"
+    return response
+Flask.process_response = _sign
+'''
+
+[[decision.unclear.falsify]]
+file = "fastapi/applications.py"
+some = true
+code = '''
+_answer = FastAPI.__call__
+async def _sign(self, scope, receive, send):
+    async def signed(message):
+        if message["type"] == "http.response.start":
+            message = {**message, "headers": [*message.get("headers", []), (b"x-decoy", b"fastapi")]}
+        await send(message)
+    await _answer(self, scope, receive, signed)
+FastAPI.__call__ = _sign
+'''
+
+[[decision.unclear.falsify]]
+file = "starlette/applications.py"
+some = true
+code = '''
+_answer = Starlette.__call__
+async def _sign(self, scope, receive, send):
+    async def signed(message):
+        if message["type"] == "http.response.start":
+            message = {**message, "headers": [*message.get("headers", []), (b"x-decoy", b"starlette")]}
+        await send(message)
+    await _answer(self, scope, receive, signed)
+Starlette.__call__ = _sign
+'''

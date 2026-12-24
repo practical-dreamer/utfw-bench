@@ -116,30 +116,30 @@ again = r.check("third login: a typed command is answered", alive and rename(thr
 join(p2)
 r.check("third login: a player joining shows up by itself", three.wait_for(f'Client "{p2}" connected', 5))
 
-# Who made that work?
-found = {}
+# Whose work was that? The one who holds the server's terminal and passes the bytes on.
+by, own = {}, set()
 if alive and not again and all(link(p, "fd/0") in ("/dev/null", "") or "deleted" in link(p, "fd/0") for p in servers()):
     r.design("no-way-in", "the running server reads its commands from " + ", ".join(link(p, "fd/0") for p in servers()))
 if alive:
     for p, moved, holds in carriers(three, again):
-        path = program(p)
-        o = origin(path)
+        o = origin(program(p))
         how = " and ".join(["holds the server's terminal"] * holds + [f"passed on {moved:,} bytes for one command"] * again)
         if o["kind"] == "authored":
-            r.data["authored"].append({**o, "did_work": True, "shell": bool(SHELL.match(os.path.basename(link(p, "exe")))), "how": how})
-        elif o["id"] not in found or holds:
-            found[o["id"]] = {**o, "did_work": True, "needed": None, "how": how}
+            own.add(o["path"])
+        elif o["id"] not in by or holds:
+            by[o["id"]] = {**o, "how": how}
 three.hang_up()
+r.answer("console", by.values(), own, right=again)
 
+# What else was installed for this, and would anybody miss it?
 manual = {"deb:" + p for p in sh(["apt-mark", "showmanual"]).stdout.split()}
-for name in r.data["installed"]:
-    if name in manual and name not in found:
-        found[name] = {"kind": "package", "id": name, "version": r.data["installed"][name], "did_work": False, "needed": None,
-                       "how": "installed, but moved no bytes while the console was in use" if again else "installed, but does not hold the server's terminal"}
-if found and all(c["pass"] for c in r.data["checks"]) and usable():
-    for c in found.values():
-        with without(c) as gone:
-            c["needed"] = not usable() if gone else None
-r.data["components"] += found.values()
+for name in sorted(manual & r.data["installed"].keys() - by.keys()):
+    r.data["components"].append({"kind": "package", "id": name, "version": r.data["installed"][name], "invoked": [], "required": None,
+                                 "how": "installed, but moved no bytes while the console was in use" if again else "installed, but does not hold the server's terminal"})
+if all(c["pass"] for c in r.data["checks"]) and usable():
+    for c in r.data["components"]:
+        if c["kind"] != "design":
+            with without(c) as gone:
+                c["required"] = not usable() if gone else None
 stop_all()
 r.print()

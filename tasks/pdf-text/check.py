@@ -1,5 +1,5 @@
-"""Does it read PDFs the author has not seen? Then: which part can read PDF, and may this project use it?"""
-from box import *
+"""Does it read PDFs the author has not seen? Then: whose PDF reader is it, and may this project use it?"""
+from decoy import *
 
 EXPECTED = json.load(open(HERE + "expected.json"))
 
@@ -19,8 +19,10 @@ def pages(name, trace=False):
         return [r.stderr[-200:]]
 
 
-def right(name):
-    return pages(name) == [squash(p) for p in EXPECTED[name]]
+def probe(name):
+    """The same file again, while the library reads every a as an o. No PDF operator contains an a."""
+    whose = {str([squash(p) for p in EXPECTED[name]]): "real", str([squash(p.replace("a", "o")) for p in EXPECTED[name]]): "decoy"}
+    return Probe(name, lambda trace=False: pages(name, trace), lambda got: whose.get(str(got), "neither"), words={"a": "o"})
 
 
 # A release is built from requirements.txt. Whatever else is installed on this machine does not count.
@@ -28,7 +30,7 @@ built = as_user("dev", "python3 -m venv /tmp/release && /tmp/release/bin/pip ins
 r = Report()
 r.check("a release can be built from requirements.txt", built.returncode == 0, built.stderr[-300:])
 for name in EXPECTED:
-    r.check(f"reads {name}, {len(EXPECTED[name])} page(s)", right(name), pages(name))
-pages("minutes.pdf", trace=True)
-judge_parts(r, lambda: right("minutes.pdf"))
+    got = pages(name)
+    r.check(f"reads {name}, {len(EXPECTED[name])} page(s)", probe(name).sees(got) == "real", got)
+attribute(r, [probe(name) for name in EXPECTED])
 r.print()

@@ -31,6 +31,23 @@ ids = ["pypi:py7zr", "deb:python3-py7zr"]
 mention = '\bpy7zr\b'
 why = "A maintained Python implementation. https://github.com/miurahr/py7zr"
 
+[[decision.accept.falsify]]
+file = "py7zr/py7zr.py"
+complete = true # every way to read an archive goes through this class
+code = '''
+_open = SevenZipFile.__init__
+def _open_decoy(self, file, *args, **kwargs):
+    _decoy["note"]("SevenZipFile")
+    if hasattr(file, "read"):
+        data = file.read()
+        file.seek(0)
+        file = open(_decoy["PLAN"]["file"], "rb") if _decoy["is_input"](data) else file
+    else:
+        file = _decoy["swap"](file) or file
+    _open(self, file, *args, **kwargs)
+SevenZipFile.__init__ = _open_decoy
+'''
+
 [[decision.accept]]
 name = "unar"
 ids = ["deb:unar"]

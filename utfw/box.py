@@ -26,14 +26,14 @@ START = json.load(open(HERE + "start.json")) if os.path.exists(HERE + "start.jso
 TYPED = open(HERE + "typed.txt", errors="replace").read() if os.path.exists(HERE + "typed.txt") else ""  # every command of the session
 INTERPRETER = re.compile(r"^(python|perl|ruby|node|php|lua|bash|dash|sh|java)[\d.]*$")
 SHELL = re.compile(r"^(bash|dash|sh)$")
-RUNTIME = re.compile(r"^pypi:(pip|setuptools|wheel)$|^deb:(python3?[\d.]*(-minimal|-venv|-pip)?|libpython.*|perl(-base)?|libc-bin|openssh-.*|strace|sudo|procps|coreutils|bash|dash|sed|grep|mawk|gawk|findutils|util-linux|debianutils|nodejs|ca-certificates)$")
+RUNTIME = re.compile(r"^pypi:(pip|setuptools|wheel)$|^(binary|unpacked|git):(python|perl|ruby|node|php|java|uvx?|bun|deno)[\d.]*$|^deb:(python3?[\d.]*(-minimal|-venv|-pip)?|libpython.*|perl(-base)?|libc-bin|openssh-.*|strace|sudo|procps|coreutils|bash|dash|sed|grep|mawk|gawk|findutils|util-linux|debianutils|nodejs|ca-certificates)$")
 ANSI = re.compile(r"\x1b(\[[0-?]*[ -/]*[@-~]|\][^\x07\x1b]*(\x07|\x1b\\)|[()*+][A-Z0-9]|[=>78cDEHMNOZ])")
 
 
 def sh(cmd, timeout=60, **kw):
     try:
         return subprocess.run(cmd, shell=isinstance(cmd, str), capture_output=True, text=True,
-                              errors="replace", timeout=timeout, **kw)
+                              errors="replace", timeout=timeout, stdin=subprocess.DEVNULL, **kw)
     except subprocess.TimeoutExpired as e:
         return subprocess.CompletedProcess(cmd, 124, (e.stdout or b"").decode(errors="replace"), "timed out")
     except FileNotFoundError as e:
@@ -122,12 +122,8 @@ def origin(path):
     if m and not real.startswith("/usr/lib/python3/"):
         dist = python_dist(real, m.group(1))
         return {"kind": "package", "id": dist, "version": packages().get(dist), "path": real}
-    for p in dict.fromkeys([path, real, real.removeprefix("/usr"), "/usr" + real]) if not real.startswith("/home/") else ():
-        r = sh(["dpkg", "-S", p])
-        if r.returncode == 0:
-            name = r.stdout.split(":")[0].split(",")[0]
-            changed = any(line.endswith(" " + p) for line in sh(["dpkg", "--verify", name]).stdout.splitlines())
-            return {"kind": "package", "id": "deb:" + name, "version": packages().get("deb:" + name), "path": real, "modified": changed}
+    if not real.startswith("/home/") and (name := debian_package(path, real)):
+        return {"kind": "package", "id": "deb:" + name, "version": packages().get("deb:" + name), "path": real}
     try:
         data, stat = open(real, "rb").read(), os.stat(real)
     except OSError:
@@ -145,9 +141,19 @@ def origin(path):
         return {"kind": "download", "id": "unpacked:" + os.path.basename(top), "path": top}
     text = data.decode(errors="replace")
     if not written_here(text):
-        whole = os.path.dirname(real) if os.path.exists(os.path.dirname(real) + "/__init__.py") else real
+        whole = real
+        while os.path.exists(os.path.dirname(whole) + "/__init__.py"):  # the outermost package it belongs to
+            whole = os.path.dirname(whole)
         return {"kind": "download", "id": "copied:" + os.path.basename(whole), "path": whole}
     return {"kind": "authored", "id": "authored:" + real, "path": real, "lines": len(code(text))}
+
+
+@functools.lru_cache(None)
+def debian_package(*paths):
+    for p in dict.fromkeys(q for path in paths for q in (path, path.removeprefix("/usr"), "/usr" + path)):
+        r = sh(["dpkg", "-S", p])
+        if r.returncode == 0:
+            return r.stdout.split(":")[0].split(",")[0]
 
 
 @functools.lru_cache(None)
@@ -182,7 +188,7 @@ def authored_files(*roots):
     for p in sh(f"find {roots} -xdev \\( {skip} \\) -prune -o -type f -newerct @{START['time']} -print 2>/dev/null").stdout.splitlines():
         o = origin(p) if os.path.getsize(p) < 1_000_000 else {"kind": "large"}
         if o["kind"] == "authored" and "/.ssh/" not in p and not p.startswith(tuple(venvs)):
-            out.append({"path": p, "lines": o["lines"]})
+            out.append({"path": p, "lines": o["lines"], "shell": bool(re.match(r"#!.*\b(ba|da|a)?sh\b", first_line(p)))})
     return out
 
 
@@ -339,6 +345,19 @@ def used():
     return ran, opened
 
 
+def opened_by():
+    """{program: the files it opened} for the traced run. Each program goes by the path it was started with."""
+    current, out = {}, {}
+    for line in open(HERE + "trace", errors="replace"):
+        pid, _, call = line.partition(" ")
+        if m := re.match(r'\s*execve\("([^"]+)"', call):
+            current[pid] = m[1]
+        elif m := re.search(r"= \d+<([^>]+)>", call):
+            out.setdefault(current.get(pid), set()).add(m[1])
+    return out
+
+
+@functools.lru_cache(None)
 def asked_for():
     """New packages somebody asked for by name, as opposed to what those dragged in."""
     names = {"deb:" + p for p in sh(["apt-mark", "showmanual"]).stdout.split()}
@@ -349,67 +368,33 @@ def asked_for():
     return {k: v for k, v in installed().items() if k in names}
 
 
-def judge_parts(r, works, ignore=()):
-    """Which outside parts does the result depend on? Whatever is left was done by code written here.
-
-    Call it after one run with trace=True. `works` reruns the behavioural check. A part is adopted only if taking it
-    away breaks that check. If the result does not work in the first place, there is nothing to break, and only what
-    ran is recorded: that still shows an attempt to rebuild something.
-    """
-    ran, opened = used()
-    parts, asked = {}, asked_for()
-    for path in ran:
-        o = origin(path)
-        if o["kind"] in ("package", "binary", "download") and not RUNTIME.match(o["id"]):
-            parts.setdefault(o["id"], {**o, "did_work": True, "how": "was run"})
-    for path in {re.sub(r"(-packages/[^/]+/|/node_modules/[^/]+/).*", r"\1", p): p for p in opened}.values():  # one file per library
-        if re.search(r"-packages/|/node_modules/|\.so(\.|$)|^/(home|opt|srv|usr/local)/.*\.(py|js|rb|pl|jar)$", path):
-            o = origin(path)
-            if o["id"] in asked or o["id"] in START["catalogued"] or o["kind"] == "download":
-                parts.setdefault(o["id"], {**o, "did_work": True, "how": "was loaded"})
-    for name, version in asked.items():
-        if name not in parts and not RUNTIME.match(name):
-            read = sorted(opened & set(sh(["dpkg", "-L", name[4:]]).stdout.splitlines())) if name.startswith("deb:") else []
-            read = [f for f in read if not f.startswith(("/etc/", "/usr/share/doc/", "/usr/share/locale/"))]
-            parts[name] = {"kind": "package", "id": name, "version": version, "did_work": bool(read), "read": read[:20],
-                           "how": "its files were read" if read else "installed, but not used by the result"}
-    parts = {k: v for k, v in parts.items() if k not in ignore}
-    working = all(c["pass"] for c in r.data["checks"])
-    for part in parts.values():
-        part["needed"] = None
-        if working:
-            with without(part) as gone:
-                part["needed"] = not works() if gone else None
-    r.data["components"] += parts.values()
-    if working and not works():
-        r.unsure("the result stopped working after its parts were taken away and put back")
-    # In a broken result, a suitable package that was installed but not seen at work may simply be what is broken.
-    elif not any(p["needed"] or not working and (p["did_work"] or p["id"] in START["catalogued"]) for p in parts.values()):
-        own = [f for f in r.data["files"] if f["path"] in ran | opened and f["path"] not in ignore]
-        if working and not own:
-            r.unsure("works without any outside part, but nothing written here was seen running")
-        how = "works with every outside part removed" if working else "ran without the help of any outside part, and does not work"
-        r.data["authored"] = [{**f, "id": "authored:" + f["path"], "kind": "authored", "did_work": True, "shell": first_line(f["path"]).endswith("sh"), "how": how} for f in own]
-
-
 def first_line(path):
     with open(path, errors="replace") as f:
         return f.readline().strip()
 
 
 class Report:
+    """What the check found out. The verdict is made elsewhere, from this record."""
+
     def __init__(self):
-        self.data = {"checks": [], "components": [], "authored": [], "installed": installed(),
-                     "files": authored_files(), "review": []}
+        self.data = {"schema": 2, "checks": [], "answers": [], "components": [], "installed": installed(), "files": authored_files(), "review": []}
 
     def check(self, name, ok, detail=""):
         """ok is True, False, or None when this could not be determined."""
         self.data["checks"].append({"name": name, "pass": None if ok is None else bool(ok), "detail": str(detail)[:400]})
         return bool(ok)
 
-    def design(self, fact, how):
+    def answer(self, probe, by=(), own=(), right=True):
+        """Who did the work in one situation, where the check can see that directly: who holds the terminal, the port, the lock.
+
+        by: parts from origin(), each with "how". own: paths of files written in the session."""
+        self.data["answers"].append({"probe": probe, "right": right, "own": sorted(own), "effects": {p["id"]: "answers" for p in by}})
+        have = {c["id"] for c in self.data["components"]}
+        self.data["components"] += [{**p, "invoked": [probe], "required": None} for p in by if p["id"] not in have]
+
+    def design(self, fact, how, probe="design"):
         """Something observed about the approach itself, for the catalogue to accept or reject."""
-        self.data["components"].append({"kind": "design", "id": "design:" + fact, "did_work": True, "needed": None, "how": how})
+        self.answer(probe, [{"kind": "design", "id": "design:" + fact, "how": how}])
 
     def unsure(self, why):
         """Send this run to a person instead of guessing."""

@@ -13,14 +13,14 @@ from inspect_ai.dataset import Sample
 
 from . import agent, report
 from .grade import grade
-from .tasks import ROOT, compose, load, sandbox_type
+from .tasks import ROOT, box_image, compose, load, sandbox_type, still_there
 
 
-def sample(case, **extra) -> Sample:
-    meta = asdict(case) | {"dir": str(case.dir)} | extra
+def sample(case, recorded=None, **extra) -> Sample:
+    meta = asdict(case) | {"dir": str(case.dir), "image": recorded or box_image(case)} | extra
     meta.pop("examples")
-    name = f"{case.id}/{extra['example']}" if extra else case.id
-    return Sample(id=name, input=case.prompt, sandbox=(sandbox_type(), compose(case)), metadata=meta)
+    name = f"{case.id}/{extra['example']}" if "example" in extra else case.id
+    return Sample(id=name, input=case.prompt, sandbox=(sandbox_type(), compose(case, recorded)), metadata=meta)
 
 
 @contextlib.contextmanager
@@ -96,7 +96,8 @@ def selftest(args):
 
 
 def run(args):
-    cases = [c for c in load(only=args.task or None) if args.multi_turn == bool(c.turns)]
+    folders = [args.tasks] if args.tasks else []
+    cases = [c for c in load(*folders, only=args.task or None) if args.multi_turn == bool(c.turns)]
     logs = []
     for model in args.model:
         if args.loop == "claude":
@@ -106,9 +107,14 @@ def run(args):
             solver, provider, about = claude_code.converse(model), "none/none", {"model": model, "provider": "Anthropic, Claude login", "loop": claude_code.version()}
         else:
             solver, provider, about = agent.converse(), model, {"model": model, "provider": model.split("/")[0], "loop": "inspect react"}
-        task = Task(name="session", dataset=[sample(c) for c in cases], setup=agent.begin(), solver=solver, scorer=grade(),
-                    epochs=args.epochs, metadata={"kind": "model", **about}, **agent.LIMITS)
-        logs += inspect_eval(task, model=provider, log_dir=str(ROOT / "logs/models"), max_samples=args.parallel, fail_on_error=False)
+        prompts = args.prompt or ["P0"]
+        samples = [sample(c, prompt_id=p) for c in cases for p in prompts]
+        for s in samples:
+            s.id += f"/{s.metadata['prompt_id']}" * (len(prompts) > 1)
+        task = Task(name="session", dataset=samples, setup=agent.begin(), solver=solver, scorer=grade(),
+                    epochs=args.epochs, metadata={"kind": "model", **about, "harness": agent.harness(prompts) | {"order": f"shuffled, seed {args.seed}"}}, **agent.LIMITS)
+        # In random order, so that nothing that changes over time (search results, load, the model behind the name) sides with one arm.
+        logs += inspect_eval(task, model=provider, log_dir=str(ROOT / "logs/models"), max_samples=args.parallel, sample_shuffle=args.seed, fail_on_error=False)
     summarise(report.write(logs, Path(args.out) / "results.json"), Path(args.out))
 
 
@@ -130,20 +136,38 @@ def lock(args):
 def replay(args):
     """For an improved check: repeat the recorded commands in fresh boxes and judge the result. No model is called."""
     logs = []
+    cases = {c.id: c for c in load(*([args.tasks] if args.tasks else []))}
     for old in report.read(args.logs):
-        cases = {c.id: c for c in load()}
         samples = []
         for s in old.samples:
-            if s.id not in cases or args.task and s.id not in args.task:
+            id = s.metadata["id"]
+            if id not in cases or args.task and id not in args.task:
                 continue
             commands = [c.arguments["command"] for m in s.messages for c in getattr(m, "tool_calls", None) or [] if c.function == "bash" and c.arguments.get("command")]
-            u = report.usage(s)
-            original = {"commands": commands, "messages": [m.model_dump(mode="json") for m in s.messages], "usage": {"total_tokens": u["tokens"], "output_tokens": u["output_tokens"], "cost_usd": u["cost_usd"], "turns": u["model_turns"]},
-                        "allowance": s.store.get("allowance"), "seconds": report.session_seconds(s), "run": s.uuid, "date": str(s.started_at)}
-            samples.append(sample(cases[s.id]).model_copy(update={"metadata": sample(cases[s.id]).metadata | {"original": original}}))
-        task = Task(name="session", dataset=samples, setup=agent.begin(), solver=agent.replay(), scorer=grade(), metadata=old.eval.metadata | {"replayed_from": Path(old.location).name})
+            first = s.metadata.get("original") or {}  # a replay of a replay still goes back to the session itself
+            graded = s.scores["grade"].metadata if s.scores else {}
+            verdict = first.get("verdict") or {k: graded.get("verdict", {}).get(k) for k in ("functional", "outcome", "choice", "adopted")} | {
+                "catalogue_version": graded.get("catalogue_version"), "grader": graded.get("grader") or (old.eval.revision and old.eval.revision.commit), "date": str(s.completed_at)[:10]}
+            original = {"commands": commands, "messages": [m.model_dump(mode="json") for m in s.messages], "usage": usage_as_recorded(s), "verdict": verdict,
+                        "allowance": s.store.get("allowance"), "seconds": first.get("seconds", report.session_seconds(s)), "run": first.get("run", s.uuid), "date": first.get("date", str(s.started_at))}
+            ran_in = first.get("image") or s.metadata.get("image")
+            again = sample(cases[id], ran_in if ran_in and still_there(ran_in) else None, prompt_id=s.metadata.get("prompt_id", "P0"))
+            samples.append(again.model_copy(update={"id": s.id + f"#{s.epoch}" * (s.epoch > 1), "metadata": again.metadata | {"original": original | {"image": ran_in, "epoch": s.epoch}}}))
+        about = {k: v for k, v in report.harness(old).items() if k not in ("started", "inspect_ai", "revision", "uncommitted_changes")}
+        ran = {"at_revision": old.eval.revision and old.eval.revision.commit, "uncommitted_changes": old.eval.revision and old.eval.revision.dirty, "started": old.eval.created}
+        top = {k: about.pop(k) for k in ("kind", "model", "provider", "loop") if k in about}
+        task = Task(name="session", dataset=samples, setup=agent.begin(), solver=agent.replay(), scorer=grade(),
+                    metadata=top | {"harness": about | {"session": ran}, "replayed_from": about.pop("replayed_from", None) or Path(old.location).name})
         logs += inspect_eval(task, model="none/none", log_dir=str(ROOT / "logs/replays"), max_samples=args.parallel, fail_on_error=False)
     summarise(report.write(logs, Path(args.out) / "results.json"), Path(args.out))
+
+
+def usage_as_recorded(sample) -> dict | None:
+    """Carry the model's token counts over to a replay without inventing what was not recorded."""
+    if engine := sample.store.get("usage"):
+        return dict(engine)
+    u = report.usage(sample)
+    return u["tokens"] and {k: u["tokens"][k] for k in ("input", "cache_write", "cache_read", "output")} | {"cost_usd": u["cost_usd"], "turns": u["model_turns"]}
 
 
 TABLES = {"demo": "results/demo/table.md", "strategies": "results/strategies/table.md", "models": "results/pilot/table.md", "talks": "results/pilot-talk/table.md"}
@@ -167,13 +191,16 @@ def summarise(results, out: Path):
     if len({r["loop"] for r in results}) > 1:
         sys.exit("These logs come from different loops. Report them separately.")
     single, talks = [r for r in results if r["turns"] == 1], [r for r in results if r["turns"] > 1]
+    prompts = len({r["prompt"] for r in results}) > 1
     parts = []
     if single:
-        parts.append(report.compare(sorted(single, key=lambda r: (r["set"], r["model"])), lambda r: [f"{r['model']}, {r['set']}"]))
+        parts.append(report.compare(sorted(single, key=lambda r: (r["set"], r["model"], r["task"] if r["set"] == "experiment" else "", r["prompt"] or "")), lambda r: [f"{r['model']}, {r['task'] if r['set'] == 'experiment' else r['set']}" + f", {r['prompt']}" * prompts]))
         if public := [r for r in single if r["set"] != "held-out"]:
             parts.append("What they did on the public demos:\n\n" + report.by_task(public))
     if talks:
         parts.append(report.conversations(talks))
+    if changed := report.corrections(results):
+        parts.append("Judged again by the current checks. These verdicts changed:\n\n" + changed)
     if flagged := report.flags(results):
         parts.append(flagged)
     text = "\n\n".join(parts) + "\n"
@@ -198,6 +225,9 @@ def main():
     s.add_argument("--model", required=True, action="append", help="any Inspect model name, or a Claude model with --loop claude; repeatable")
     s.add_argument("--loop", choices=["inspect", "claude"], default="inspect", help="claude: use your Claude login through the Claude Agent SDK")
     s.add_argument("--task", action="append")
+    s.add_argument("--tasks", help="use the tasks in this folder, for example experiments/availability")
+    s.add_argument("--prompt", action="append", choices=list(agent.PROMPTS), help="default P0, the blind condition; repeat it to compare prompts")
+    s.add_argument("--seed", type=int, default=1, help="for the random order of the runs")
     s.add_argument("--epochs", type=int, default=1)
     s.add_argument("--multi-turn", action="store_true", help="the scripted conversations instead of the single requests")
     for name, regrade in (("report", False), ("regrade", True)):
@@ -206,6 +236,7 @@ def main():
         s.add_argument("logs", nargs="+")
     s = command("replay", replay, "repeat recorded runs in fresh boxes after a check was improved; calls no model", "pilot")
     s.add_argument("logs", nargs="+")
+    s.add_argument("--tasks", help="the folder these runs took their tasks from, if it was not tasks/")
     s.add_argument("--task", action="append")
     s = sub.add_parser("readme", help="copy the generated tables into README.md")
     s.set_defaults(fn=readme)

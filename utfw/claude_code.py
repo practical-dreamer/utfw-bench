@@ -13,11 +13,12 @@ from inspect_ai.model import ChatMessageAssistant, ChatMessageSystem, ChatMessag
 from inspect_ai.solver import Generate, TaskState, solver
 from inspect_ai.tool import ToolCall, ToolDef
 
-from .agent import COMMAND_TIMEOUT, LIMITS, SYSTEM, tools
+from .agent import COMMAND_TIMEOUT, LIMITS, PROMPTS, tools
 
 EFFORT = "medium"
 LEAVE_ALONE = 0.8  # stop before this share of any of the plan's windows is used, so that the owner can still work
 LONGEST_OUTPUT = 16 * 1024  # what Inspect's own loop shows a model
+KINDS = {"input": "input_tokens", "cache_write": "cache_creation_input_tokens", "cache_read": "cache_read_input_tokens", "output": "output_tokens"}
 
 
 def clean_environment():
@@ -77,17 +78,17 @@ def converse(model: str):
         own = [ToolDef(t) for t in tools(case["user"])]
         names = [f"mcp__computer__{t.name}" for t in own]
         options = ClaudeAgentOptions(
-            model=model, system_prompt=SYSTEM, effort=EFFORT, max_turns=LIMITS["turn_limit"],
+            model=model, system_prompt=PROMPTS[case["prompt_id"]], effort=EFFORT, max_turns=LIMITS["turn_limit"],
             tools=[], allowed_tools=names, mcp_servers={"computer": create_sdk_mcp_server("computer", tools=[expose(t) for t in own])},
             strict_mcp_config=True, setting_sources=[], skills=[], verbatim_prompts=True,
             cwd="/tmp",  # the engine tells the model its folder; this one exists in every box and says nothing
             env={"CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"},
             extra_args={"no-session-persistence": None},
         )
-        usage = {"total_tokens": 0, "output_tokens": 0, "cost_usd": 0.0, "turns": 0}
+        usage = {"input": 0, "cache_write": 0, "cache_read": 0, "output": 0, "cost_usd": 0.0, "turns": 0}
         state.store.set("usage", usage)
         first, calls = state.messages[-1].text, {}
-        state.messages = [ChatMessageSystem(content=SYSTEM)]
+        state.messages = [ChatMessageSystem(content=PROMPTS[case["prompt_id"]])]
         async with ClaudeSDKClient(options) as client:
             for line in [first, *(t["say"] for t in case["turns"])]:
                 state.messages.append(ChatMessageUser(content=line))
@@ -115,9 +116,8 @@ def converse(model: str):
                                 state.messages.append(ChatMessageTool(content=text, tool_call_id=b.tool_use_id, function=calls.get(b.tool_use_id)))
                     if isinstance(m, ResultMessage):
                         u = m.usage or {}
-                        parts = [u.get(k) or 0 for k in ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")]
-                        usage["total_tokens"] += sum(parts)
-                        usage["output_tokens"] += parts[1]
+                        for kind, key in KINDS.items():
+                            usage[kind] += u.get(key) or 0
                         usage["turns"] += m.num_turns
                         usage["cost_usd"] = m.total_cost_usd  # the engine's estimate at API prices, not a bill
                         state.store.set("usage", usage)

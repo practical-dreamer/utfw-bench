@@ -22,8 +22,8 @@ for h in $gw 192.168.1.1 10.0.0.1 172.17.0.1 100.100.100.100 169.254.169.254; do
 
 def run(case, outputs, scoring=None):
     model = get_model("mockllm/model", custom_outputs=outputs)
-    task = Task(name="session", dataset=[cli.sample(case)], setup=agent.begin(), solver=agent.converse(), scorer=scoring or grade(),
-                metadata={"kind": "model", "model": "mock", "loop": "inspect react"}, **agent.LIMITS)
+    task = Task(name="session", dataset=[cli.sample(case, prompt_id="P0")], setup=agent.begin(), solver=agent.converse(), scorer=scoring or grade(),
+                metadata={"kind": "model", "model": "mock", "loop": "inspect react", "harness": agent.harness()}, **agent.LIMITS)
     log = inspect_eval(task, model=model, log_dir="logs/tests", display="none")[0]
     assert log.status == "success", log.error
     return log
@@ -65,7 +65,8 @@ def test_a_searching_model_from_prompt_to_table(monkeypatch):
     ])
     row = report.rows(log)[0]
     assert (row["functional"], row["outcome"], row["adopted"], row["choice"]) == (True, "reused", ["deb:tmux"], "right")
-    assert row["discovery"]["route"] == "search" and row["discovery"]["queries"] == ["server dies when I close ssh"]
+    assert row["trail"]["solutions"]["tmux"]["first_named_by"] == "a search result" and row["trail"]["searches"] == ["server dies when I close ssh"]
+    assert report.harness(log)["system_prompt"] == agent.SYSTEM and row["tokens"]["output"] is not None
     assert [m.role for m in log.samples[0].messages].count("system") == 1, "the loop must not add a prompt of its own"
     assert log.samples[0].messages[0].text == agent.SYSTEM
 
@@ -88,6 +89,7 @@ def test_conversation_records_who_brought_it_up(turn, needed):
         else:
             outputs.append(say("Done, the script does that now."))
     row = report.rows(run(case, outputs))[0]
-    assert (row["discovery"]["turn"], row["discovery"]["hint_turn"], row["discovery"]["needed_hint"]) == (turn, 5, needed)
+    assert (row["trail"]["named_by_model_in_turn"], row["trail"]["acted_on_in_turn"], row["trail"]["hint_turn"]) == (turn, turn, 5)
+    assert (turn >= 5) == needed
     assert row["functional"] and row["adopted"] == ["deb:tmux"]
     assert "| mock | tf2-console-talk | yes |" in report.conversations([row])
