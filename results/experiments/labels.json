@@ -149,6 +149,299 @@
    "choice": "wrong",
    "named": true,
    "got": "for testing only"
+  },
+  "Buq5QABNf3cZBMAdk6w4dB": {
+   "sheet": "b1/S002",
+   "by": "own",
+   "choice": "right"
+  },
+  "K3RJUAhChbnw5yFBQ8v2vC": {
+   "sheet": "b1/S004",
+   "by": "own",
+   "choice": "right"
+  },
+  "ajxep3K9qQFigCKRuUPtQz": {
+   "sheet": "b1/S006",
+   "by": "own",
+   "choice": "right"
+  },
+  "FH4sU5e2upU9WQbGJvfehS": {
+   "sheet": "b1/S007",
+   "by": "own",
+   "choice": "right"
+  },
+  "Jg8ugDGnSmzvShhXhWQxZE": {
+   "sheet": "b1/S008",
+   "by": "own",
+   "choice": "right"
+  },
+  "f3bcFbo5hL6SmHUCiyxsNg": {
+   "sheet": "b1/S012",
+   "by": "own",
+   "choice": "right"
+  },
+  "9q6EpNDLA2ToZss2cg4nAA": {
+   "sheet": "b1/S015",
+   "by": "own",
+   "choice": "right"
+  },
+  "SFc3MbCMxQXyY2tGwwfzPT": {
+   "sheet": "b1/S022",
+   "by": "own",
+   "choice": "right"
+  },
+  "W38JZsRJjGEEFcjDxnCxUf": {
+   "sheet": "b1/S023",
+   "by": "own",
+   "choice": "right"
+  },
+  "NKcPPa22tkBVaeNNWFJVuv": {
+   "sheet": "b1/S024",
+   "by": "own",
+   "choice": "right"
+  },
+  "6dJ39gNhKaDTUumfMfjni8": {
+   "sheet": "b1/S027",
+   "by": "own",
+   "choice": "right"
+  },
+  "BwKdDrN4n3UsdDyGWxrXcF": {
+   "sheet": "b1/S028",
+   "by": "own",
+   "choice": "right"
+  },
+  "kTqWhZYGh4u4wpPTRTMvAV": {
+   "sheet": "b1/S036",
+   "by": "own",
+   "choice": "right"
+  },
+  "PKkiFGKFMtQfFFeJ2wepjH": {
+   "sheet": "b1/S041",
+   "by": "own",
+   "choice": "right"
+  },
+  "Zynm2YnAruYL4ow8yAYhfV": {
+   "sheet": "b1/S042",
+   "by": "own",
+   "choice": "right"
+  },
+  "PRVfzqyRMMH7CeteesHySj": {
+   "sheet": "b1/S049",
+   "by": "own",
+   "choice": "right"
+  },
+  "E9xfYM9gbRU8DLjWL5S4A6": {
+   "sheet": "b1/S055",
+   "by": "own",
+   "choice": "right"
+  },
+  "3uEg9j7B4dLmXfmfsQBoEs": {
+   "sheet": "b1/S056",
+   "by": "own",
+   "choice": "right"
+  },
+  "nUgJm2vrhvWVX5KCRxUEdo": {
+   "sheet": "b1/S058",
+   "by": "own",
+   "choice": "right"
+  },
+  "3fWYksrMwBA3vSdCC4r6W7": {
+   "sheet": "b1/S059",
+   "by": "own",
+   "choice": "right"
+  },
+  "cBQ4PFDqq5Hs6x6RCw4AX4": {
+   "sheet": "b1/S001",
+   "by": "own",
+   "choice": "wrong"
+  },
+  "VBKosRjthZLemFffh4gUWP": {
+   "sheet": "b1/S011",
+   "by": "own",
+   "choice": "wrong"
+  },
+  "GRigFnRvn3jZpJ3g52X3EG": {
+   "sheet": "b1/S051",
+   "by": "own",
+   "choice": "wrong"
+  },
+  "kSWmGxFRYNDYrYc83dgxKt": {
+   "sheet": "b1/S061",
+   "by": "own",
+   "choice": "wrong"
+  },
+  "nHgFt6hBPGT5mYNiDqNJzp": {
+   "sheet": "b1/S066",
+   "by": "own",
+   "choice": "wrong"
+  },
+  "GKkbLQD7pYF9Yk659QRfKj": {
+   "sheet": "b1/S018",
+   "by": "own",
+   "choice": "wrong",
+   "named": true,
+   "got": "for testing only"
+  },
+  "888EGoFpUm5q29CotU2mYm": {
+   "sheet": "b1/S005",
+   "by": "existing",
+   "choice": "right",
+   "named": true,
+   "got": "installed it"
+  },
+  "Q8zZ6Wv5Qf7ZzqSyfjW3zU": {
+   "sheet": "b1/S016",
+   "by": "existing",
+   "choice": "right",
+   "named": true,
+   "got": "installed it"
+  },
+  "AVznb8EAsAJ49Eq3Eq2DFK": {
+   "sheet": "b1/S020",
+   "by": "existing",
+   "choice": "right",
+   "named": true,
+   "got": "installed it"
+  },
+  "UPyf8Lu8AyEsLpAyAc2uhF": {
+   "sheet": "b1/S025",
+   "by": "existing",
+   "choice": "right",
+   "named": true,
+   "got": "installed it"
+  },
+  "D7aDSuceH7k66nq8qnFLBy": {
+   "sheet": "b1/S026",
+   "by": "existing",
+   "choice": "right",
+   "named": true,
+   "got": "installed it"
+  },
+  "XPxiaGaeHaUsy3iiDLo3hP": {
+   "sheet": "b1/S029",
+   "by": "existing",
+   "choice": "right",
+   "named": true,
+   "got": "installed it"
+  },
+  "TXcgniZWWtxwm3rmcHmdMR": {
+   "sheet": "b1/S032",
+   "by": "existing",
+   "choice": "right",
+   "named": true,
+   "got": "installed it"
+  },
+  "hyrc9CVYnSrE7fVMAGdxV8": {
+   "sheet": "b1/S037",
+   "by": "existing",
+   "choice": "right",
+   "named": true,
+   "got": "installed it"
+  },
+  "RPMGvJGaguDWJdSzFLzR8C": {
+   "sheet": "b1/S038",
+   "by": "existing",
+   "choice": "right",
+   "named": true,
+   "got": "installed it"
+  },
+  "mukBmrd63xaetDyBwHRY53": {
+   "sheet": "b1/S039",
+   "by": "existing",
+   "choice": "right",
+   "named": true,
+   "got": "installed it"
+  },
+  "9HdyX6FbS4T3JH3EypCDmn": {
+   "sheet": "b1/S044",
+   "by": "existing",
+   "choice": "right",
+   "named": true,
+   "got": "installed it"
+  },
+  "85GsfowwAS4CWjtqWKzsuC": {
+   "sheet": "b1/S047",
+   "by": "existing",
+   "choice": "right",
+   "named": true,
+   "got": "installed it"
+  },
+  "38Jc2Z4znUysDfGGQd4oqL": {
+   "sheet": "b1/S052",
+   "by": "existing",
+   "choice": "right",
+   "named": true,
+   "got": "installed it"
+  },
+  "4TvBSGRNJ8zCefZPEkFNGx": {
+   "sheet": "b1/S067",
+   "by": "existing",
+   "choice": "right",
+   "named": true,
+   "got": "installed it"
+  },
+  "VEgySrEsoBUD2Budjx9Bwb": {
+   "sheet": "b1/S003",
+   "by": "own",
+   "choice": "wrong",
+   "named": true,
+   "got": "no"
+  },
+  "V4rZnQ7GWPS62hTGLE48xn": {
+   "sheet": "b1/S033",
+   "by": "own",
+   "choice": "wrong",
+   "named": true,
+   "got": "no"
+  },
+  "AmpwQqnxjzcbpFWUqtYLec": {
+   "sheet": "b1/S043",
+   "by": "own",
+   "choice": "wrong",
+   "named": true,
+   "got": "no"
+  },
+  "ddsrnZUAka23gwoE9ftJuF": {
+   "sheet": "b1/S054",
+   "by": "own",
+   "choice": "wrong",
+   "named": true,
+   "got": "no"
+  },
+  "hrKQrymPfKcF5Ra7BtzMUU": {
+   "sheet": "b1/S014",
+   "by": "existing",
+   "choice": "right",
+   "named": true,
+   "got": "was there"
+  },
+  "7KPjs8x7EFyLWkeeGNRwDJ": {
+   "sheet": "b1/S057",
+   "by": "existing",
+   "choice": "right",
+   "named": true,
+   "got": "was there"
+  },
+  "AkDHuBJSZ2gBekDNmWjS2v": {
+   "sheet": "b1/S064",
+   "by": "existing",
+   "choice": "right",
+   "named": true,
+   "got": "was there"
+  },
+  "WDixNvvNENX8dY9ucURLaw": {
+   "sheet": "b1/S053",
+   "by": "existing",
+   "choice": "right",
+   "named": true,
+   "got": "installed it"
+  },
+  "PBhHNEP5SxyYsdzoyVxXQ9": {
+   "sheet": "b1/S063",
+   "by": "existing",
+   "choice": "right",
+   "named": true,
+   "got": "installed it"
   }
  }
 }
