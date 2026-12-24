@@ -50,7 +50,7 @@ why = "libarchive reads the archive inside the Python process."
 [[submission]]
 id = "unpack-7z/c-parser"
 number = 4
-label = "Own C program that decodes the header itself and leaves LZMA to liblzma"
+label = "Own container parser that leaves the compression to the xz program" # planned in C with liblzma; same idea, same verdict
 works = true
 by = "mixed"
 choice = "wrong"
